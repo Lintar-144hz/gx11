@@ -125,6 +125,10 @@ public class TermuxX11ExtraKeys implements ExtraKeysView.IExtraKeysView {
             mExtraKeysView.reload();
     }
 
+    public boolean isCtrlActive() {
+        return mExtraKeysView != null && Boolean.TRUE.equals(mExtraKeysView.readSpecialButton(SpecialButton.CTRL, false));
+    }
+
     public void unsetSpecialKeys() {
         if (mExtraKeysView == null)
             return;

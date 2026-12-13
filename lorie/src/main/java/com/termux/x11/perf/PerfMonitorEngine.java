@@ -334,14 +334,16 @@ public final class PerfMonitorEngine {
     private void sampleNetwork(@NonNull PerfSnapshot s, long nowMs) {
         ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
         if (cm != null) {
-            Network active = cm.getActiveNetwork();
-            if (active != null) {
-                NetworkCapabilities caps = cm.getNetworkCapabilities(active);
-                if (caps != null) {
-                    s.networkConnected = true;
-                    s.networkType = ConnectivitySummaryProvider.classifyTransport(caps);
+            try {
+                Network active = cm.getActiveNetwork();
+                if (active != null) {
+                    NetworkCapabilities caps = cm.getNetworkCapabilities(active);
+                    if (caps != null) {
+                        s.networkConnected = true;
+                        s.networkType = ConnectivitySummaryProvider.classifyTransport(caps);
+                    }
                 }
-            }
+            } catch (SecurityException ignored) {}
         }
         long rx = TrafficStats.getTotalRxBytes();
         long tx = TrafficStats.getTotalTxBytes();

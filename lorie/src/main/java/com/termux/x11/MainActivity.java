@@ -128,6 +128,7 @@ public class MainActivity extends AppCompatActivity {
     private boolean oldFullscreen = false, oldHideCutout = false;
     private OrientationEventListener orientationListener;
     private PerfOverlayController perfOverlayController;
+    private boolean perfShortcutConsumedUp = false;
 
     ViewTreeObserver.OnPreDrawListener mOnPredrawListener = new ViewTreeObserver.OnPreDrawListener() {
         @Override
@@ -1076,7 +1077,57 @@ public class MainActivity extends AppCompatActivity {
         toggleExtraKeys(getTerminalToolbarViewPager().getVisibility() != View.VISIBLE, true);
     }
 
+    public static boolean isPerformanceShortcut(@NonNull KeyEvent e, boolean extraCtrlActive) {
+        if (e.getKeyCode() != KEYCODE_P)
+            return false;
+        boolean hasCtrl = e.isCtrlPressed() || extraCtrlActive;
+        return hasCtrl && !e.isAltPressed() && !e.isMetaPressed() && !e.isShiftPressed();
+    }
+
+    private boolean handlePerfShortcut(@NonNull KeyEvent e) {
+        if (e.getKeyCode() != KEYCODE_P)
+            return false;
+
+        int action = e.getAction();
+        if (action == ACTION_UP && perfShortcutConsumedUp) {
+            perfShortcutConsumedUp = false;
+            return true;
+        }
+
+        boolean extraCtrl = mExtraKeys != null && mExtraKeys.isCtrlActive();
+        if (action == ACTION_DOWN && isPerformanceShortcut(e, extraCtrl)) {
+            if (e.getRepeatCount() == 0) {
+                perfShortcutConsumedUp = true;
+                if (mExtraKeys != null)
+                    mExtraKeys.unsetSpecialKeys();
+                LorieView view = getLorieView();
+                if (view != null) {
+                    view.sendKeyEvent(0, KEYCODE_CTRL_LEFT, false);
+                    view.sendKeyEvent(0, KEYCODE_CTRL_RIGHT, false);
+                }
+                openPerformanceWindow();
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public void openPerformanceWindow() {
+        Intent intent = new Intent(this, com.termux.x11.perf.ui.PerformanceDashboardActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (event != null && handlePerfShortcut(event))
+            return true;
+        return super.dispatchKeyEvent(event);
+    }
+
     public boolean handleKey(KeyEvent e) {
+        if (e != null && handlePerfShortcut(e))
+            return true;
         if (filterOutWinKey && (e.getKeyCode() == KEYCODE_META_LEFT || e.getKeyCode() == KEYCODE_META_RIGHT || e.isMetaPressed()))
             return false;
         return mLorieKeyListener.onKey(getLorieView(), e.getKeyCode(), e);

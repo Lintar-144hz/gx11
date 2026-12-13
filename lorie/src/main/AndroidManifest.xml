@@ -115,6 +115,7 @@
             android:name=".perf.ui.PerformanceDashboardActivity"
             android:label="@string/perf_dashboard_title"
             android:theme="@style/Theme.AppCompat.DayNight"
+            android:launchMode="singleTop"
             android:exported="false"
             android:resizeableActivity="true" />
 

@@ -170,7 +170,7 @@ E.g. <b>META</b> for <i>META key</i>, \n
 
     <string name="lorie_pref_performance">Performance &amp; Overlay</string>
     <string name="lorie_pref_performanceDashboard">Performance Dashboard</string>
-    <string name="lorie_pref_performanceDashboard_summary">View real-time CPU, RAM, GPU, X11 FPS, Thermal, Battery, Network, Storage, and Process telemetry</string>
+    <string name="lorie_pref_performanceDashboard_summary">View real-time CPU, RAM, GPU, X11 FPS, Thermal, Battery, Network, Storage, and Process telemetry (Shortcut: Ctrl+P)</string>
     <string name="lorie_pref_performanceBenchmark">Performance Benchmark</string>
     <string name="lorie_pref_performanceBenchmark_summary">Run repeatable frame pacing, rendering submission, input dispatch, and X11 sync latency tests</string>
     <string name="lorie_pref_perfOverlayEnabled">Enable X11 performance overlay</string>
@@ -185,7 +185,7 @@ E.g. <b>META</b> for <i>META key</i>, \n
     <string name="lorie_pref_perfOverlayShowTemp">Show temperature</string>
     <string name="lorie_pref_perfOverlayShowBattery">Show battery percentage</string>
 
-    <string name="perf_dashboard_title">Performance Dashboard</string>
+    <string name="perf_dashboard_title">Performance Dashboard (Ctrl+P)</string>
     <string name="perf_interval_label">Interval:</string>
     <string name="perf_benchmark_btn">Benchmark</string>
     <string name="perf_export_btn">Share</string>

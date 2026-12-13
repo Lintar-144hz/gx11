@@ -127,4 +127,37 @@ public class PerfAndBenchmarkTest {
         assertEquals(50.0, stats.p95, 0.001);
         assertTrue(stats.stddev > 14.0 && stats.stddev < 14.2);
     }
+
+    @Test
+    public void performanceShortcut_matchesCtrlPOnly() {
+        android.view.KeyEvent ctrlP = new android.view.KeyEvent(
+                0L, 0L, android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_P, 0,
+                android.view.KeyEvent.META_CTRL_ON | android.view.KeyEvent.META_CTRL_LEFT_ON
+        );
+        assertTrue(com.termux.x11.MainActivity.isPerformanceShortcut(ctrlP, false));
+
+        android.view.KeyEvent plainP = new android.view.KeyEvent(
+                0L, 0L, android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_P, 0, 0
+        );
+        assertFalse(com.termux.x11.MainActivity.isPerformanceShortcut(plainP, false));
+        assertTrue(com.termux.x11.MainActivity.isPerformanceShortcut(plainP, true));
+
+        android.view.KeyEvent ctrlShiftP = new android.view.KeyEvent(
+                0L, 0L, android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_P, 0,
+                android.view.KeyEvent.META_CTRL_ON | android.view.KeyEvent.META_SHIFT_ON
+        );
+        assertFalse(com.termux.x11.MainActivity.isPerformanceShortcut(ctrlShiftP, false));
+
+        android.view.KeyEvent ctrlAltP = new android.view.KeyEvent(
+                0L, 0L, android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_P, 0,
+                android.view.KeyEvent.META_CTRL_ON | android.view.KeyEvent.META_ALT_ON
+        );
+        assertFalse(com.termux.x11.MainActivity.isPerformanceShortcut(ctrlAltP, false));
+
+        android.view.KeyEvent ctrlA = new android.view.KeyEvent(
+                0L, 0L, android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_A, 0,
+                android.view.KeyEvent.META_CTRL_ON
+        );
+        assertFalse(com.termux.x11.MainActivity.isPerformanceShortcut(ctrlA, false));
+    }
 }

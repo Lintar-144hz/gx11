@@ -105,6 +105,18 @@ public class PerformanceDashboardActivity extends AppCompatActivity implements P
         });
     }
 
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        if (event != null
+                && event.getAction() == android.view.KeyEvent.ACTION_DOWN
+                && event.getRepeatCount() == 0
+                && com.termux.x11.MainActivity.isPerformanceShortcut(event, false)) {
+            finish();
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
     private void bindViews() {
         overviewText = findViewById(R.id.perf_overview_text);
         cpuText = findViewById(R.id.perf_cpu_text);
