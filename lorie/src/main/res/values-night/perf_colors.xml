@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="perf_bg">#0F141A</color>
+    <color name="perf_card_surface">#171E26</color>
+    <color name="perf_card_border">#27323F</color>
+    <color name="perf_text_primary">#F3F4F6</color>
+    <color name="perf_text_secondary">#9CA3AF</color>
+    <color name="perf_accent_primary">#38BDF8</color>
+    <color name="perf_accent_secondary">#34D399</color>
+    <color name="perf_accent_warn">#FBBF24</color>
+    <color name="perf_chart_grid">#26303D</color>
+</resources>

@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/perf_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/perf_bg"
+    android:orientation="vertical">
+
+    <!-- Top Controls Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/perf_card_surface"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/perf_interval_label"
+                android:textColor="@color/perf_text_secondary"
+                android:textSize="13sp" />
+
+            <Spinner
+                android:id="@+id/perf_interval_spinner"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/perf_open_benchmark_btn"
+                style="@style/Widget.AppCompat.Button.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="@string/perf_benchmark_btn" />
+
+            <Button
+                android:id="@+id/perf_export_btn"
+                style="@style/Widget.AppCompat.Button.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp"
+                android:text="@string/perf_export_btn" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/perf_section_tabs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="2dp" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/perf_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/perf_cards_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- 1. Overview -->
+            <LinearLayout
+                android:id="@+id/section_overview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/perf_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perf_sec_overview"
+                    android:textColor="@color/perf_accent_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/perf_overview_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/perf_text_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- 2. CPU -->
+            <LinearLayout
+                android:id="@+id/section_cpu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/perf_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perf_sec_cpu"
+                    android:textColor="@color/perf_accent_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <com.termux.x11.perf.ui.MetricChartView
+                    android:id="@+id/perf_cpu_chart"
+                    android:layout_width="match_parent"
+                    android:layout_height="88dp"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/perf_cpu_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/perf_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 3. RAM -->
+            <LinearLayout
+                android:id="@+id/section_ram"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/perf_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perf_sec_ram"
+                    android:textColor="@color/perf_accent_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <com.termux.x11.perf.ui.MetricChartView
+                    android:id="@+id/perf_ram_chart"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:layout_marginTop="8dp" />
+
+                <ProgressBar
+                    android:id="@+id/perf_ram_progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="6dp"
+                    android:max="100" />
+
+                <TextView
+                    android:id="@+id/perf_ram_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/perf_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 4. GPU -->
+            <LinearLayout
+                android:id="@+id/section_gpu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/perf_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perf_sec_gpu"
+                    android:textColor="@color/perf_accent_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/perf_gpu_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/perf_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 5. FPS -->
+            <LinearLayout
+                android:id="@+id/section_fps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/perf_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perf_sec_fps"
+                    android:textColor="@color/perf_accent_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <com.termux.x11.perf.ui.MetricChartView
+                    android:id="@+id/perf_fps_chart"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/perf_fps_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/perf_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 6. Thermal -->
+            <LinearLayout
+                android:id="@+id/section_thermal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/perf_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perf_sec_thermal"
+                    android:textColor="@color/perf_accent_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <com.termux.x11.perf.ui.MetricChartView
+                    android:id="@+id/perf_thermal_chart"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/perf_thermal_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/perf_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 7. Battery -->
+            <LinearLayout
+                android:id="@+id/section_battery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/perf_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perf_sec_battery"
+                    android:textColor="@color/perf_accent_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/perf_battery_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/perf_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 8. Network -->
+            <LinearLayout
+                android:id="@+id/section_network"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/perf_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perf_sec_network"
+                    android:textColor="@color/perf_accent_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <com.termux.x11.perf.ui.MetricChartView
+                    android:id="@+id/perf_network_chart"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/perf_network_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/perf_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 9. Storage -->
+            <LinearLayout
+                android:id="@+id/section_storage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/perf_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perf_sec_storage"
+                    android:textColor="@color/perf_accent_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/perf_storage_progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="8dp"
+                    android:max="100" />
+
+                <TextView
+                    android:id="@+id/perf_storage_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/perf_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 10. Processes -->
+            <LinearLayout
+                android:id="@+id/section_processes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/perf_card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perf_sec_processes"
+                    android:textColor="@color/perf_accent_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/perf_processes_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/perf_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
