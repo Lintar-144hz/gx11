@@ -20,9 +20,18 @@ if (hostProjects.size() > 1)
 def hostProject = hostProjects[0]
 def hostApplicationId = hostProject.android.defaultConfig.applicationId ?: hostProject.android.namespace
 
+def hasNativeSubmodules = file('src/main/cpp/xserver/dix/main.c').exists() &&
+        project.findProperty('skipNativeBuild') != 'true'
+
 android {
     namespace 'com.termux.x11'
     compileSdk 34
+    if (hasNativeSubmodules) {
+        def requestedNdk = project.findProperty('ndkVersion')?.toString()?.trim()
+        if (requestedNdk) {
+            ndkVersion requestedNdk
+        }
+    }
     defaultConfig {
         minSdk 24
         buildConfigField "String", "VERSION_NAME", "\"${termuxX11VersionName}\""
@@ -30,6 +39,29 @@ android {
         buildConfigField "String", "APPLICATION_ID", "\"${hostApplicationId}\""
 
         consumerProguardFiles 'proguard-rules.pro'
+
+        if (hasNativeSubmodules) {
+            externalNativeBuild {
+                cmake {
+                    arguments "-DANDROID_STL=none",
+                            "-DAPPLICATION_ID=${hostApplicationId}",
+                            "-DLOADER=${rootProject.file('shell-loader/src/main/c/loader.cpp').absolutePath}",
+                            "-DAIDL_HEADERS=${layout.buildDirectory.dir('generated/aidl_c_headers').get().asFile.absolutePath}"
+                }
+            }
+            ndk {
+                abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64'
+            }
+        }
+    }
+
+    if (hasNativeSubmodules) {
+        externalNativeBuild {
+            cmake {
+                path 'src/main/cpp/CMakeLists.txt'
+                version '3.22.1'
+            }
+        }
     }
 
     compileOptions.sourceCompatibility JavaVersion.VERSION_1_9
@@ -125,4 +157,45 @@ afterEvaluate {
     }
     android.sourceSets.main.res.srcDirs += 'build/generated/templateRes'
     preBuild.dependsOn generateShortcuts
+
+    def aidlCHeadersTask = tasks.register("generateAidlCHeaders") {
+        def aidlDir = file('src/main/aidl')
+        def outDir = layout.buildDirectory.dir('generated/aidl_c_headers').get().asFile
+        inputs.dir(aidlDir)
+        outputs.dir(outDir)
+        doLast {
+            outDir.mkdirs()
+            fileTree(aidlDir).matching { include '**/*.aidl' }.each { aidlFile ->
+                def cleaned = aidlFile.text
+                        .replaceAll(/(?s)\/\*.*?\*\//, '')
+                        .replaceAll(/\/\/[^\r\n]*/, '')
+                def pkgMatch = (cleaned =~ /package\s+([\w.]+)\s*;/)
+                def ifaceMatch = (cleaned =~ /interface\s+(\w+)\s*\{([\s\S]*?)\}/)
+                if (pkgMatch.find() && ifaceMatch.find()) {
+                    def pkg = pkgMatch.group(1)
+                    def iface = ifaceMatch.group(1)
+                    def body = ifaceMatch.group(2)
+                    def sb = new StringBuilder("#pragma once\n")
+                    sb.append("#define ${iface}_DESCRIPTOR \"${pkg}.${iface}\"\n")
+                    int tx = 1
+                    body.split(';').each { stmt ->
+                        def m = (stmt =~ /(\w+)\s*\(/)
+                        if (m.find()) {
+                            sb.append("#define ${iface}_${m.group(1)} ${tx}\n")
+                            tx++
+                        }
+                    }
+                    new File(outDir, "${iface}.h").text = sb.toString()
+                }
+            }
+        }
+    }
+    preBuild.dependsOn aidlCHeadersTask
+    tasks.matching {
+        it.name.startsWith('configureCMake') ||
+                it.name.startsWith('buildCMake') ||
+                it.name.startsWith('externalNativeBuild')
+    }.configureEach {
+        dependsOn(aidlCHeadersTask)
+    }
 }

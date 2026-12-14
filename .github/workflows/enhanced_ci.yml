@@ -89,8 +89,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          submodules: false
-          fetch-depth: 1
+          submodules: recursive
+          fetch-depth: 0
 
       - name: Set up JDK 21
         uses: actions/setup-java@v6
@@ -98,7 +98,10 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Prepare Android SDK & Gradle wrapper
+      - name: Install native build dependencies
+        run: sudo apt-get update && sudo apt-get install -y bison patch gcc python3
+
+      - name: Prepare Android SDK, NDK & Gradle wrapper
         run: |
           sed -i 's/\r$//' ./gradlew || true
           chmod +x ./gradlew
@@ -117,8 +120,13 @@ jobs:
           done
           if [ -n "$SDKMANAGER" ]; then
             yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-            "$SDKMANAGER" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null || true
+            "$SDKMANAGER" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" > /dev/null || true
+            if [ ! -d "$SDK_DIR/ndk" ] || [ -z "$(ls -A "$SDK_DIR/ndk" 2>/dev/null)" ]; then
+              "$SDKMANAGER" --install "ndk;27.2.12479018" > /dev/null || true
+            fi
           fi
+          NDK_VER=$(ls -1 "$SDK_DIR/ndk" 2>/dev/null | sort -V | tail -n1 || true)
+          echo "NDK_VER=$NDK_VER" >> "$GITHUB_ENV"
 
       - name: Provision debug keystore for CI
         run: |
@@ -136,7 +144,16 @@ jobs:
           cache-provider: basic
 
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx2048m -XX:MaxMetaspaceSize=768m"
+        run: |
+          NDK_ARG=""
+          if [ -n "${NDK_VER:-}" ]; then
+            NDK_ARG="-PndkVersion=${NDK_VER}"
+          fi
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace $NDK_ARG -Dorg.gradle.jvmargs="-Xmx2048m -XX:MaxMetaspaceSize=768m"
+
+      - name: Verify native library in Debug APK
+        run: |
+          python3 -c "import glob, sys, zipfile; apks = glob.glob('./app/build/outputs/apk/debug/*.apk'); assert apks, 'No APK found'; libs = [n for n in zipfile.ZipFile(apks[0]).namelist() if n.endswith('libXlorie.so')]; print('Packaged native libs:', libs); assert libs, 'libXlorie.so missing from APK'"
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v6
