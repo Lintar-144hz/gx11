@@ -6,6 +6,7 @@
 #include <android/log.h>
 
 #include <stdbool.h>
+#include <stdlib.h>
 #include <X11/Xdefs.h>
 #include <X11/keysymdef.h>
 #include <jni.h>
