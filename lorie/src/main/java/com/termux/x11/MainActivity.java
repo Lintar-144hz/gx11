@@ -89,6 +89,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Keep @SuppressLint("ApplySharedPref")
 @SuppressWarnings({"deprecation", "unused"})
@@ -98,6 +99,8 @@ public class MainActivity extends AppCompatActivity {
 
     public static Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable connectRetry = this::tryConnect;
+    private final Runnable preferencesChangedCallback = this::onPreferencesChangedCallback;
+    private final Runnable startupDrawTimeout = this::finishStartupDraw;
     FrameLayout frm;
     TouchInputHandler mInputHandler;
     protected ICmdEntryInterface service = null;
@@ -133,7 +136,8 @@ public class MainActivity extends AppCompatActivity {
     ViewTreeObserver.OnPreDrawListener mOnPredrawListener = new ViewTreeObserver.OnPreDrawListener() {
         @Override
         public boolean onPreDraw() {
-            if (!getLorieView().connected())
+            LorieView view = getLorieView();
+            if (view == null || !view.connected())
                 return false;
 
             finishStartupDraw();
@@ -143,13 +147,15 @@ public class MainActivity extends AppCompatActivity {
 
     private void finishStartupDraw() {
         View content = findViewById(android.R.id.content);
-        content.getViewTreeObserver().removeOnPreDrawListener(mOnPredrawListener);
-        content.invalidate();
+        if (content != null) {
+            content.getViewTreeObserver().removeOnPreDrawListener(mOnPredrawListener);
+            content.invalidate();
+        }
     }
 
     // "-tag <tag>" windows register here, keyed by tag ("" for the default window). Weakly
     // held so a window that dies without deregistering isn't pinned in memory.
-    private static final Map<String, WeakReference<MainActivity>> instances = new HashMap<>();
+    private static final Map<String, WeakReference<MainActivity>> instances = new ConcurrentHashMap<>();
     private String tag = "";
     private boolean redirected;
 
@@ -317,8 +323,13 @@ public class MainActivity extends AppCompatActivity {
         instances.put(tag, new WeakReference<>(this));
 
         prefs = app.getPrefs(this);
-        int modeValue = Integer.parseInt(prefs.touchMode.get()) - 1;
-        if (modeValue > 2)
+        int modeValue = 0;
+        try {
+            modeValue = Integer.parseInt(prefs.touchMode.get()) - 1;
+        } catch (NumberFormatException ignored) {
+            modeValue = 3;
+        }
+        if (modeValue < 0 || modeValue > 2)
             prefs.touchMode.put("1");
 
         oldFullscreen = prefs.fullscreen.get();
@@ -330,7 +341,13 @@ public class MainActivity extends AppCompatActivity {
 
         frm = findViewById(R.id.frame);
         findViewById(R.id.preferences_button).setOnClickListener((l) -> startActivity(new Intent(this, LoriePreferences.class) {{ setAction(Intent.ACTION_MAIN); }}));
-        findViewById(R.id.help_button).setOnClickListener((l) -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/termux/termux-x11/blob/master/README.md#running-graphical-applications"))));
+        findViewById(R.id.help_button).setOnClickListener((l) -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/termux/termux-x11/blob/master/README.md#running-graphical-applications")));
+            } catch (android.content.ActivityNotFoundException e) {
+                Toast.makeText(this, "No browser app found to open help page", Toast.LENGTH_SHORT).show();
+            }
+        });
         findViewById(R.id.exit_button).setOnClickListener((l) -> finish());
         findViewById(R.id.displays_button).setOnClickListener((l) -> showDisplaysDialog());
 
@@ -397,8 +414,9 @@ public class MainActivity extends AppCompatActivity {
 
         if (tryConnect()) {
             final View content = findViewById(android.R.id.content);
-            content.getViewTreeObserver().addOnPreDrawListener(mOnPredrawListener);
-            handler.postDelayed(this::finishStartupDraw, 500);
+            if (content != null)
+                content.getViewTreeObserver().addOnPreDrawListener(mOnPredrawListener);
+            handler.postDelayed(startupDrawTimeout, 500);
         }
         onPreferencesChanged("");
 
@@ -415,13 +433,15 @@ public class MainActivity extends AppCompatActivity {
 
         findViewById(android.R.id.content).addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> makeSureHelpersAreVisibleAndInScreenBounds());
 
-        ViewGroup rootOverlayHost = (ViewGroup) frm.getParent();
-        perfOverlayController = new PerfOverlayController(
-                this,
-                rootOverlayHost,
-                app.getPerfMonitorEngine(),
-                prefs
-        );
+        if (frm != null && frm.getParent() instanceof ViewGroup) {
+            ViewGroup rootOverlayHost = (ViewGroup) frm.getParent();
+            perfOverlayController = new PerfOverlayController(
+                    this,
+                    rootOverlayHost,
+                    app.getPerfMonitorEngine(),
+                    prefs
+            );
+        }
     }
 
     @Override
@@ -433,6 +453,9 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        handler.removeCallbacks(connectRetry);
+        handler.removeCallbacks(preferencesChangedCallback);
+        handler.removeCallbacks(startupDrawTimeout);
         handler.removeCallbacks(screenIdleTimeoutCheck);
         handler.removeCallbacks(serverWatchdog);
         if (perfOverlayController != null)
@@ -770,7 +793,14 @@ public class MainActivity extends AppCompatActivity {
         service = null;
 
         Log.v("Lorie", "Disconnected");
-        runOnUiThread(() -> { getLorieView().connect(-1); clientConnectedStateChanged(); });
+        runOnUiThread(() -> {
+            if (isFinishing() || isDestroyed())
+                return;
+            LorieView v = getLorieView();
+            if (v != null)
+                v.connect(-1);
+            clientConnectedStateChanged();
+        });
     }
 
     boolean tryConnect() {
@@ -815,12 +845,14 @@ public class MainActivity extends AppCompatActivity {
         if ("additionalKbdVisible".equals(key))
             return;
 
-        handler.removeCallbacks(this::onPreferencesChangedCallback);
-        handler.postDelayed(this::onPreferencesChangedCallback, 100);
+        handler.removeCallbacks(preferencesChangedCallback);
+        handler.postDelayed(preferencesChangedCallback, 100);
     }
 
     @SuppressLint("UnsafeIntentLaunch")
     void onPreferencesChangedCallback() {
+        if (redirected || isFinishing() || isDestroyed() || getLorieView() == null)
+            return;
         prefs = app.getPrefs(this);
 
         // There is no way back to the normal size from picture-in-picture, so the window is closed.
@@ -900,6 +932,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void checkServerHeartbeat() {
+        if (redirected || isFinishing() || isDestroyed() || getLorieView() == null)
+            return;
         long now = SystemClock.uptimeMillis();
         // A late run means this thread was stalled, so queued heartbeats have not been read yet.
         if (now - lastServerWatchdogRun > SERVER_HEARTBEAT_TIMEOUT_MS / 2)
@@ -990,7 +1024,11 @@ public class MainActivity extends AppCompatActivity {
     @SuppressLint("RtlHardcoded")
     private void setTerminalToolbarViewLayout() {
         handler.post(() -> {
+            if (redirected || isFinishing() || isDestroyed() || frm == null)
+                return;
             final ViewPager pager = getTerminalToolbarViewPager();
+            if (pager == null)
+                return;
             boolean showNow = pager.getVisibility() == View.VISIBLE;
             ExtraKeysInfo extraKeysInfo = mExtraKeys == null ? null : mExtraKeys.getExtraKeysInfo();
             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) pager.getLayoutParams();
@@ -1113,9 +1151,13 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void openPerformanceWindow() {
-        Intent intent = new Intent(this, com.termux.x11.perf.ui.PerformanceDashboardActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        startActivity(intent);
+        try {
+            Intent intent = new Intent(this, com.termux.x11.perf.ui.PerformanceDashboardActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+        } catch (Exception e) {
+            Log.e("MainActivity", "Failed to open performance dashboard", e);
+        }
     }
 
     @Override
@@ -1221,8 +1263,15 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
+        long modeMinutes;
+        try {
+            modeMinutes = Long.parseLong(mode);
+        } catch (NumberFormatException ignored) {
+            screenIdleTimeoutArmedMode = null;
+            return;
+        }
         long systemTimeoutMs = Settings.System.getInt(getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, 0);
-        long timeoutMs = Math.max(Long.parseLong(mode) * 60_000L - systemTimeoutMs, 0);
+        long timeoutMs = Math.max(modeMinutes * 60_000L - systemTimeoutMs, 0);
         long elapsed = (System.nanoTime() / 1_000_000L) - LorieView.getLastInputTimestamp();
         if (elapsed >= timeoutMs) {
             screenIdleTimeoutArmedMode = null;
@@ -1301,8 +1350,9 @@ public class MainActivity extends AppCompatActivity {
         applyScreenIdleTimeout();
         applyImmersiveMode();
 
-        View contentChild = ((FrameLayout) findViewById(android.R.id.content)).getChildAt(0);
-        if (contentChild.getFitsSystemWindows() == fullscreen) {
+        FrameLayout contentRoot = findViewById(android.R.id.content);
+        View contentChild = contentRoot != null ? contentRoot.getChildAt(0) : null;
+        if (contentChild != null && contentChild.getFitsSystemWindows() == fullscreen) {
             contentChild.setFitsSystemWindows(!fullscreen);
             ViewCompat.requestApplyInsets(contentChild);
         }
@@ -1334,7 +1384,11 @@ public class MainActivity extends AppCompatActivity {
     @RequiresApi(api = VERSION_CODES.O)
     @Override
     public void onUserLeaveHint() {
-        if (redirected || !prefs.PIP.get() || !hasPipPermission(this) || !getLorieView().connected())
+        if (redirected || isFinishing() || isDestroyed() || prefs == null || getLorieView() == null
+                || !prefs.PIP.get() || !hasPipPermission(this) || !getLorieView().connected())
+            return;
+
+        if (!getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE))
             return;
 
         PictureInPictureParams.Builder params = new PictureInPictureParams.Builder();
@@ -1348,8 +1402,13 @@ public class MainActivity extends AppCompatActivity {
         }
 
         getLorieView().freezeDimensions(true);
-        if (!enterPictureInPictureMode(params.build()))
+        try {
+            if (!enterPictureInPictureMode(params.build()))
+                getLorieView().freezeDimensions(false);
+        } catch (IllegalStateException | IllegalArgumentException | UnsupportedOperationException e) {
+            Log.w("MainActivity", "Failed to enter picture-in-picture mode", e);
             getLorieView().freezeDimensions(false);
+        }
     }
 
     @Override

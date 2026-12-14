@@ -68,7 +68,9 @@ public final class DisplayInfoProvider {
 
             Activity act = activityRef.get();
             if (act != null && !act.isFinishing() && !act.isDestroyed()) {
-                data.put("window", buildWindowMetricsJson(act));
+                try {
+                    data.put("window", buildWindowMetricsJson(act));
+                } catch (RuntimeException ignored) {}
             }
         } catch (JSONException ignored) {}
 
@@ -151,7 +153,7 @@ public final class DisplayInfoProvider {
             obj.put("systemBrightnessPercent", Math.round((Math.max(0, Math.min(255, rawBrightness)) * 100f) / 255f));
             obj.put("brightnessMode", mode == Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC ? "auto"
                     : mode == Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL ? "manual" : "unknown");
-        } catch (Settings.SettingNotFoundException ignored) {
+        } catch (Settings.SettingNotFoundException | RuntimeException ignored) {
             obj.put("brightnessAvailable", false);
         }
 
@@ -163,22 +165,27 @@ public final class DisplayInfoProvider {
     private JSONObject buildWindowMetricsJson(@NonNull Activity activity) throws JSONException {
         JSONObject win = new JSONObject();
         WindowManager wm = activity.getWindowManager();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowMetrics current = wm.getCurrentWindowMetrics();
-            win.put("widthPx", current.getBounds().width());
-            win.put("heightPx", current.getBounds().height());
-            WindowInsets insets = current.getWindowInsets();
-            android.graphics.Insets sys = insets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars());
-            win.put("systemBarInsetsLeft", sys.left);
-            win.put("systemBarInsetsTop", sys.top);
-            win.put("systemBarInsetsRight", sys.right);
-            win.put("systemBarInsetsBottom", sys.bottom);
-            win.put("hasDisplayCutout", insets.getDisplayCutout() != null);
-        } else {
-            DisplayMetrics dm = new DisplayMetrics();
-            wm.getDefaultDisplay().getMetrics(dm);
-            win.put("widthPx", dm.widthPixels);
-            win.put("heightPx", dm.heightPixels);
+        if (wm != null) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                WindowMetrics current = wm.getCurrentWindowMetrics();
+                win.put("widthPx", current.getBounds().width());
+                win.put("heightPx", current.getBounds().height());
+                WindowInsets insets = current.getWindowInsets();
+                android.graphics.Insets sys = insets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars());
+                win.put("systemBarInsetsLeft", sys.left);
+                win.put("systemBarInsetsTop", sys.top);
+                win.put("systemBarInsetsRight", sys.right);
+                win.put("systemBarInsetsBottom", sys.bottom);
+                win.put("hasDisplayCutout", insets.getDisplayCutout() != null);
+            } else {
+                DisplayMetrics dm = new DisplayMetrics();
+                Display defaultDisplay = wm.getDefaultDisplay();
+                if (defaultDisplay != null) {
+                    defaultDisplay.getMetrics(dm);
+                    win.put("widthPx", dm.widthPixels);
+                    win.put("heightPx", dm.heightPixels);
+                }
+            }
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             win.put("isInMultiWindowMode", activity.isInMultiWindowMode());

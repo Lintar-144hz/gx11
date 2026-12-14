@@ -26,6 +26,9 @@ public class ImeHeightProvider {
     public static void assistActivity(MainActivity activity) {
         FrameLayout content = activity.findViewById(android.R.id.content);
 
+        if (content == null)
+            return;
+
         if (SDK_INT >= VERSION_CODES.R) {
             ViewCompat.setOnApplyWindowInsetsListener(activity.getWindow().getDecorView(), (v, insets) -> {
                 report(activity, content, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom, insets);
@@ -66,10 +69,10 @@ public class ImeHeightProvider {
     // Both sources measure from the bottom of the screen, so they include the navigation bar
     // whenever it is shown below the keyboard - that space is already handled by fitsSystemWindows.
     private static void report(MainActivity activity, FrameLayout content, int bottom, WindowInsetsCompat insets) {
-        View child = content.getChildAt(0);
+        View child = content != null ? content.getChildAt(0) : null;
         int imeHeight = 0;
         if (activity.hasWindowFocus() && !SamsungDexUtils.checkDeXEnabled(activity) && !activity.isInPictureInPictureMode()) {
-            int navBottom = (insets != null && child.getFitsSystemWindows())
+            int navBottom = (insets != null && child != null && child.getFitsSystemWindows())
                     ? insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom : 0;
             imeHeight = Math.max(0, bottom - navBottom);
         }

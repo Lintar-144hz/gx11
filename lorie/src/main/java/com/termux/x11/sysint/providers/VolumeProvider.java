@@ -42,26 +42,30 @@ public final class VolumeProvider {
 
         JSONObject data = new JSONObject();
         try {
-            data.put("ringerMode", ringerModeToString(am.getRingerMode()));
-            data.put("volumeFixed", am.isVolumeFixed());
+            try {
+                data.put("ringerMode", ringerModeToString(am.getRingerMode()));
+                data.put("volumeFixed", am.isVolumeFixed());
+            } catch (RuntimeException ignored) {}
 
             JSONObject streams = new JSONObject();
             for (Map.Entry<String, Integer> entry : STREAM_MAP.entrySet()) {
-                int streamType = entry.getValue();
-                int current = am.getStreamVolume(streamType);
-                int max = am.getStreamMaxVolume(streamType);
-                int min = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? am.getStreamMinVolume(streamType) : 0;
-                boolean muted = am.isStreamMute(streamType);
-                int span = Math.max(1, max - min);
-                int percent = Math.round(((current - min) * 100f) / span);
+                try {
+                    int streamType = entry.getValue();
+                    int current = am.getStreamVolume(streamType);
+                    int max = am.getStreamMaxVolume(streamType);
+                    int min = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? am.getStreamMinVolume(streamType) : 0;
+                    boolean muted = am.isStreamMute(streamType);
+                    int span = Math.max(1, max - min);
+                    int percent = Math.round(((current - min) * 100f) / span);
 
-                JSONObject sObj = new JSONObject();
-                sObj.put("current", current);
-                sObj.put("min", min);
-                sObj.put("max", max);
-                sObj.put("percent", Math.max(0, Math.min(100, percent)));
-                sObj.put("muted", muted);
-                streams.put(entry.getKey(), sObj);
+                    JSONObject sObj = new JSONObject();
+                    sObj.put("current", current);
+                    sObj.put("min", min);
+                    sObj.put("max", max);
+                    sObj.put("percent", Math.max(0, Math.min(100, percent)));
+                    sObj.put("muted", muted);
+                    streams.put(entry.getKey(), sObj);
+                } catch (RuntimeException ignored) {}
             }
             data.put("streams", streams);
         } catch (JSONException ignored) {}
@@ -80,17 +84,22 @@ public final class VolumeProvider {
         if (am == null) {
             return SysIntResult.error(SysIntStatus.UNSUPPORTED, "AudioManager service unavailable");
         }
-        if (am.isVolumeFixed()) {
-            return SysIntResult.error(SysIntStatus.RESTRICTED_BY_OS, "Device audio volume is fixed by the OS");
-        }
-
         Integer streamType = resolveStream(streamName);
         if (streamType == null) {
             return SysIntResult.error(SysIntStatus.INVALID_ARGUMENT, "Unknown audio stream: " + streamName);
         }
 
-        int max = am.getStreamMaxVolume(streamType);
-        int min = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? am.getStreamMinVolume(streamType) : 0;
+        int max;
+        int min;
+        try {
+            if (am.isVolumeFixed()) {
+                return SysIntResult.error(SysIntStatus.RESTRICTED_BY_OS, "Device audio volume is fixed by the OS");
+            }
+            max = am.getStreamMaxVolume(streamType);
+            min = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? am.getStreamMinVolume(streamType) : 0;
+        } catch (RuntimeException e) {
+            return SysIntResult.error(SysIntStatus.ERROR, "Unable to query audio stream bounds: " + e.getMessage());
+        }
         int target;
         if (level != null) {
             if (level < min || level > max) {

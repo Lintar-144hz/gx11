@@ -202,11 +202,15 @@ public class TermuxX11ExtraKeys implements ExtraKeysView.IExtraKeysView {
         else if ("EXIT".equals(key))
             mActivity.finish();
         else if ("PASTE".equals(key)) {
-            ClipData clipData = mClipboardManager.getPrimaryClip();
-            if (clipData != null) {
-                CharSequence pasted = clipData.getItemAt(0).coerceToText(mActivity);
-                if (!TextUtils.isEmpty(pasted))
-                    mActivity.getLorieView().sendTextEvent(pasted.toString().getBytes(UTF_8));
+            if (mClipboardManager != null) {
+                try {
+                    ClipData clipData = mClipboardManager.getPrimaryClip();
+                    if (clipData != null && clipData.getItemCount() > 0) {
+                        CharSequence pasted = clipData.getItemAt(0).coerceToText(mActivity);
+                        if (!TextUtils.isEmpty(pasted))
+                            mActivity.getLorieView().sendTextEvent(pasted.toString().getBytes(UTF_8));
+                    }
+                } catch (RuntimeException ignored) {}
             }
         } else if ("MOUSE_HELPER".equals(key))
             mActivity.toggleMouseAuxButtons();

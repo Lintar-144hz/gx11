@@ -289,23 +289,29 @@ public final class PerfMonitorEngine {
             s.batteryVoltageMv = batIntent.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1);
         }
         if (bm != null) {
-            if (s.batteryPercent < 0) {
-                int cap = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
-                if (cap >= 0 && cap <= 100) s.batteryPercent = cap;
-            }
-            int currentUa = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW);
-            if (currentUa != Integer.MIN_VALUE) {
-                s.batteryCurrentUa = currentUa;
-                if (s.batteryVoltageMv > 0) {
-                    s.batteryPowerMw = (s.batteryVoltageMv * Math.abs((double) currentUa)) / 1_000_000.0;
+            try {
+                if (s.batteryPercent < 0) {
+                    int cap = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+                    if (cap >= 0 && cap <= 100) s.batteryPercent = cap;
                 }
-            }
+                int currentUa = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW);
+                if (currentUa != Integer.MIN_VALUE) {
+                    s.batteryCurrentUa = currentUa;
+                    if (s.batteryVoltageMv > 0) {
+                        s.batteryPowerMw = (s.batteryVoltageMv * Math.abs((double) currentUa)) / 1_000_000.0;
+                    }
+                }
+            } catch (Throwable ignored) {}
         }
 
         PowerManager pm = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
         if (pm != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            s.thermalStatusCode = pm.getCurrentThermalStatus();
-            s.thermalStatus = thermalStatusString(s.thermalStatusCode);
+            try {
+                s.thermalStatusCode = pm.getCurrentThermalStatus();
+                s.thermalStatus = thermalStatusString(s.thermalStatusCode);
+            } catch (Throwable ignored) {
+                s.thermalStatus = "unavailable";
+            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 try {
                     s.thermalHeadroom = pm.getThermalHeadroom(5);
@@ -343,12 +349,18 @@ public final class PerfMonitorEngine {
                         s.networkType = ConnectivitySummaryProvider.classifyTransport(caps);
                     }
                 }
-            } catch (SecurityException ignored) {}
+            } catch (RuntimeException ignored) {}
         }
-        long rx = TrafficStats.getTotalRxBytes();
-        long tx = TrafficStats.getTotalTxBytes();
-        long uRx = TrafficStats.getUidRxBytes(Process.myUid());
-        long uTx = TrafficStats.getUidTxBytes(Process.myUid());
+        long rx = TrafficStats.UNSUPPORTED;
+        long tx = TrafficStats.UNSUPPORTED;
+        long uRx = TrafficStats.UNSUPPORTED;
+        long uTx = TrafficStats.UNSUPPORTED;
+        try {
+            rx = TrafficStats.getTotalRxBytes();
+            tx = TrafficStats.getTotalTxBytes();
+            uRx = TrafficStats.getUidRxBytes(Process.myUid());
+            uTx = TrafficStats.getUidTxBytes(Process.myUid());
+        } catch (Throwable ignored) {}
         s.trafficStatsSupported = rx != TrafficStats.UNSUPPORTED && tx != TrafficStats.UNSUPPORTED;
         if (s.trafficStatsSupported) {
             s.totalRxBytes = rx;

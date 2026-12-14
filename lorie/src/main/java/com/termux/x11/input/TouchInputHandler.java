@@ -461,7 +461,11 @@ public class TouchInputHandler {
     }
 
     public void reloadPreferences(Prefs p) {
-        setInputMode(Integer.parseInt(p.touchMode.get()));
+        int touchMode = InputMode.TRACKPAD;
+        try {
+            touchMode = Integer.parseInt(p.touchMode.get());
+        } catch (NumberFormatException ignored) {}
+        setInputMode(touchMode);
         mInjector.tapToMove = p.tapToMove.get();
         mInjector.invertScrolling = p.invertScrolling.get();
         mInjector.preferScancodes = p.preferScancodes.get();
@@ -544,7 +548,9 @@ public class TouchInputHandler {
                     setAction(Intent.ACTION_MAIN);
                 }}, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             case "restart activity": {
-                MainActivity activity = (MainActivity) ctx;
+                MainActivity activity = MainActivity.findActivity(ctx);
+                if (activity == null)
+                    return null;
                 return PendingIntent.getActivity(activity, requestCode,
                         Intent.makeRestartActivityTask(activity.getComponentName())
                                 .setData(activity.getTag().isEmpty() ? null : Uri.parse(activity.getTag())),
@@ -553,12 +559,15 @@ public class TouchInputHandler {
             case "exit":
             case "toggle soft keyboard":
             case "toggle additional key bar":
-            case "release pointer and keyboard capture":
+            case "release pointer and keyboard capture": {
+                MainActivity activity = MainActivity.findActivity(ctx);
+                String tag = activity != null ? activity.getTag() : "";
                 return PendingIntent.getBroadcast(ctx, requestCode, new Intent(MainActivity.ACTION_CUSTOM) {{
                     putExtra("what", name);
-                    putExtra(CmdEntryPoint.EXTRA_DOCUMENT_TAG, ((MainActivity) ctx).getTag());
+                    putExtra(CmdEntryPoint.EXTRA_DOCUMENT_TAG, tag);
                     setPackage(ctx.getPackageName());
                 }}, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            }
             default: return null;
         }
     }
@@ -986,7 +995,8 @@ public class TouchInputHandler {
                 return true;
             }
 
-            if (e.getScanCode() == KEY_BACK && e.getDevice().getKeyboardType() != KEYBOARD_TYPE_ALPHABETIC || e.getScanCode() == 0) {
+            InputDevice dev = e.getDevice();
+            if ((e.getScanCode() == KEY_BACK && (dev == null || dev.getKeyboardType() != KEYBOARD_TYPE_ALPHABETIC)) || e.getScanCode() == 0) {
                 backButtonAction.accept(k, e.getAction() == KeyEvent.ACTION_DOWN);
                 return true;
             }
@@ -1026,7 +1036,8 @@ public class TouchInputHandler {
                 if (mRenderData.setCursorPosition(mappedPoint[0], mappedPoint[1]))
                     mInjector.sendCursorMove(mappedPoint[0], mappedPoint[1], false);
             } else if (e.getAction() == MotionEvent.ACTION_MOVE && e.getPointerCount() == 1) {
-                boolean axis_relative_x = e.getDevice().getMotionRange(MotionEvent.AXIS_RELATIVE_X) != null;
+                InputDevice dev = e.getDevice();
+                boolean axis_relative_x = dev != null && dev.getMotionRange(MotionEvent.AXIS_RELATIVE_X) != null;
                 boolean mouse_relative = (e.getSource() & InputDevice.SOURCE_MOUSE_RELATIVE) == InputDevice.SOURCE_MOUSE_RELATIVE;
                 if (axis_relative_x || mouse_relative) {
                     int axisX = axis_relative_x ? MotionEvent.AXIS_RELATIVE_X : MotionEvent.AXIS_X;
@@ -1113,13 +1124,14 @@ public class TouchInputHandler {
             int newButtons = extractButtons(e);
             float newX = e.getX(e.getActionIndex()), newY = e.getY(e.getActionIndex());
             InputDevice dev = e.getDevice();
-            InputDevice.MotionRange rangeX = dev.getMotionRange(MotionEvent.AXIS_X);
-            InputDevice.MotionRange rangeY = dev.getMotionRange(MotionEvent.AXIS_Y);
-            boolean hasTilt = e.getDevice().getMotionRange(MotionEvent.AXIS_TILT) != null;
-            boolean hasOrientation = e.getDevice().getMotionRange(MotionEvent.AXIS_ORIENTATION) != null;
+            InputDevice.MotionRange rangeX = dev != null ? dev.getMotionRange(MotionEvent.AXIS_X) : null;
+            InputDevice.MotionRange rangeY = dev != null ? dev.getMotionRange(MotionEvent.AXIS_Y) : null;
+            boolean hasTilt = dev != null && dev.getMotionRange(MotionEvent.AXIS_TILT) != null;
+            boolean hasOrientation = dev != null && dev.getMotionRange(MotionEvent.AXIS_ORIENTATION) != null;
 
-            if (hasPointerCapture(mActivity.getLorieView()) &&
-                    isExternal(dev) && rangeX != null && rangeY != null) {
+            if (dev != null && hasPointerCapture(mActivity.getLorieView()) &&
+                    isExternal(dev) && rangeX != null && rangeY != null
+                    && rangeX.getMax() > 0 && rangeY.getMax() > 0) {
                 newX *= (float) mMetrics.widthPixels / rangeX.getMax();
                 newY *= (float) mMetrics.heightPixels / rangeY.getMax();
             }

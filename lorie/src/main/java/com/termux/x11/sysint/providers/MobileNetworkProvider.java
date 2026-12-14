@@ -63,33 +63,37 @@ public final class MobileNetworkProvider {
             data.put("connected", cellularConnected);
 
             if (cm != null && cellularNetwork != null) {
-                NetworkCapabilities caps = cm.getNetworkCapabilities(cellularNetwork);
-                if (caps != null) {
-                    data.put("validated", caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED));
-                    data.put("metered", !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED));
-                    data.put("upstreamBandwidthKbps", caps.getLinkUpstreamBandwidthKbps());
-                    data.put("downstreamBandwidthKbps", caps.getLinkDownstreamBandwidthKbps());
-                }
-                LinkProperties lp = cm.getLinkProperties(cellularNetwork);
-                if (lp != null) {
-                    data.put("interfaceName", lp.getInterfaceName());
-                    JSONArray dnsServers = new JSONArray();
-                    for (InetAddress dns : lp.getDnsServers()) {
-                        if (dns != null) {
-                            dnsServers.put(dns.getHostAddress());
-                        }
+                try {
+                    NetworkCapabilities caps = cm.getNetworkCapabilities(cellularNetwork);
+                    if (caps != null) {
+                        data.put("validated", caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED));
+                        data.put("metered", !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED));
+                        data.put("upstreamBandwidthKbps", caps.getLinkUpstreamBandwidthKbps());
+                        data.put("downstreamBandwidthKbps", caps.getLinkDownstreamBandwidthKbps());
                     }
-                    data.put("dnsServers", dnsServers);
-                }
+                    LinkProperties lp = cm.getLinkProperties(cellularNetwork);
+                    if (lp != null) {
+                        data.put("interfaceName", lp.getInterfaceName());
+                        JSONArray dnsServers = new JSONArray();
+                        for (InetAddress dns : lp.getDnsServers()) {
+                            if (dns != null) {
+                                dnsServers.put(dns.getHostAddress());
+                            }
+                        }
+                        data.put("dnsServers", dnsServers);
+                    }
+                } catch (RuntimeException ignored) {}
             }
 
             if (tm != null) {
-                data.put("networkOperatorName", emptyToNull(tm.getNetworkOperatorName()));
-                data.put("simOperatorName", emptyToNull(tm.getSimOperatorName()));
-                data.put("networkCountryIso", emptyToNull(tm.getNetworkCountryIso()));
-                data.put("simState", simStateToString(tm.getSimState()));
-                data.put("phoneType", phoneTypeToString(tm.getPhoneType()));
-                data.put("roaming", tm.isNetworkRoaming());
+                try {
+                    data.put("networkOperatorName", emptyToNull(tm.getNetworkOperatorName()));
+                    data.put("simOperatorName", emptyToNull(tm.getSimOperatorName()));
+                    data.put("networkCountryIso", emptyToNull(tm.getNetworkCountryIso()));
+                    data.put("simState", simStateToString(tm.getSimState()));
+                    data.put("phoneType", phoneTypeToString(tm.getPhoneType()));
+                    data.put("roaming", tm.isNetworkRoaming());
+                } catch (RuntimeException ignored) {}
 
                 if (phoneStateGranted) {
                     try {
@@ -97,7 +101,7 @@ public final class MobileNetworkProvider {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                             data.put("dataEnabled", tm.isDataEnabled());
                         }
-                    } catch (SecurityException se) {
+                    } catch (RuntimeException se) {
                         data.put("dataNetworkType", "restricted");
                     }
                 } else {
@@ -113,19 +117,21 @@ public final class MobileNetworkProvider {
     @Nullable
     private Network findCellularNetwork(@Nullable ConnectivityManager cm) {
         if (cm == null) return null;
-        Network active = cm.getActiveNetwork();
-        if (active != null) {
-            NetworkCapabilities activeCaps = cm.getNetworkCapabilities(active);
-            if (activeCaps != null && activeCaps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
-                return active;
+        try {
+            Network active = cm.getActiveNetwork();
+            if (active != null) {
+                NetworkCapabilities activeCaps = cm.getNetworkCapabilities(active);
+                if (activeCaps != null && activeCaps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
+                    return active;
+                }
             }
-        }
-        for (Network network : cm.getAllNetworks()) {
-            NetworkCapabilities caps = cm.getNetworkCapabilities(network);
-            if (caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
-                return network;
+            for (Network network : cm.getAllNetworks()) {
+                NetworkCapabilities caps = cm.getNetworkCapabilities(network);
+                if (caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
+                    return network;
+                }
             }
-        }
+        } catch (RuntimeException ignored) {}
         return null;
     }
 

@@ -64,7 +64,10 @@ public final class NotificationProvider {
             data.put("channelId", CHANNEL_ID);
 
             JSONArray activeList = new JSONArray();
-            StatusBarNotification[] active = nm.getActiveNotifications();
+            StatusBarNotification[] active = null;
+            try {
+                active = nm.getActiveNotifications();
+            } catch (RuntimeException ignored) {}
             if (active != null) {
                 for (StatusBarNotification sbn : active) {
                     JSONObject nObj = new JSONObject();

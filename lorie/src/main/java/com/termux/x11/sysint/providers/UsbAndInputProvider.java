@@ -35,24 +35,29 @@ public final class UsbAndInputProvider {
 
         JSONObject data = new JSONObject();
         try {
-            Map<String, UsbDevice> devices = usbManager.getDeviceList();
+            Map<String, UsbDevice> devices = null;
+            try {
+                devices = usbManager.getDeviceList();
+            } catch (RuntimeException ignored) {}
             JSONArray list = new JSONArray();
             if (devices != null) {
                 for (UsbDevice dev : devices.values()) {
                     if (dev == null) continue;
-                    JSONObject item = new JSONObject();
-                    item.put("deviceName", dev.getDeviceName());
-                    item.put("deviceId", dev.getDeviceId());
-                    item.put("vendorId", dev.getVendorId());
-                    item.put("productId", dev.getProductId());
-                    item.put("deviceClass", dev.getDeviceClass());
-                    item.put("deviceSubclass", dev.getDeviceSubclass());
-                    item.put("deviceProtocol", dev.getDeviceProtocol());
-                    item.put("interfaceCount", dev.getInterfaceCount());
-                    item.put("manufacturerName", dev.getManufacturerName());
-                    item.put("productName", dev.getProductName());
-                    item.put("hasPermission", usbManager.hasPermission(dev));
-                    list.put(item);
+                    try {
+                        JSONObject item = new JSONObject();
+                        item.put("deviceName", dev.getDeviceName());
+                        item.put("deviceId", dev.getDeviceId());
+                        item.put("vendorId", dev.getVendorId());
+                        item.put("productId", dev.getProductId());
+                        item.put("deviceClass", dev.getDeviceClass());
+                        item.put("deviceSubclass", dev.getDeviceSubclass());
+                        item.put("deviceProtocol", dev.getDeviceProtocol());
+                        item.put("interfaceCount", dev.getInterfaceCount());
+                        item.put("manufacturerName", dev.getManufacturerName());
+                        item.put("productName", dev.getProductName());
+                        item.put("hasPermission", usbManager.hasPermission(dev));
+                        list.put(item);
+                    } catch (RuntimeException ignored) {}
                 }
             }
             data.put("deviceCount", list.length());
@@ -71,7 +76,10 @@ public final class UsbAndInputProvider {
 
         JSONObject data = new JSONObject();
         try {
-            int[] ids = im.getInputDeviceIds();
+            int[] ids = null;
+            try {
+                ids = im.getInputDeviceIds();
+            } catch (RuntimeException ignored) {}
             JSONArray devicesArr = new JSONArray();
             int gamepads = 0;
             int styluses = 0;
@@ -81,7 +89,12 @@ public final class UsbAndInputProvider {
 
             if (ids != null) {
                 for (int id : ids) {
-                    InputDevice dev = im.getInputDevice(id);
+                    InputDevice dev;
+                    try {
+                        dev = im.getInputDevice(id);
+                    } catch (RuntimeException ignored) {
+                        continue;
+                    }
                     if (dev == null) continue;
                     int sources = dev.getSources();
 

@@ -47,18 +47,20 @@ public final class ConnectivitySummaryProvider {
             int downKbps = -1;
 
             if (cm != null) {
-                Network active = cm.getActiveNetwork();
-                if (active != null) {
-                    NetworkCapabilities caps = cm.getNetworkCapabilities(active);
-                    if (caps != null) {
-                        connected = true;
-                        activeType = classifyTransport(caps);
-                        validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
-                        metered = !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
-                        upKbps = caps.getLinkUpstreamBandwidthKbps();
-                        downKbps = caps.getLinkDownstreamBandwidthKbps();
+                try {
+                    Network active = cm.getActiveNetwork();
+                    if (active != null) {
+                        NetworkCapabilities caps = cm.getNetworkCapabilities(active);
+                        if (caps != null) {
+                            connected = true;
+                            activeType = classifyTransport(caps);
+                            validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+                            metered = !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
+                            upKbps = caps.getLinkUpstreamBandwidthKbps();
+                            downKbps = caps.getLinkDownstreamBandwidthKbps();
+                        }
                     }
-                }
+                } catch (RuntimeException ignored) {}
             }
 
             data.put("connected", connected);

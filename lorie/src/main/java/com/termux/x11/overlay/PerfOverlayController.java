@@ -100,7 +100,7 @@ public final class PerfOverlayController implements PerfMonitorEngine.Listener {
             if (attachedToWindowManager && windowManager != null) {
                 try {
                     windowManager.removeViewImmediate(overlayView);
-                } catch (IllegalArgumentException ignored) {}
+                } catch (RuntimeException ignored) {}
             } else {
                 hostContainer.removeView(overlayView);
             }
@@ -152,12 +152,17 @@ public final class PerfOverlayController implements PerfMonitorEngine.Listener {
 
                 @Override
                 public void onTapped() {
-                    PerformanceDashboardActivity.launch(activity);
+                    try {
+                        PerformanceDashboardActivity.launch(activity);
+                    } catch (RuntimeException ignored) {}
                 }
             });
 
             try {
                 if (windowManager != null) {
+                    if (overlayView.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) overlayView.getParent()).removeView(overlayView);
+                    }
                     windowManager.addView(overlayView, windowParams);
                     attachedToWindowManager = true;
                     return;
@@ -168,6 +173,9 @@ public final class PerfOverlayController implements PerfMonitorEngine.Listener {
         }
 
         // In-App HUD overlay inside MainActivity (zero special permissions required)
+        if (overlayView.getParent() instanceof ViewGroup) {
+            ((ViewGroup) overlayView.getParent()).removeView(overlayView);
+        }
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -197,7 +205,9 @@ public final class PerfOverlayController implements PerfMonitorEngine.Listener {
 
             @Override
             public void onTapped() {
-                PerformanceDashboardActivity.launch(activity);
+                try {
+                    PerformanceDashboardActivity.launch(activity);
+                } catch (RuntimeException ignored) {}
             }
         });
     }

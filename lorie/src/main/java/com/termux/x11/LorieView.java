@@ -137,6 +137,8 @@ public class LorieView extends FrameLayout implements InputStub {
         int currentPos = 1, requestedPos;
         boolean resetCursorPosition;
         void sendCursorPosition() {
+            if (mIMM == null)
+                return;
             if (resetCursorPosition) {
                 mIMM.updateSelection(LorieView.this, -1, -1, -1, -1);
                 currentPos = 1;
@@ -168,7 +170,7 @@ public class LorieView extends FrameLayout implements InputStub {
         }
 
         void sendKeysWithoutCtrlAlt(Runnable keys) {
-            if (activity.mExtraKeys != null)
+            if (activity != null && activity.mExtraKeys != null)
                 activity.mExtraKeys.withoutCtrlAlt(keys);
             else
                 keys.run();
@@ -231,7 +233,7 @@ public class LorieView extends FrameLayout implements InputStub {
 
             currentComposingText = reuse ? newText : null;
 
-            if (activity.useTermuxEKBarBehaviour && activity.mExtraKeys != null)
+            if (activity != null && activity.useTermuxEKBarBehaviour && activity.mExtraKeys != null)
                 activity.mExtraKeys.unsetSpecialKeys();
             commitedText = true;
             return true;
@@ -248,8 +250,10 @@ public class LorieView extends FrameLayout implements InputStub {
                         sendKeysWithoutCtrlAlt(() -> sendKey(KeyEvent.KEYCODE_DPAD_RIGHT));
                 }
 
-                mIMM.updateSelection(LorieView.this, -1, -1, -1, -1);
-                mIMM.updateSelection(LorieView.this, 1, 1, -1, -1);
+                if (mIMM != null) {
+                    mIMM.updateSelection(LorieView.this, -1, -1, -1, -1);
+                    mIMM.updateSelection(LorieView.this, 1, 1, -1, -1);
+                }
                 currentPos = 1;
             } else if (mBatchEditNesting > 0){
                 // Most likely gboard following whitespace and wants to remove it
@@ -290,10 +294,12 @@ public class LorieView extends FrameLayout implements InputStub {
 
         @Override
         public boolean requestCursorUpdates(int cursorUpdateMode) {
-            mIMM.updateCursorAnchorInfo(LorieView.this, new CursorAnchorInfo.Builder()
-                    .setComposingText(-1, null)
-                    .setSelectionRange(currentPos, currentPos)
-                    .build());
+            if (mIMM != null) {
+                mIMM.updateCursorAnchorInfo(LorieView.this, new CursorAnchorInfo.Builder()
+                        .setComposingText(-1, null)
+                        .setSelectionRange(currentPos, currentPos)
+                        .build());
+            }
             return true;
         }
 
@@ -345,6 +351,8 @@ public class LorieView extends FrameLayout implements InputStub {
     private final int[] cursorState = new int[6];
     private final Choreographer.FrameCallback cursorPlacer = new Choreographer.FrameCallback() {
         @Override public void doFrame(long frameTimeNanos) {
+            if (!isAttachedToWindow())
+                return;
             placeCursor();
             Choreographer.getInstance().postFrameCallback(this);
         }
@@ -354,7 +362,8 @@ public class LorieView extends FrameLayout implements InputStub {
         @Override public void surfaceCreated(@NonNull SurfaceHolder holder) {}
 
         @Override public void surfaceChanged(@NonNull SurfaceHolder holder, int f, int width, int height) {
-            activity.windowChanged(holder.getSurface());
+            if (activity != null)
+                activity.windowChanged(holder.getSurface());
             width = getMeasuredWidth();
             height = getMeasuredHeight();
 
@@ -363,18 +372,21 @@ public class LorieView extends FrameLayout implements InputStub {
         }
 
         @Override public void surfaceDestroyed(@NonNull SurfaceHolder holder) {
-            activity.windowChanged(null);
+            if (activity != null)
+                activity.windowChanged(null);
         }
     };
     private final SurfaceHolder.Callback mCursorSurfaceCallback = new SurfaceHolder.Callback() {
         @Override public void surfaceCreated(@NonNull SurfaceHolder holder) {}
 
         @Override public void surfaceChanged(@NonNull SurfaceHolder holder, int f, int width, int height) {
-            activity.cursorWindowChanged(holder.getSurface());
+            if (activity != null)
+                activity.cursorWindowChanged(holder.getSurface());
         }
 
         @Override public void surfaceDestroyed(@NonNull SurfaceHolder holder) {
-            activity.cursorWindowChanged(null);
+            if (activity != null)
+                activity.cursorWindowChanged(null);
         }
     };
 
@@ -423,6 +435,7 @@ public class LorieView extends FrameLayout implements InputStub {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
+        Choreographer.getInstance().removeFrameCallback(cursorPlacer);
         Choreographer.getInstance().postFrameCallback(cursorPlacer);
     }
 
@@ -444,8 +457,10 @@ public class LorieView extends FrameLayout implements InputStub {
     void sendSurface() {
         Surface surface = pictureView.getHolder().getSurface();
         Surface cursorSurface = cursorView.getHolder().getSurface();
-        activity.windowChanged(surface != null && surface.isValid() ? surface : null);
-        activity.cursorWindowChanged(cursorSurface != null && cursorSurface.isValid() ? cursorSurface : null);
+        if (activity != null) {
+            activity.windowChanged(surface != null && surface.isValid() ? surface : null);
+            activity.cursorWindowChanged(cursorSurface != null && cursorSurface.isValid() ? cursorSurface : null);
+        }
         updateViewport();
     }
 
@@ -473,6 +488,8 @@ public class LorieView extends FrameLayout implements InputStub {
 
     /** Shows or hides the soft keyboard for this view, the same way focusing an editable field would. */
     public void setKeyboardVisible(boolean visible) {
+        if (mIMM == null)
+            return;
         if (visible) {
             requestFocus();
             mIMM.showSoftInput(this, 0);
@@ -486,35 +503,51 @@ public class LorieView extends FrameLayout implements InputStub {
             setKeyboardVisible(insets == null || !insets.isVisible(WindowInsets.Type.ime()));
         } else {
             requestFocus();
-            mIMM.toggleSoftInput(InputMethodManager.SHOW_FORCED, 0);
+            if (mIMM != null)
+                mIMM.toggleSoftInput(InputMethodManager.SHOW_FORCED, 0);
         }
     }
 
     void getDimensionsFromSettings(int width, int height) {
+        if (activity == null || activity.prefs == null) {
+            setCvtDimensions(width, height);
+            return;
+        }
         Prefs prefs = activity.prefs;
-        int w = width;
-        int h = height;
+        int w = Math.max(8, width);
+        int h = Math.max(8, height);
         switch(prefs.displayResolutionMode.get()) {
             case "scaled": {
-                int scale = prefs.displayScale.get();
+                int scale = Math.max(10, prefs.displayScale.get());
                 w = width * 100 / scale;
                 h = height * 100 / scale;
                 break;
             }
             case "exact": {
-                String[] resolution = prefs.displayResolutionExact.get().split("x");
-                w = Integer.parseInt(resolution[0]);
-                h = Integer.parseInt(resolution[1]);
+                try {
+                    String[] resolution = prefs.displayResolutionExact.get().split("x");
+                    if (resolution.length < 2)
+                        throw new NumberFormatException();
+                    w = Integer.parseInt(resolution[0].trim());
+                    h = Integer.parseInt(resolution[1].trim());
+                    if (w <= 0 || h <= 0)
+                        throw new NumberFormatException();
+                } catch (NumberFormatException | ArrayIndexOutOfBoundsException | PatternSyntaxException ignored) {
+                    w = 1280;
+                    h = 1024;
+                }
                 break;
             }
             case "custom": {
                 try {
                     String[] resolution = prefs.displayResolutionCustom.get().split("x");
-                    w = Integer.parseInt(resolution[0]);
-                    h = Integer.parseInt(resolution[1]);
+                    if (resolution.length < 2)
+                        throw new NumberFormatException();
+                    w = Integer.parseInt(resolution[0].trim());
+                    h = Integer.parseInt(resolution[1].trim());
                     if (w <= 0 || h <= 0)
                         throw new NumberFormatException();
-                } catch (NumberFormatException | PatternSyntaxException ignored) {
+                } catch (NumberFormatException | ArrayIndexOutOfBoundsException | PatternSyntaxException ignored) {
                     w = 1280;
                     h = 1024;
                 }
@@ -531,16 +564,20 @@ public class LorieView extends FrameLayout implements InputStub {
     // The X screen ends up slightly smaller than requested, libxcvt rounds the mode width down.
     private void setCvtDimensions(int width, int height) {
         int granularity = 8; // horizontal granularity of a cvt mode
-        int rounded = Math.max(granularity, width - width % granularity);
+        int safeWidth = Math.max(granularity, width);
+        int safeHeight = Math.max(granularity, height);
+        int rounded = Math.max(granularity, safeWidth - safeWidth % granularity);
         // 1366 is not a multiple of it, and libxcvt makes an exception for exactly this size.
-        p.set(rounded == 1360 && height == 768 ? 1366 : rounded, height);
+        p.set(rounded == 1360 && safeHeight == 768 ? 1366 : rounded, safeHeight);
     }
 
     private Matrix getInputTransform() {
         inputTransform.reset();
-        inputTransform.postTranslate(-inputViewport.left, -inputViewport.top);
-        inputTransform.postScale(inputSourceWidth / (float) inputViewport.width(), inputSourceHeight / (float) inputViewport.height());
-        inputTransform.postTranslate(inputSourceLeft, inputSourceTop);
+        if (inputViewport.width() > 0 && inputViewport.height() > 0) {
+            inputTransform.postTranslate(-inputViewport.left, -inputViewport.top);
+            inputTransform.postScale(inputSourceWidth / (float) inputViewport.width(), inputSourceHeight / (float) inputViewport.height());
+            inputTransform.postTranslate(inputSourceLeft, inputSourceTop);
+        }
         return new Matrix(inputTransform);
     }
 
@@ -556,12 +593,12 @@ public class LorieView extends FrameLayout implements InputStub {
 
         if (getDisplay() == null || getDisplay().getDisplayId() == Display.DEFAULT_DISPLAY)
             name = "builtin";
-        else if (SamsungDexUtils.checkDeXEnabled(activity))
+        else if (activity != null && SamsungDexUtils.checkDeXEnabled(activity))
             name = "dex";
         else
             name = "external";
 
-        if (nativeLoaded)
+        if (nativeLoaded && mNativeContext != 0)
             sendWindowChange(mNativeContext, p.x, p.y, framerate, name);
     }
 
@@ -617,7 +654,7 @@ public class LorieView extends FrameLayout implements InputStub {
     }
 
     private void updateViewport() {
-        Prefs prefs = activity.prefs;
+        Prefs prefs = activity != null ? activity.prefs : null;
 
         int surfaceW = getMeasuredWidth(), surfaceH = getMeasuredHeight();
         // Views the insets reserve room for are hidden while the dimensions are frozen.
@@ -637,8 +674,9 @@ public class LorieView extends FrameLayout implements InputStub {
         int drawW = availableW;
         int drawH = availableH;
 
+        boolean stretch = prefs != null && prefs.displayStretch.get();
         // A floating window is given the aspect ratio of the picture, stretching it there is pointless.
-        if (dimensionsFrozen || !prefs.displayStretch.get()) {
+        if ((dimensionsFrozen || !stretch) && p.x > 0 && p.y > 0) {
             if (drawW > drawH * p.x / p.y)
                 drawW = drawH * p.x / p.y;
             else
@@ -659,7 +697,7 @@ public class LorieView extends FrameLayout implements InputStub {
             inputSourceWidth = p.x;
             inputSourceHeight = p.y;
         }
-        if (nativeLoaded)
+        if (nativeLoaded && mNativeContext != 0)
             setViewport(mNativeContext, viewport.left, viewport.top, viewport.width(), viewport.height(), p.x, p.y, hiddenBottom);
 
         updateInputTransform();
@@ -707,7 +745,7 @@ public class LorieView extends FrameLayout implements InputStub {
         if (hardwareKbdScancodesWorkaround)
             return false;
 
-        return activity.handleKey(event);
+        return activity != null && activity.handleKey(event);
     }
 
     @Override
@@ -725,20 +763,27 @@ public class LorieView extends FrameLayout implements InputStub {
     ClipboardManager.OnPrimaryClipChangedListener clipboardListener = this::handleClipboardChange;
 
     public void reloadPreferences(Prefs p) {
+        if (p == null)
+            return;
         String filtering = p.displayFilteringMode.get();
         hardwareKbdScancodesWorkaround = p.hardwareKbdScancodesWorkaround.get();
         clipboardSyncEnabled = p.clipboardEnable.get();
-        if (nativeLoaded) {
+        if (nativeLoaded && mNativeContext != 0) {
             setFiltering(mNativeContext, "nearest".equals(filtering) ? GLES20.GL_NEAREST : GLES20.GL_LINEAR);
             setFollowCursorPan(mNativeContext, p.zoomFollowsCursor.get());
             setClipboardSyncEnabled(mNativeContext, clipboardSyncEnabled, clipboardSyncEnabled);
         }
-        activity.mInputHandler.refreshInputDevices();
+        if (activity != null && activity.mInputHandler != null)
+            activity.mInputHandler.refreshInputDevices();
     }
 
     // It is used in native code
     void setClipboardText(String text) {
-        clipboard.setPrimaryClip(ClipData.newPlainText("X11 clipboard", text));
+        if (clipboard == null)
+            return;
+        try {
+            clipboard.setPrimaryClip(ClipData.newPlainText("X11 clipboard", text));
+        } catch (RuntimeException ignored) {}
 
         // Android does not send PrimaryClipChanged event to the window which posted event
         // But in the case we are owning focus and clipboard is unchanged it will be replaced by the same value on X server side.
@@ -748,14 +793,19 @@ public class LorieView extends FrameLayout implements InputStub {
 
     /** @noinspection unused*/ // It is used in native code
     void requestClipboard() {
-        ClipDescription desc = clipboardSyncEnabled ? clipboard.getPrimaryClipDescription() : null;
-        boolean isText = desc != null && (desc.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) || desc.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML));
-        CharSequence clip = isText ? clipboard.getText() : null;
-        String text = clip != null ? clip.toString() : "";
+        String text = "";
+        if (clipboardSyncEnabled && clipboard != null) {
+            try {
+                ClipDescription desc = clipboard.getPrimaryClipDescription();
+                boolean isText = desc != null && (desc.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) || desc.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML));
+                CharSequence clip = isText ? clipboard.getText() : null;
+                text = clip != null ? clip.toString() : "";
+            } catch (RuntimeException ignored) {}
+        }
 
         // A requesting X11 client blocks on a SelectionNotify, so this must always answer, even
         // with an empty string, or the request is left unresolved.
-        if (nativeLoaded)
+        if (nativeLoaded && mNativeContext != 0)
             sendClipboardEvent(mNativeContext, text.getBytes(UTF_8));
         if (!text.isEmpty())
             Log.d("CLIP", "sending clipboard contents: " + text);
@@ -766,7 +816,14 @@ public class LorieView extends FrameLayout implements InputStub {
     }
 
     public void checkForClipboardChange() {
-        ClipDescription desc = clipboard.getPrimaryClipDescription();
+        if (clipboard == null)
+            return;
+        ClipDescription desc;
+        try {
+            desc = clipboard.getPrimaryClipDescription();
+        } catch (RuntimeException ignored) {
+            return;
+        }
         // Below API 26 the clipboard carries no timestamp, so every change looks like a new one.
         long timestamp = desc == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O ? lastClipboardTimestamp + 1 : desc.getTimestamp();
         if (clipboardSyncEnabled && desc != null &&
@@ -775,7 +832,7 @@ public class LorieView extends FrameLayout implements InputStub {
                 (desc.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) ||
                         desc.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML))) {
             lastClipboardTimestamp = timestamp;
-            if (nativeLoaded)
+            if (nativeLoaded && mNativeContext != 0)
                 sendClipboardAnnounce(mNativeContext);
             Log.d("CLIP", "sending clipboard announce");
         }
@@ -787,18 +844,24 @@ public class LorieView extends FrameLayout implements InputStub {
 
         requestFocus();
 
-        if (clipboardSyncEnabled && hasFocus) {
-            clipboard.addPrimaryClipChangedListener(clipboardListener);
-            checkForClipboardChange();
-        } else
-            clipboard.removePrimaryClipChangedListener(clipboardListener);
+        if (clipboard != null) {
+            try {
+                if (clipboardSyncEnabled && hasFocus) {
+                    clipboard.addPrimaryClipChangedListener(clipboardListener);
+                    checkForClipboardChange();
+                } else {
+                    clipboard.removePrimaryClipChangedListener(clipboardListener);
+                }
+            } catch (RuntimeException ignored) {}
+        }
 
-        activity.mInputHandler.refreshInputDevices();
+        if (activity != null && activity.mInputHandler != null)
+            activity.mInputHandler.refreshInputDevices();
     }
 
     @Override
     public InputConnection onCreateInputConnection(EditorInfo outAttrs) {
-        if (activity.prefs.enforceCharBasedInput.get())
+        if (activity != null && activity.prefs != null && activity.prefs.enforceCharBasedInput.get())
             outAttrs.inputType = InputType.TYPE_NULL;
         else
             outAttrs.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_NORMAL;
@@ -818,10 +881,12 @@ public class LorieView extends FrameLayout implements InputStub {
      * @noinspection unused
      */
     @Keep void resetIme() {
-        if (!commitedText)
+        if (!commitedText || mIMM == null)
             return;
 
         postDelayed(() -> {
+            if (mIMM == null)
+                return;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
                 mIMM.invalidateInput(this);
             else
@@ -846,40 +911,40 @@ public class LorieView extends FrameLayout implements InputStub {
     @FastNative private native void sendSync(long ptr, int serial);
 
     // Public API stays free of the native pointer; it's threaded through to an overload below.
-    public void connect(int fd) { if (nativeLoaded) connect(mNativeContext, fd); }
+    public void connect(int fd) { if (nativeLoaded && mNativeContext != 0) connect(mNativeContext, fd); }
     @FastNative private static native void connect(long ptr, int fd);
 
-    public boolean connected() { return nativeLoaded && connected(mNativeContext); }
+    public boolean connected() { return nativeLoaded && mNativeContext != 0 && connected(mNativeContext); }
     @CriticalNative private static native boolean connected(long ptr);
 
-    public void startLogcat(int fd) { if (nativeLoaded) startLogcat(mNativeContext, fd); }
+    public void startLogcat(int fd) { if (nativeLoaded && mNativeContext != 0) startLogcat(mNativeContext, fd); }
     @FastNative private static native void startLogcat(long ptr, int fd);
 
     public void adjustRendererZoom(int delta) {
         rendererZoom = MathUtils.clamp(rendererZoom + delta, 100, 400);
-        if (nativeLoaded) setRendererZoom(mNativeContext, Math.round(rendererZoom));
+        if (nativeLoaded && mNativeContext != 0) setRendererZoom(mNativeContext, Math.round(rendererZoom));
     }
 
     /** Multiplies the current zoom by {@code factor}; returns the resulting percentage (100-400). */
     public int adjustRendererZoomByFactor(float factor) {
         rendererZoom = MathUtils.clamp(rendererZoom * factor, 100f, 400f);
-        if (nativeLoaded) setRendererZoom(mNativeContext, Math.round(rendererZoom));
+        if (nativeLoaded && mNativeContext != 0) setRendererZoom(mNativeContext, Math.round(rendererZoom));
         return Math.round(rendererZoom);
     }
 
     /** Pins a source point to a fraction of the viewport, so pan follows a pinch instead of the cursor. */
     public void setPinchZoomFocus(float sourceX, float sourceY, float fracX, float fracY) {
-        if (nativeLoaded) setZoomAnchor(mNativeContext, sourceX, sourceY, fracX, fracY);
+        if (nativeLoaded && mNativeContext != 0) setZoomAnchor(mNativeContext, sourceX, sourceY, fracX, fracY);
     }
 
     /** Resumes normal cursor-following pan once a pinch ends. */
     public void clearPinchZoomFocus() {
-        if (nativeLoaded) clearZoomAnchor(mNativeContext);
+        if (nativeLoaded && mNativeContext != 0) clearZoomAnchor(mNativeContext);
     }
 
     /** The real X11 pointer position - unlike RenderData's copy, always accurate in trackpad mode. */
     public PointF getRealCursorPosition() {
-        if (!nativeLoaded) return new PointF(0f, 0f);
+        if (!nativeLoaded || mNativeContext == 0) return new PointF(0f, 0f);
         long packed = getCursorPosition(mNativeContext);
         return new PointF((float) (packed >>> 32), (float) (packed & 0xFFFFFFFFL));
     }
@@ -894,7 +959,7 @@ public class LorieView extends FrameLayout implements InputStub {
 
     /** Asks the X server to echo {@code serial} back once every event sent before this one has actually been applied. */
     public void sendSync(int serial) {
-        if (nativeLoaded) sendSync(mNativeContext, serial);
+        if (nativeLoaded && mNativeContext != 0) sendSync(mNativeContext, serial);
     }
 
     @Keep
@@ -916,37 +981,37 @@ public class LorieView extends FrameLayout implements InputStub {
 
     public void resetRendererZoom() {
         rendererZoom = 100f;
-        if (nativeLoaded) setRendererZoom(mNativeContext, Math.round(rendererZoom));
+        if (nativeLoaded && mNativeContext != 0) setRendererZoom(mNativeContext, Math.round(rendererZoom));
     }
 
     public void onPictureInPictureModeChanged(boolean isInPictureInPictureMode) {
         freezeDimensions(isInPictureInPictureMode);
         // Zooming a floating window makes no sense, but the zoom is restored along with the size.
-        if (nativeLoaded) setRendererZoom(mNativeContext, isInPictureInPictureMode ? 100 : Math.round(rendererZoom));
+        if (nativeLoaded && mNativeContext != 0) setRendererZoom(mNativeContext, isInPictureInPictureMode ? 100 : Math.round(rendererZoom));
     }
 
-    public void sendMouseEvent(float x, float y, int whichButton, boolean buttonDown, boolean relative) { if (nativeLoaded) sendMouseEvent(mNativeContext, x, y, whichButton, buttonDown, relative); }
+    public void sendMouseEvent(float x, float y, int whichButton, boolean buttonDown, boolean relative) { if (nativeLoaded && mNativeContext != 0) sendMouseEvent(mNativeContext, x, y, whichButton, buttonDown, relative); }
     @FastNative private native void sendMouseEvent(long ptr, float x, float y, int whichButton, boolean buttonDown, boolean relative);
 
-    public void sendTouchEvent(int action, int id, int x, int y) { if (nativeLoaded) sendTouchEvent(mNativeContext, action, id, x, y); }
+    public void sendTouchEvent(int action, int id, int x, int y) { if (nativeLoaded && mNativeContext != 0) sendTouchEvent(mNativeContext, action, id, x, y); }
     @FastNative private native void sendTouchEvent(long ptr, int action, int id, int x, int y);
 
-    public void sendStylusEvent(float x, float y, int pressure, int tiltX, int tiltY, int orientation, int buttons, boolean eraser, boolean mouseMode) { if (nativeLoaded) sendStylusEvent(mNativeContext, x, y, pressure, tiltX, tiltY, orientation, buttons, eraser, mouseMode); }
+    public void sendStylusEvent(float x, float y, int pressure, int tiltX, int tiltY, int orientation, int buttons, boolean eraser, boolean mouseMode) { if (nativeLoaded && mNativeContext != 0) sendStylusEvent(mNativeContext, x, y, pressure, tiltX, tiltY, orientation, buttons, eraser, mouseMode); }
     @FastNative private native void sendStylusEvent(long ptr, float x, float y, int pressure, int tiltX, int tiltY, int orientation, int buttons, boolean eraser, boolean mouseMode);
 
-    public void requestStylusEnabled(boolean enabled) { if (nativeLoaded) requestStylusEnabled(mNativeContext, enabled); }
+    public void requestStylusEnabled(boolean enabled) { if (nativeLoaded && mNativeContext != 0) requestStylusEnabled(mNativeContext, enabled); }
     @FastNative private native void requestStylusEnabled(long ptr, boolean enabled);
 
-    public void sendLockKeysState(int state) { if (nativeLoaded) sendLockKeysState(mNativeContext, state); }
+    public void sendLockKeysState(int state) { if (nativeLoaded && mNativeContext != 0) sendLockKeysState(mNativeContext, state); }
     @FastNative private native void sendLockKeysState(long ptr, int state);
 
-    public boolean sendKeyEvent(int scanCode, int keyCode, boolean keyDown) { return nativeLoaded && sendKeyEvent(mNativeContext, scanCode, keyCode, keyDown); }
+    public boolean sendKeyEvent(int scanCode, int keyCode, boolean keyDown) { return nativeLoaded && mNativeContext != 0 && sendKeyEvent(mNativeContext, scanCode, keyCode, keyDown); }
     @FastNative private native boolean sendKeyEvent(long ptr, int scanCode, int keyCode, boolean keyDown);
 
-    public void sendTextEvent(byte[] text) { if (nativeLoaded) sendTextEvent(mNativeContext, text); }
+    public void sendTextEvent(byte[] text) { if (nativeLoaded && mNativeContext != 0) sendTextEvent(mNativeContext, text); }
     @FastNative private native void sendTextEvent(long ptr, byte[] text);
 
-    public boolean requestConnection() { return nativeLoaded && requestConnection(mNativeContext); }
+    public boolean requestConnection() { return nativeLoaded && mNativeContext != 0 && requestConnection(mNativeContext); }
     @CriticalNative private static native boolean requestConnection(long ptr);
 
     public static long getLastInputTimestamp() { return nativeLoaded ? nativeGetLastInputTimestamp() : 0L; }

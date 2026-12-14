@@ -55,11 +55,18 @@ public class LorieApp extends Application {
     private final SharedPreferences.OnSharedPreferenceChangeListener preferencesChangedListener = (__, key) -> {
         if ("sysintBridgeEnabled".equals(key) || "sysintBridgePort".equals(key)) {
             if (systemIntegrationManager != null) {
-                systemIntegrationManager.syncBridgeWithPreferences();
+                systemIntegrationManager.syncBridgeWithPreferencesAsync();
             }
         }
-        for (MainActivity activity : MainActivity.getInstances())
-            activity.onPreferencesChanged(key);
+        Runnable notifyActivities = () -> {
+            for (MainActivity activity : MainActivity.getInstances())
+                activity.onPreferencesChanged(key);
+        };
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            notifyActivities.run();
+        } else {
+            MainActivity.handler.post(notifyActivities);
+        }
     };
 
     public SystemIntegrationManager getSystemIntegrationManager() {
@@ -114,7 +121,7 @@ public class LorieApp extends Application {
         secondaryPrefs.get().registerOnSharedPreferenceChangeListener(preferencesChangedListener);
 
         String channelId = getResources().getString(R.string.lorie_app_name);
-        if (SDK_INT >= VERSION_CODES.O) {
+        if (SDK_INT >= VERSION_CODES.O && notificationManager != null) {
             NotificationChannel channel = new NotificationChannel(channelId, channelId, NotificationManager.IMPORTANCE_HIGH);
             channel.setImportance(NotificationManager.IMPORTANCE_HIGH);
             channel.setLockscreenVisibility(Notification.VISIBILITY_SECRET);
@@ -135,7 +142,7 @@ public class LorieApp extends Application {
                 .setColor(0xFF607D8B)
                 .build();
 
-        getSystemIntegrationManager().syncBridgeWithPreferences();
+        getSystemIntegrationManager().syncBridgeWithPreferencesAsync();
     }
 
     @Override
@@ -151,29 +158,58 @@ public class LorieApp extends Application {
 
     /** Picks builtInPrefs or secondaryPrefs depending on which display ctx's window is on. */
     public Prefs getPrefs(Context ctx) {
-        boolean isSecondaryDisplay = ((WindowManager) ctx.getSystemService(WINDOW_SERVICE))
-                .getDefaultDisplay().getDisplayId() != Display.DEFAULT_DISPLAY;
+        boolean isSecondaryDisplay = false;
+        if (ctx != null) {
+            try {
+                Display display = null;
+                if (SDK_INT >= VERSION_CODES.R) {
+                    try {
+                        display = ctx.getDisplay();
+                    } catch (UnsupportedOperationException ignored) {}
+                }
+                if (display == null) {
+                    WindowManager wm = (WindowManager) ctx.getSystemService(WINDOW_SERVICE);
+                    if (wm != null)
+                        display = wm.getDefaultDisplay();
+                }
+                isSecondaryDisplay = display != null && display.getDisplayId() != Display.DEFAULT_DISPLAY;
+            } catch (UnsupportedOperationException | SecurityException | NullPointerException ignored) {
+                isSecondaryDisplay = false;
+            }
+        }
         return (isSecondaryDisplay && builtInPrefs.storeSecondaryDisplayPreferencesSeparately.get())
                 ? secondaryPrefs : builtInPrefs;
     }
 
     public void onActivityResumed(MainActivity activity) {
-        notificationManager.notify(NOTIFICATION_ID, buildNotification(activity));
+        if (notificationManager == null || activity == null)
+            return;
+        try {
+            notificationManager.notify(NOTIFICATION_ID, buildNotification(activity));
+        } catch (RuntimeException e) {
+            Log.w("LorieApp", "Unable to show session notification", e);
+        }
     }
 
     public void onActivityPaused() {
-        notificationManager.cancel(NOTIFICATION_ID);
+        if (notificationManager == null)
+            return;
+        try {
+            notificationManager.cancel(NOTIFICATION_ID);
+        } catch (RuntimeException ignored) {}
     }
 
     void refreshNotificationIfShown() {
         MainActivity activity = MainActivity.getFocusedOrAnyInstance();
-        if (activity == null)
+        if (activity == null || notificationManager == null)
             return;
-        for (StatusBarNotification notification : notificationManager.getActiveNotifications())
-            if (notification.getId() == NOTIFICATION_ID) {
-                notificationManager.notify(NOTIFICATION_ID, buildNotification(activity));
-                return;
-            }
+        try {
+            for (StatusBarNotification notification : notificationManager.getActiveNotifications())
+                if (notification.getId() == NOTIFICATION_ID) {
+                    notificationManager.notify(NOTIFICATION_ID, buildNotification(activity));
+                    return;
+                }
+        } catch (RuntimeException ignored) {}
     }
 
     private Notification buildNotification(MainActivity activity) {
@@ -237,7 +273,7 @@ public class LorieApp extends Application {
             case ACTION_PREFERENCES_CHANGED: {
                 String changedKey = intent.getStringExtra("key");
                 if ("sysintBridgeEnabled".equals(changedKey) || "sysintBridgePort".equals(changedKey)) {
-                    getSystemIntegrationManager().syncBridgeWithPreferences();
+                    getSystemIntegrationManager().syncBridgeWithPreferencesAsync();
                 }
                 for (MainActivity a : MainActivity.getInstances()) {
                     a.prefs = getPrefs(a);
@@ -247,7 +283,7 @@ public class LorieApp extends Application {
             }
             case MainActivity.ACTION_CUSTOM:
                 Log.d("ACTION_CUSTOM", "action " + intent.getStringExtra("what"));
-                if (activity != null)
+                if (activity != null && activity.mInputHandler != null)
                     activity.mInputHandler.extractUserActionFromPreferences(activity.prefs, intent.getStringExtra("what")).accept(0, true);
                 break;
         }

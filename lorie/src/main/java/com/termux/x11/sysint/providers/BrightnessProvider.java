@@ -44,16 +44,20 @@ public final class BrightnessProvider {
             boolean canWrite = SysIntPermissions.canWriteSystemSettings(context);
             data.put("canWriteSystemSettings", canWrite);
 
-            int rawBrightness = Settings.System.getInt(
-                    context.getContentResolver(),
-                    Settings.System.SCREEN_BRIGHTNESS,
-                    -1
-            );
-            int mode = Settings.System.getInt(
-                    context.getContentResolver(),
-                    Settings.System.SCREEN_BRIGHTNESS_MODE,
-                    -1
-            );
+            int rawBrightness = -1;
+            int mode = -1;
+            try {
+                rawBrightness = Settings.System.getInt(
+                        context.getContentResolver(),
+                        Settings.System.SCREEN_BRIGHTNESS,
+                        -1
+                );
+                mode = Settings.System.getInt(
+                        context.getContentResolver(),
+                        Settings.System.SCREEN_BRIGHTNESS_MODE,
+                        -1
+                );
+            } catch (RuntimeException ignored) {}
 
             if (rawBrightness >= 0) {
                 int clamped = Math.max(0, Math.min(255, rawBrightness));

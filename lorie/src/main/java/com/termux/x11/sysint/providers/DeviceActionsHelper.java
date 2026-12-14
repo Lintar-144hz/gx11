@@ -62,7 +62,9 @@ public final class DeviceActionsHelper {
         if (!(context instanceof Activity)) {
             chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         }
-        context.startActivity(chooser);
+        try {
+            context.startActivity(chooser);
+        } catch (android.content.ActivityNotFoundException | SecurityException ignored) {}
     }
 
     public static void shareUri(@NonNull Context context, @NonNull Uri uri, @NonNull String mimeType, @NonNull String title) {
@@ -74,7 +76,9 @@ public final class DeviceActionsHelper {
         if (!(context instanceof Activity)) {
             chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         }
-        context.startActivity(chooser);
+        try {
+            context.startActivity(chooser);
+        } catch (android.content.ActivityNotFoundException | SecurityException ignored) {}
     }
 
     @NonNull

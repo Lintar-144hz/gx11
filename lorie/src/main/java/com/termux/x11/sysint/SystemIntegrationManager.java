@@ -35,6 +35,9 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 
 public final class SystemIntegrationManager {
     private static final String TAG = "SystemIntegrationMgr";
@@ -61,6 +64,11 @@ public final class SystemIntegrationManager {
     private final ConnectivitySummaryProvider connectivitySummaryProvider;
     private final SysIntDispatcher dispatcher;
     private final SysIntBridgeServer bridgeServer;
+    private final ExecutorService bridgeExecutor = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "XENUS-SysInt-BridgeSync");
+        t.setDaemon(true);
+        return t;
+    });
 
     public SystemIntegrationManager(@NonNull Context context) {
         this.context = context.getApplicationContext();
@@ -153,6 +161,15 @@ public final class SystemIntegrationManager {
         return getPrefs().getBoolean("sysintExposeSensors", true);
     }
 
+    public void syncBridgeWithPreferencesAsync() {
+        if (bridgeExecutor.isShutdown()) {
+            return;
+        }
+        try {
+            bridgeExecutor.execute(this::syncBridgeWithPreferences);
+        } catch (RejectedExecutionException ignored) {}
+    }
+
     public synchronized void syncBridgeWithPreferences() {
         boolean enabled = isBridgeEnabled();
         int port = getConfiguredBridgePort();
@@ -167,12 +184,13 @@ public final class SystemIntegrationManager {
         try {
             tokenStore.getOrCreateToken();
             bridgeServer.start(port);
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
             Log.e(TAG, "Failed to start XENUS SysInt bridge on 127.0.0.1:" + port, e);
         }
     }
 
     public synchronized void shutdown() {
+        bridgeExecutor.shutdownNow();
         bridgeServer.stop();
     }
 

@@ -92,6 +92,8 @@ public final class MediaCapabilityProvider {
             return SysIntResult.error(SysIntStatus.ERROR, "Camera metadata query failed: " + cae.getMessage());
         } catch (SecurityException se) {
             return SysIntResult.permissionRequired(Manifest.permission.CAMERA, "Camera access rejected by OS: " + se.getMessage(), data);
+        } catch (RuntimeException re) {
+            return SysIntResult.error(SysIntStatus.ERROR, "Camera service error: " + re.getMessage());
         } catch (JSONException ignored) {}
 
         return SysIntResult.ok(data);
@@ -110,22 +112,24 @@ public final class MediaCapabilityProvider {
             data.put("recordAudioPermissionGranted", permissionGranted);
             data.put("permissionRequiredForCapture", Manifest.permission.RECORD_AUDIO);
             if (am != null) {
-                data.put("microphoneMuted", am.isMicrophoneMute());
-                AudioDeviceInfo[] inputs = am.getDevices(AudioManager.GET_DEVICES_INPUTS);
-                JSONArray inputList = new JSONArray();
-                if (inputs != null) {
-                    for (AudioDeviceInfo info : inputs) {
-                        if (info == null) continue;
-                        JSONObject item = new JSONObject();
-                        item.put("id", info.getId());
-                        CharSequence name = info.getProductName();
-                        item.put("productName", name != null ? name.toString() : "Audio Input");
-                        item.put("type", AudioDeviceProvider.deviceTypeToString(info.getType()));
-                        inputList.put(item);
+                try {
+                    data.put("microphoneMuted", am.isMicrophoneMute());
+                    AudioDeviceInfo[] inputs = am.getDevices(AudioManager.GET_DEVICES_INPUTS);
+                    JSONArray inputList = new JSONArray();
+                    if (inputs != null) {
+                        for (AudioDeviceInfo info : inputs) {
+                            if (info == null) continue;
+                            JSONObject item = new JSONObject();
+                            item.put("id", info.getId());
+                            CharSequence name = info.getProductName();
+                            item.put("productName", name != null ? name.toString() : "Audio Input");
+                            item.put("type", AudioDeviceProvider.deviceTypeToString(info.getType()));
+                            inputList.put(item);
+                        }
                     }
-                }
-                data.put("inputDeviceCount", inputList.length());
-                data.put("inputDevices", inputList);
+                    data.put("inputDeviceCount", inputList.length());
+                    data.put("inputDevices", inputList);
+                } catch (RuntimeException ignored) {}
             }
         } catch (JSONException ignored) {}
 

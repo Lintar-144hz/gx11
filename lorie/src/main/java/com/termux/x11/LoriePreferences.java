@@ -88,6 +88,7 @@ import java.util.regex.PatternSyntaxException;
 public class LoriePreferences extends AppCompatActivity implements PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
     static final String ACTION_PREFERENCES_CHANGED = "com.termux.x11.ACTION_PREFERENCES_CHANGED";
     private Prefs prefs;
+    private boolean receiverRegistered = false;
 
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
         @SuppressLint("UnspecifiedRegisterReceiverFlag")
@@ -156,12 +157,18 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
             registerReceiver(receiver, filter, SDK_INT >= Build.VERSION_CODES.TIRAMISU ? RECEIVER_NOT_EXPORTED : 0);
         else
             registerReceiver(receiver, filter);
+        receiverRegistered = true;
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        unregisterReceiver(receiver);
+        if (receiverRegistered) {
+            try {
+                unregisterReceiver(receiver);
+            } catch (IllegalArgumentException ignored) {}
+            receiverRegistered = false;
+        }
     }
 
     @Override
@@ -207,19 +214,23 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
         private Prefs prefs;
         private static final Method onSetInitialValue;
         static {
+            Method m = null;
             try {
-                onSetInitialValue = Preference.class.getDeclaredMethod("onSetInitialValue", boolean.class, Object.class);
-                onSetInitialValue.setAccessible(true);
-            } catch (NoSuchMethodException e) {
-                throw new RuntimeException(e);
+                m = Preference.class.getDeclaredMethod("onSetInitialValue", boolean.class, Object.class);
+                m.setAccessible(true);
+            } catch (NoSuchMethodException | SecurityException e) {
+                Log.w("LoriePreferences", "onSetInitialValue reflection unavailable", e);
             }
+            onSetInitialValue = m;
         }
 
         void onSetInitialValue(Preference p) {
+            if (onSetInitialValue == null || p == null)
+                return;
             try {
                 onSetInitialValue.invoke(p, false, null);
-            } catch (IllegalAccessException | InvocationTargetException e) {
-                throw new RuntimeException(e);
+            } catch (IllegalAccessException | InvocationTargetException | RuntimeException e) {
+                Log.w("LoriePreferences", "Failed to invoke onSetInitialValue", e);
             }
         }
 
@@ -234,20 +245,31 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
         }
 
         private Prefs prefs() {
-            return ((LoriePreferences) getActivity()).prefs;
+            if (prefs != null)
+                return prefs;
+            if (getActivity() instanceof LoriePreferences)
+                return ((LoriePreferences) getActivity()).prefs;
+            return ((LorieApp) requireContext().getApplicationContext()).getPrefs(requireContext());
         }
 
         @Override
         public void onAttach(@NonNull Context context) {
             super.onAttach(context);
-            prefs = ((LoriePreferences) context).prefs;
+            if (context instanceof LoriePreferences)
+                prefs = ((LoriePreferences) context).prefs;
+            else
+                prefs = ((LorieApp) context.getApplicationContext()).getPrefs(context);
         }
 
         @Override
         public void onResume() {
             super.onResume();
-            //noinspection DataFlowIssue
-            ((LoriePreferences) getActivity()).getSupportActionBar().setTitle(getPreferenceScreen().getTitle());
+            if (getActivity() instanceof LoriePreferences) {
+                ActionBar ab = ((LoriePreferences) getActivity()).getSupportActionBar();
+                PreferenceScreen screen = getPreferenceScreen();
+                if (ab != null && screen != null)
+                    ab.setTitle(screen.getTitle());
+            }
         }
 
         /** @noinspection SameParameterValue*/
@@ -268,7 +290,13 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
         public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
             getPreferenceManager().setPreferenceDataStore(prefs());
 
-            if ((Integer.parseInt(prefs().touchMode.get()) - 1) > 2)
+            int touchModeVal = 0;
+            try {
+                touchModeVal = Integer.parseInt(prefs().touchMode.get()) - 1;
+            } catch (NumberFormatException ignored) {
+                touchModeVal = 3;
+            }
+            if (touchModeVal < 0 || touchModeVal > 2)
                 prefs().touchMode.put("1");
 
             setPreferencesFromResource(R.xml.preferences, root == null ? "main" : root);
@@ -289,10 +317,13 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
                     p.setSummary(getResources().getString(id));
 
                 if (p instanceof ListPreference) {
-                    ListPreference list = (ListPreference) p;
-                    list.setEntries(prefs().keys.get(p.getKey()).asList().getEntries());
-                    list.setEntryValues(prefs().keys.get(p.getKey()).asList().getValues());
-                    list.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
+                    PrefsProto.Preference proto = prefs().keys.get(p.getKey());
+                    if (proto instanceof PrefsProto.ListPreference) {
+                        ListPreference list = (ListPreference) p;
+                        list.setEntries(proto.asList().getEntries());
+                        list.setEntryValues(proto.asList().getValues());
+                        list.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
+                    }
                 }
             }
 
@@ -424,7 +455,14 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
                 return;
             }
 
-            if (systemTimeoutMs <= Long.parseLong(mode) * 60_000L) {
+            long modeMinutes;
+            try {
+                modeMinutes = Long.parseLong(mode);
+            } catch (NumberFormatException ignored) {
+                p.setSummary(p.getEntry());
+                return;
+            }
+            if (systemTimeoutMs <= modeMinutes * 60_000L) {
                 p.setSummary(p.getEntry());
                 return;
             }
@@ -463,9 +501,13 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
             if ("version".contentEquals(p.getKey())) {
                 Context ctx = getContext();
                 if (ctx != null) {
-                    ((ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE))
-                            .setPrimaryClip(ClipData.newPlainText(p.getSummary(), p.getSummary()));
-                    Toast.makeText(ctx, "Copied to clipboard", Toast.LENGTH_SHORT).show();
+                    ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm != null) {
+                        try {
+                            cm.setPrimaryClip(ClipData.newPlainText(p.getSummary(), p.getSummary()));
+                            Toast.makeText(ctx, "Copied to clipboard", Toast.LENGTH_SHORT).show();
+                        } catch (RuntimeException ignored) {}
+                    }
                 }
             }
 
@@ -511,15 +553,17 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
             }
 
             if ("displayResolutionCustom".contentEquals(key)) {
-                String value = (String) newValue;
+                String value = newValue != null ? String.valueOf(newValue) : "";
                 try {
                     String[] resolution = value.split("x");
-                    int width = Integer.parseInt(resolution[0]);
-                    int height = Integer.parseInt(resolution[1]);
+                    if (resolution.length < 2)
+                        throw new NumberFormatException();
+                    int width = Integer.parseInt(resolution[0].trim());
+                    int height = Integer.parseInt(resolution[1].trim());
                     if (width <= 0 || height <= 0)
                         throw new NumberFormatException();
-                } catch (NumberFormatException | PatternSyntaxException ignored) {
-                    Toast.makeText(getActivity(), "Wrong resolution format", Toast.LENGTH_SHORT).show();
+                } catch (NumberFormatException | ArrayIndexOutOfBoundsException | PatternSyntaxException ignored) {
+                    Toast.makeText(getContext(), "Wrong resolution format", Toast.LENGTH_SHORT).show();
                     return false;
                 }
             }
@@ -528,11 +572,11 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
                 try {
                     int port = Integer.parseInt(String.valueOf(newValue).trim());
                     if (port < 1024 || port > 65535) {
-                        Toast.makeText(getActivity(), "Port must be between 1024 and 65535", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), "Port must be between 1024 and 65535", Toast.LENGTH_SHORT).show();
                         return false;
                     }
                 } catch (NumberFormatException ignored) {
-                    Toast.makeText(getActivity(), "Invalid port number", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "Invalid port number", Toast.LENGTH_SHORT).show();
                     return false;
                 }
             }
@@ -543,7 +587,11 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
                     Intent overlayIntent = PerfOverlayController.createOverlayPermissionIntent(ctx);
                     if (overlayIntent != null) {
                         Toast.makeText(ctx, "Grant Display over other apps to use floating window overlay", Toast.LENGTH_LONG).show();
-                        startActivity(overlayIntent);
+                        try {
+                            startActivity(overlayIntent);
+                        } catch (android.content.ActivityNotFoundException | SecurityException e) {
+                            Toast.makeText(ctx, "Overlay permission settings unavailable on this device", Toast.LENGTH_SHORT).show();
+                        }
                     }
                 }
             }
@@ -579,6 +627,9 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
         @Override
         public void onDisplayPreferenceDialog(@NonNull Preference preference) {
             if ("extra_keys_config".contentEquals(preference.getKey())) {
+                Context ctx = getContext();
+                if (ctx == null)
+                    return;
                 @SuppressLint("InflateParams")
                 View view = getLayoutInflater().inflate(R.layout.extra_keys_config, null, false);
                 EditText config = view.findViewById(R.id.extra_keys_config);
@@ -588,7 +639,7 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
                 desc.setLinksClickable(true);
                 desc.setText(R.string.extra_keys_config_desc);
                 desc.setMovementMethod(LinkMovementMethod.getInstance());
-                new android.app.AlertDialog.Builder(getActivity())
+                new android.app.AlertDialog.Builder(ctx)
                         .setView(view)
                         .setTitle("Extra keys config")
                         .setPositiveButton("OK",
@@ -680,11 +731,13 @@ public class LoriePreferences extends AppCompatActivity implements PreferenceFra
                             case "displayResolutionCustom": {
                                 try {
                                     String[] resolution = newValue.split("x");
-                                    int width = Integer.parseInt(resolution[0]);
-                                    int height = Integer.parseInt(resolution[1]);
+                                    if (resolution.length < 2)
+                                        throw new NumberFormatException();
+                                    int width = Integer.parseInt(resolution[0].trim());
+                                    int height = Integer.parseInt(resolution[1].trim());
                                     if (width <= 0 || height <= 0)
                                         throw new NumberFormatException();
-                                } catch (NumberFormatException | PatternSyntaxException ignored) {
+                                } catch (NumberFormatException | ArrayIndexOutOfBoundsException | PatternSyntaxException ignored) {
                                     sendResponse(remote, 1, 1, "displayResolutionCustom: Wrong resolution format.");
                                     return;
                                 }
