@@ -16,13 +16,13 @@
  */
 
 #define __ANDROID_UNAVAILABLE_SYMBOLS_ARE_WEAK__
-#include <cstdarg>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <climits>
-#include <csignal>
-#include <iterator>
+#include <stdarg.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <limits.h>
+#include <signal.h>
 #include <dlfcn.h>
 #include <elf.h>
 #include <jni.h>
@@ -40,6 +40,11 @@
 #include <android/native_window_jni.h>
 #include "transport.h"
 #include "utils.h"
+
+template <typename T, size_t N>
+static constexpr size_t arrayCount(const T (&)[N]) noexcept {
+    return N;
+}
 
 const char *const lorieTransportNames[LORIE_TRANSPORT_COUNT] = { "ndk", "libbinder", "art", "app_process" };
 
@@ -116,9 +121,9 @@ static struct {
 } tag;
 
 static bool encodeTag(const char *text) {
-    static char16_t units[2 * (std::size(tag.words) - 1)];
+    static char16_t units[2 * (arrayCount(tag.words) - 1)];
     memset(units, 0, sizeof(units));
-    ssize_t length = utf8ToUtf16(text ? text : "", units, std::size(units) - 2);
+    ssize_t length = utf8ToUtf16(text ? text : "", units, arrayCount(units) - 2);
     if (length < 0)
         return failed("the text for the placeholder is too long");
     tag.count = 0;
@@ -138,7 +143,7 @@ static bool readTransaction(FILE *recording, Transaction *t) {
         return false;
     for (t->count = 0; fscanf(recording, "%15s", token) == 1 && strcmp(token, ".");) {
         bool isTag = !strcmp(token, "<TAG>");
-        if (t->count + (isTag ? tag.count : 1) > std::size(t->words))
+        if (t->count + (isTag ? tag.count : 1) > arrayCount(t->words))
             return failed("%s transaction %u is too long", t->descriptor, t->code);
         if (isTag)
             for (unsigned i = 0; i < tag.count; i++)
@@ -871,7 +876,7 @@ static bool redirectSigchain(void) {
         dummy = true;
         bool nougat = !findSymbol(sigchain, "AddSpecialSignalHandlerFn", STT_FUNC);
         Redirect *redirects = nougat ? redirects7 : redirects8;
-        size_t count = nougat ? std::size(redirects7) : std::size(redirects8);
+        size_t count = nougat ? arrayCount(redirects7) : arrayCount(redirects8);
         for (size_t j = 0; j < count; j++)
             redirects[j].from = findSymbol(sigchain, redirects[j].name, STT_FUNC);
         if (!nougat && !keyCreated && !(keyCreated = !pthread_key_create(&sigchain8::handlingSignal, nullptr)))
@@ -977,7 +982,7 @@ static bool registerNatives(JNIEnv *env) {
     };
     jclass type = env->FindClass("com/termux/x11/LorieBinder"), parcel = env->FindClass("android/os/Parcel");
     jmethodID constructor;
-    if (!type || !parcel || env->RegisterNatives(type, methods, std::size(methods))
+    if (!type || !parcel || env->RegisterNatives(type, methods, arrayCount(methods))
             || !(constructor = env->GetMethodID(type, "<init>", "(Ljava/lang/String;)V"))
             || !(transactMethod = env->GetStaticMethodID(type, "transact", "(Landroid/os/IBinder;Ljava/lang/String;II[JLandroid/os/IBinder;)Landroid/os/IBinder;"))
             || !(getServiceMethod = env->GetStaticMethodID(type, "getService", "(Ljava/lang/String;)Landroid/os/IBinder;"))

@@ -1,5 +1,5 @@
-#include <cstdlib>
-#include <cstddef>
+#include <stdlib.h>
+#include <stddef.h>
 #include <pthread.h>
 
 extern "C" {

@@ -15,7 +15,7 @@
 #include <sys/prctl.h>
 #include <sys/ioctl.h>
 #include <libgen.h>
-#include <cerrno>
+#include <errno.h>
 extern "C" {
 #include <globals.h>
 #define class lorie_reserved_class

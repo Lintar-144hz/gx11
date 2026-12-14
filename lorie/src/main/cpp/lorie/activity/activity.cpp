@@ -1,20 +1,19 @@
-#include <cstdio>
-#include <cstdlib>
+#include <stdio.h>
+#include <stdlib.h>
 #include <unistd.h>
-#include <cstring>
+#include <string.h>
 #include <pthread.h>
 #include <sys/ioctl.h>
 #include <sys/prctl.h>
 #include <sys/socket.h>
 #include <sys/mman.h>
-#include <cerrno>
+#include <errno.h>
 #include <jni.h>
 #include <android/looper.h>
-#include <cwchar>
+#include <wchar.h>
 #include <linux/in.h>
 #include <arpa/inet.h>
 #include <poll.h>
-#include <new>
 #include "lorie.h"
 
 #pragma clang diagnostic ignored "-Wunknown-pragmas"
@@ -70,8 +69,8 @@ struct LorieViewResources {
     volatile int connFd = -1;
     bool destroyed = true;
 
-    LorieViewResources(JNIEnv* callerEnv, jobject view);
-    ~LorieViewResources();
+    void init(JNIEnv* callerEnv, jobject viewObj);
+    void destroy();
     void connect(jint fd);
     int xcallback(int fd, int events);
     void setState(struct lorie_shared_server_state* newState);
@@ -158,26 +157,39 @@ static jlong nativeInit(JNIEnv *env, jobject thiz) {
         MainActivity.setRendererViewport = FindMethodOrDie(env, env->GetObjectClass(thiz), "setRendererViewport", "(IIIIFFFF)V", JNI_FALSE);
     }
 
-    return (jlong) (intptr_t) new (malloc(sizeof(LorieViewResources))) LorieViewResources(env, thiz);
+    auto* r = (LorieViewResources*) calloc(1, sizeof(LorieViewResources));
+    if (!r)
+        return 0;
+    r->init(env, thiz);
+    return (jlong) (intptr_t) r;
 }
 
-LorieViewResources::LorieViewResources(JNIEnv *callerEnv, jobject view) {
+void LorieViewResources::init(JNIEnv *callerEnv, jobject viewObj) {
     JavaVM* vm;
+    state = nullptr;
+    view = {
+            .zoomPercent = 100, .filtering = GL_NEAREST,
+            .pinchAnchorSourceX = -1.f, .pinchAnchorFracX = .5f, .pinchAnchorFracY = .5f,
+            .followCursorPan = true };
+    env = nullptr;
+    thiz = nullptr;
+    activity = nullptr;
+    connFd = -1;
     destroyed = false;
 
     callerEnv->GetJavaVM(&vm);
     vm->AttachCurrentThread(&env, nullptr);
-    thiz = env->NewGlobalRef(view);
+    thiz = env->NewGlobalRef(viewObj);
 
-    jfieldID activityField = env->GetFieldID(env->GetObjectClass(view), "activity", "Lcom/termux/x11/MainActivity;");
-    jobject a = env->GetObjectField(view, activityField);
+    jfieldID activityField = env->GetFieldID(env->GetObjectClass(viewObj), "activity", "Lcom/termux/x11/MainActivity;");
+    jobject a = env->GetObjectField(viewObj, activityField);
     if (a)
         activity = env->NewGlobalRef(a);
 
     connect(-1);
 }
 
-LorieViewResources::~LorieViewResources() {
+void LorieViewResources::destroy() {
     destroyed = true;
 
     if (connFd != -1) {
@@ -420,7 +432,7 @@ JNIEXPORT jint JNI_OnLoad(JavaVM *vm, __unused void *reserved) {
             {"nativeDestroy", "(J)V", (void *) +[](__unused JNIEnv *env, __unused jobject thiz, jlong ptr) {
                 auto* r = (LorieViewResources*) ptr;
                 if (!r) return;
-                r->~LorieViewResources();
+                r->destroy();
                 free(r);
             }},
             {"setViewport", "(JIIIIIII)V", (void *) +[](__unused JNIEnv *env, __unused jobject thiz, jlong ptr, jint x, jint y, jint w, jint h, jint ew, jint eh, jint hidden) {

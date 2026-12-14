@@ -22,8 +22,9 @@
 #include <android/native_window_jni.h>
 #include <android/log.h>
 #include <media/NdkImageReader.h>
-#include <cmath>
-#include <cstring>
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
 #include <sys/syscall.h>
 #include <linux/futex.h>
 #include <unistd.h>
