@@ -62,7 +62,9 @@ set(test_compile_options
         "-Wno-missing-prototypes"
         "-Wno-macro-redefined"
         "-Wno-uninitialized"
-        "-Wno-shadow")
+        "-Wno-shadow"
+        "-Wno-error=incompatible-function-pointer-types"
+        "-Wno-error=int-conversion")
 
 set(CMAKE_REQUIRED_QUIET_OLD ${CMAKE_REQUIRED_QUIET})
 set(CMAKE_REQUIRED_QUIET 1)

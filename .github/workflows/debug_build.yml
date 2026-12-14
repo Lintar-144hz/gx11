@@ -17,6 +17,45 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      - name: Populate missing native Xorg submodules
+        run: |
+          if [ ! -f lorie/src/main/cpp/xserver/dix/main.c ]; then
+            echo "Native Xorg submodules not checked out via gitlinks; fetching pinned submodules..."
+            rm -rf /tmp/x11-submodules
+            if ! git clone --depth=1 --recurse-submodules --shallow-submodules https://github.com/Lintar-144hz/termux-x11.git /tmp/x11-submodules; then
+              rm -rf /tmp/x11-submodules
+              git clone --depth=1 --recurse-submodules --shallow-submodules https://github.com/termux/termux-x11.git /tmp/x11-submodules || true
+            fi
+            git config --file .gitmodules --get-regexp '^submodule\..*\.path$' | while read -r key subpath; do
+              if [ -n "$(ls -A "$subpath" 2>/dev/null)" ]; then
+                continue
+              fi
+              name=$(basename "$subpath")
+              src=""
+              for base in /tmp/x11-submodules/lorie/src/main/cpp /tmp/x11-submodules/app/src/main/cpp; do
+                if [ -d "$base/$name" ] && [ -n "$(ls -A "$base/$name" 2>/dev/null)" ]; then
+                  src="$base/$name"
+                  break
+                fi
+              done
+              if [ -n "$src" ]; then
+                mkdir -p "$(dirname "$subpath")"
+                rm -rf "$subpath"
+                cp -a "$src" "$subpath"
+                rm -rf "$subpath/.git"
+              else
+                url_key="${key%.path}.url"
+                url=$(git config --file .gitmodules --get "$url_key")
+                if [ -n "$url" ]; then
+                  git clone --depth=1 "$url" "$subpath"
+                  rm -rf "$subpath/.git"
+                fi
+              fi
+            done
+            rm -rf /tmp/x11-submodules
+          fi
+          test -f lorie/src/main/cpp/xserver/dix/main.c
+
       - name: Java setup
         uses: actions/setup-java@v6
         with:
@@ -44,9 +83,12 @@ jobs:
           done
           if [ -n "$SDKMANAGER" ]; then
             yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-            "$SDKMANAGER" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" > /dev/null || true
+            "$SDKMANAGER" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null || true
+            if [ ! -d "$SDK_DIR/cmake/3.22.1" ]; then
+              "$SDKMANAGER" --install "cmake;3.22.1"
+            fi
             if [ ! -d "$SDK_DIR/ndk" ] || [ -z "$(ls -A "$SDK_DIR/ndk" 2>/dev/null)" ]; then
-              "$SDKMANAGER" --install "ndk;27.2.12479018" > /dev/null || true
+              "$SDKMANAGER" --install "ndk;27.2.12479018"
             fi
           fi
           NDK_VER=$(ls -1 "$SDK_DIR/ndk" 2>/dev/null | sort -V | tail -n1 || true)
