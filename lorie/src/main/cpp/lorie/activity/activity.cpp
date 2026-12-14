@@ -572,10 +572,10 @@ JNIEXPORT jint JNI_OnLoad(JavaVM *vm, __unused void *reserved) {
             {"sendTextEvent", "(J[B)V", (void *)&sendTextEvent},
             {"requestConnection", "(J)Z", (void *)&requestConnection},
             // @CriticalNative without parameters: do not add any or they will break on Android < 8.
-            {"getLastInputTimestamp", "()J", (void *) +[](__unused JNIEnv* env, __unused jclass clazz) -> jlong {
+            {"nativeGetLastInputTimestamp", "()J", (void *) +[](__unused JNIEnv* env, __unused jclass clazz) -> jlong {
                 return (jlong) lastInputTimestampMs;
             }},
-            {"markUserActivity", "()V", (void *) +[](__unused JNIEnv* env, __unused jclass clazz) {
+            {"nativeMarkUserActivity", "()V", (void *) +[](__unused JNIEnv* env, __unused jclass clazz) {
                 lastInputTimestampMs = nowMs();
             }},
             {"getCursorState", "(J[I)Z", (void *) +[](JNIEnv *env, __unused jobject thiz, jlong ptr, jintArray out) -> jboolean {

@@ -351,7 +351,7 @@ public class LorieView extends FrameLayout implements InputStub {
     private final int[] cursorState = new int[6];
     private final Choreographer.FrameCallback cursorPlacer = new Choreographer.FrameCallback() {
         @Override public void doFrame(long frameTimeNanos) {
-            if (!isAttachedToWindow())
+            if (!isAttachedToWindow() || !nativeLoaded || mNativeContext == 0)
                 return;
             placeCursor();
             Choreographer.getInstance().postFrameCallback(this);
@@ -436,7 +436,8 @@ public class LorieView extends FrameLayout implements InputStub {
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         Choreographer.getInstance().removeFrameCallback(cursorPlacer);
-        Choreographer.getInstance().postFrameCallback(cursorPlacer);
+        if (nativeLoaded && mNativeContext != 0)
+            Choreographer.getInstance().postFrameCallback(cursorPlacer);
     }
 
     @Override
@@ -1028,7 +1029,7 @@ public class LorieView extends FrameLayout implements InputStub {
         try {
             System.loadLibrary("Xlorie");
             loaded = true;
-        } catch (UnsatisfiedLinkError ignored) {}
+        } catch (LinkageError ignored) {}
         nativeLoaded = loaded;
     }
 }

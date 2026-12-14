@@ -146,9 +146,11 @@ public class MainActivity extends AppCompatActivity {
     };
 
     private void finishStartupDraw() {
+        handler.removeCallbacks(startupDrawTimeout);
         View content = findViewById(android.R.id.content);
         if (content != null) {
             content.getViewTreeObserver().removeOnPreDrawListener(mOnPredrawListener);
+            content.requestLayout();
             content.invalidate();
         }
     }
@@ -812,7 +814,7 @@ public class MainActivity extends AppCompatActivity {
         if (service == null) {
             boolean sent = getLorieView().requestConnection();
             scheduleConnect();
-            return true;
+            return sent;
         }
 
         try {
@@ -906,6 +908,9 @@ public class MainActivity extends AppCompatActivity {
 
         app.onActivityResumed(this);
         app.getSystemIntegrationManager().setActiveActivity(this);
+
+        if (!getLorieView().connected() && !getLorieView().requestConnection())
+            finishStartupDraw();
 
         orientationListener.enable();
         setTerminalToolbarView();
@@ -1518,7 +1523,7 @@ public class MainActivity extends AppCompatActivity {
         try {
             System.loadLibrary("Xlorie");
             loaded = true;
-        } catch (UnsatisfiedLinkError ignored) {}
+        } catch (LinkageError ignored) {}
         nativeLoaded = loaded;
     }
 

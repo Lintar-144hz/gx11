@@ -48,8 +48,13 @@ public class ActivityLifecycleCrashTest {
     @Test(timeout = 15000)
     public void mainActivity_lifecycleTouchKeyAndOverlay_doNotCrash() {
         ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class);
-        MainActivity activity = controller.create().start().resume().get();
+        MainActivity activity = controller.create().start().resume().visible().get();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
         assertNotNull(activity.getLorieView());
+        assertTrue(activity.findViewById(R.id.stub).getVisibility() == android.view.View.VISIBLE);
+        assertTrue(activity.getLorieView().getVisibility() == android.view.View.INVISIBLE);
+        assertTrue(activity.findViewById(R.id.stub).getWidth() > 0);
+        assertTrue(activity.findViewById(R.id.stub).getHeight() > 0);
 
         // Dispatch Ctrl+P shortcut
         KeyEvent ctrlP = new KeyEvent(
