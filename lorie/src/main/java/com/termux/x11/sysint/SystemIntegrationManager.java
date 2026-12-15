@@ -64,6 +64,7 @@ public final class SystemIntegrationManager {
     private final ConnectivitySummaryProvider connectivitySummaryProvider;
     private final SysIntDispatcher dispatcher;
     private final SysIntBridgeServer bridgeServer;
+    private volatile boolean bridgeManagedByPreferences = false;
     private final ExecutorService bridgeExecutor = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "XENUS-SysInt-BridgeSync");
         t.setDaemon(true);
@@ -174,23 +175,30 @@ public final class SystemIntegrationManager {
         boolean enabled = isBridgeEnabled();
         int port = getConfiguredBridgePort();
         if (!enabled) {
-            bridgeServer.stop();
+            if (bridgeManagedByPreferences) {
+                bridgeServer.stop();
+                bridgeManagedByPreferences = false;
+            }
             return;
         }
         if (bridgeServer.isRunning() && bridgeServer.getListeningPort() == port) {
+            bridgeManagedByPreferences = true;
             return;
         }
         bridgeServer.stop();
         try {
             tokenStore.getOrCreateToken();
             bridgeServer.start(port);
+            bridgeManagedByPreferences = true;
         } catch (IOException | RuntimeException e) {
+            bridgeManagedByPreferences = false;
             Log.e(TAG, "Failed to start XENUS SysInt bridge on 127.0.0.1:" + port, e);
         }
     }
 
     public synchronized void shutdown() {
         bridgeExecutor.shutdownNow();
+        bridgeManagedByPreferences = false;
         bridgeServer.stop();
     }
 

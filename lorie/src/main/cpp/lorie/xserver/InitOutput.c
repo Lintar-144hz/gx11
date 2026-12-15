@@ -12,6 +12,7 @@
 #include <dix-config.h>
 #endif
 
+#include <stdlib.h>
 #include <sys/eventfd.h>
 #include <sys/errno.h>
 #include <libxcvt/libxcvt.h>
@@ -1000,13 +1001,13 @@ void *lorieCreatePixmap(__unused ScreenPtr pScreen, int width, int height, __unu
 
     uint8_t type = usage_hint != CREATE_PIXMAP_USAGE_LORIEBUFFER_BACKED ? LORIEBUFFER_REGULAR : pvfb->root.legacyDrawing ? LORIEBUFFER_FD : LORIEBUFFER_AHARDWAREBUFFER;
     priv->buffer = LorieBuffer_allocate(width, height, AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM, type);
-    *new_fb_pitch = LorieBuffer_description(priv->buffer)->stride * 4;
-
-    LorieBuffer_lock(priv->buffer, &priv->locked);
     if (!priv->buffer) {
         free(priv);
         return NULL;
     }
+    *new_fb_pitch = LorieBuffer_description(priv->buffer)->stride * 4;
+
+    LorieBuffer_lock(priv->buffer, &priv->locked);
 
     return priv;
 }

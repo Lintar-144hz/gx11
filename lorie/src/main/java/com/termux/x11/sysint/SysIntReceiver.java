@@ -74,7 +74,9 @@ public class SysIntReceiver extends BroadcastReceiver {
                     SysIntResult res = executeDispatch(manager, method, paramsJson);
                     respond(remote, res);
                 } finally {
-                    pending.finish();
+                    if (pending != null) {
+                        pending.finish();
+                    }
                 }
             });
         } else if (isOrderedBroadcast()) {

@@ -22,6 +22,7 @@
 #include <dix-config.h>
 #endif
 
+#include <stdlib.h>
 #include <android/log.h>
 #include <X11/Xatom.h>
 #include <windowstr.h>

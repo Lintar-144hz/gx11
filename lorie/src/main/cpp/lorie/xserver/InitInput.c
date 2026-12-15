@@ -26,6 +26,7 @@ from The Open Group.
 
 */
 
+#include <stdlib.h>
 #include <X11/X.h>
 #include "mi.h"
 #include "scrnintstr.h"

@@ -8,6 +8,10 @@
 #include <dix-config.h>
 #endif
 #include <jni.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
 #include <android/log.h>
 #include <android/native_window_jni.h>
 #include <sys/stat.h>

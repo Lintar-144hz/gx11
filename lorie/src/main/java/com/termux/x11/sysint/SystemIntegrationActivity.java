@@ -37,6 +37,8 @@ import org.json.JSONObject;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
 
 public class SystemIntegrationActivity extends AppCompatActivity {
     private static final int REQ_CODE_PERMS = 401;
@@ -289,6 +291,11 @@ public class SystemIntegrationActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         executor.shutdownNow();
+        try {
+            executor.awaitTermination(500, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException ignored) {
+            Thread.currentThread().interrupt();
+        }
         super.onDestroy();
     }
 
@@ -345,43 +352,49 @@ public class SystemIntegrationActivity extends AppCompatActivity {
     }
 
     private void refreshSnapshotAsync() {
-        executor.execute(() -> {
-            SysIntResult snapshot = manager.getSnapshot();
-            String formatted;
-            try {
-                formatted = snapshot.toJson().toString(2);
-            } catch (JSONException e) {
-                formatted = snapshot.toJson().toString();
-            }
-
-            int brightnessPct = snapshot.data.optJSONObject("brightness") != null
-                    ? snapshot.data.optJSONObject("brightness").optJSONObject("data") != null
-                    ? snapshot.data.optJSONObject("brightness").optJSONObject("data").optInt("systemBrightnessPercent", 50)
-                    : 50
-                    : 50;
-
-            int mediaVolPct = 50;
-            JSONObject volObj = snapshot.data.optJSONObject("volume");
-            if (volObj != null && volObj.optJSONObject("data") != null) {
-                JSONObject streams = volObj.optJSONObject("data").optJSONObject("streams");
-                if (streams != null && streams.optJSONObject("music") != null) {
-                    mediaVolPct = streams.optJSONObject("music").optInt("percent", 50);
-                }
-            }
-
-            final String finalFormatted = formatted;
-            final int finalBrightness = Math.max(0, Math.min(100, brightnessPct));
-            final int finalVolume = Math.max(0, Math.min(100, mediaVolPct));
-
-            runOnUiThread(() -> {
+        if (executor.isShutdown() || isFinishing() || isDestroyed()) {
+            return;
+        }
+        try {
+            executor.execute(() -> {
                 if (isFinishing() || isDestroyed()) return;
-                brightnessSeekBar.setProgress(finalBrightness);
-                brightnessLabel.setText(getString(R.string.sysint_brightness_label) + ": " + finalBrightness + "%");
-                volumeSeekBar.setProgress(finalVolume);
-                volumeLabel.setText(getString(R.string.sysint_volume_media_label) + ": " + finalVolume + "%");
-                snapshotText.setText(finalFormatted);
+                SysIntResult snapshot = manager.getSnapshot();
+                String formatted;
+                try {
+                    formatted = snapshot.toJson().toString(2);
+                } catch (JSONException e) {
+                    formatted = snapshot.toJson().toString();
+                }
+
+                int brightnessPct = snapshot.data.optJSONObject("brightness") != null
+                        ? snapshot.data.optJSONObject("brightness").optJSONObject("data") != null
+                        ? snapshot.data.optJSONObject("brightness").optJSONObject("data").optInt("systemBrightnessPercent", 50)
+                        : 50
+                        : 50;
+
+                int mediaVolPct = 50;
+                JSONObject volObj = snapshot.data.optJSONObject("volume");
+                if (volObj != null && volObj.optJSONObject("data") != null) {
+                    JSONObject streams = volObj.optJSONObject("data").optJSONObject("streams");
+                    if (streams != null && streams.optJSONObject("music") != null) {
+                        mediaVolPct = streams.optJSONObject("music").optInt("percent", 50);
+                    }
+                }
+
+                final String finalFormatted = formatted;
+                final int finalBrightness = Math.max(0, Math.min(100, brightnessPct));
+                final int finalVolume = Math.max(0, Math.min(100, mediaVolPct));
+
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    brightnessSeekBar.setProgress(finalBrightness);
+                    brightnessLabel.setText(getString(R.string.sysint_brightness_label) + ": " + finalBrightness + "%");
+                    volumeSeekBar.setProgress(finalVolume);
+                    volumeLabel.setText(getString(R.string.sysint_volume_media_label) + ": " + finalVolume + "%");
+                    snapshotText.setText(finalFormatted);
+                });
             });
-        });
+        } catch (RejectedExecutionException ignored) {}
     }
 
     public static void launch(@NonNull Context context) {

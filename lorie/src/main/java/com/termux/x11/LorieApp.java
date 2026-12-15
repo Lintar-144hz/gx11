@@ -142,7 +142,10 @@ public class LorieApp extends Application {
                 .setColor(0xFF607D8B)
                 .build();
 
-        getSystemIntegrationManager().syncBridgeWithPreferencesAsync();
+        SystemIntegrationManager sysInt = getSystemIntegrationManager();
+        if (sysInt.isBridgeEnabled()) {
+            sysInt.syncBridgeWithPreferencesAsync();
+        }
     }
 
     @Override
