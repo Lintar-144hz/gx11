@@ -82,9 +82,13 @@ public class CmdEntryPoint extends ICmdEntryInterface.Stub {
         Intent intent = new Intent(ACTION_START);
         intent.putExtra(null, bundle);
         intent.setPackage(BuildConfig.APPLICATION_ID);
+        intent.setClassName(BuildConfig.APPLICATION_ID, LorieApp.Receiver.class.getName());
+        intent.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES
+                | 0x01000000 /* FLAG_RECEIVER_INCLUDE_BACKGROUND */
+                | Intent.FLAG_RECEIVER_FOREGROUND);
 
         if (getuid() == 0 || getuid() == 2000)
-            intent.setFlags(0x00400000 /* FLAG_RECEIVER_FROM_SHELL */);
+            intent.addFlags(0x00400000 /* FLAG_RECEIVER_FROM_SHELL */);
 
         return intent;
     }
@@ -103,25 +107,62 @@ public class CmdEntryPoint extends ICmdEntryInterface.Stub {
         }, 250);
     }
 
+    private static Context callerCtx;
+
+    private static Context getCallerContext() {
+        if (callerCtx != null)
+            return callerCtx;
+        try {
+            String[] packages = android.app.ActivityThread.getPackageManager().getPackagesForUid(getuid());
+            String pkg = (packages != null && packages.length > 0) ? packages[0] : null;
+            if (pkg != null) {
+                if (ctx != null && pkg.equals(ctx.getPackageName())) {
+                    callerCtx = ctx;
+                    return callerCtx;
+                }
+                android.app.ActivityThread thread = android.app.ActivityThread.systemMain();
+                if (thread != null) {
+                    Context sysCtx = thread.getSystemContext();
+                    if (sysCtx != null) {
+                        callerCtx = sysCtx.createPackageContext(pkg, 0);
+                        return callerCtx;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+        return null;
+    }
+
     public static void sendBroadcast(Intent intent) {
         try {
-            ctx.sendBroadcast(intent);
-        } catch (Exception e) {
-            if (e instanceof NullPointerException && ctx == null)
-                Log.i("Broadcast", "Context is null, falling back to manual broadcasting");
-            else
-                Log.e("Broadcast", "Falling back to manual broadcasting, failed to broadcast intent through Context:", e);
+            Context c = getCallerContext();
+            if (c != null) {
+                c.sendBroadcast(intent);
+                return;
+            }
+        } catch (Throwable e) {
+            Log.w("Broadcast", "Caller context sendBroadcast failed, falling back to manual broadcasting", e);
+        }
+        try {
             sendBroadcastManually(intent);
+        } catch (Throwable e) {
+            Log.e("Broadcast", "Failed to broadcast intent manually", e);
         }
     }
 
+    @SuppressLint("WrongConstant")
     private static void sendBroadcastManually(Intent intent) {
-        String packageName;
+        String packageName = null;
         try {
-            packageName = android.app.ActivityThread.getPackageManager().getPackagesForUid(getuid())[0];
+            String[] packages = android.app.ActivityThread.getPackageManager().getPackagesForUid(getuid());
+            if (packages != null && packages.length > 0)
+                packageName = packages[0];
         } catch (RemoteException ex) {
-            throw new RuntimeException(ex);
+            Log.w("Broadcast", "Failed to look up packages for uid " + getuid(), ex);
         }
+        if (packageName == null)
+            packageName = BuildConfig.APPLICATION_ID;
+
         IActivityManager am;
         try {
             //noinspection JavaReflectionMemberAccess
@@ -139,28 +180,40 @@ public class CmdEntryPoint extends ICmdEntryInterface.Stub {
         }
 
         assert am != null;
-        IIntentSender sender = am.getIntentSender(1, packageName, null, null, 0, new Intent[] { intent },
-                null, PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_ONE_SHOT, null, 0);
         IIntentReceiver receiver = new IIntentReceiver.Stub() {
             @Override public void performReceive(Intent i, int r, String d, Bundle e, boolean o, boolean s, int a) {}
         };
-        // The signature differs between Android versions (7.x has no whitelist token), so arguments go by parameter type.
-        try {
-            for (java.lang.reflect.Method send : IIntentSender.class.getMethods()) {
-                if (!"send".equals(send.getName()))
-                    continue;
-                Class<?>[] types = send.getParameterTypes();
-                Object[] args = new Object[types.length];
-                for (int i = 0; i < types.length; i++)
-                    args[i] = types[i].isPrimitive() ? java.lang.reflect.Array.get(java.lang.reflect.Array.newInstance(types[i], 1), 0)
-                            : types[i] == Intent.class ? intent : types[i] == IIntentReceiver.class ? receiver : null;
-                send.invoke(sender, args);
-                return;
+
+        int baseFlags = PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_ONE_SHOT;
+        int[] flagCandidates = new int[] {
+                baseFlags,
+                baseFlags | PendingIntent.FLAG_IMMUTABLE,
+                baseFlags | 0x02000000 /* PendingIntent.FLAG_MUTABLE */
+        };
+
+        Throwable lastError = null;
+        for (int flags : flagCandidates) {
+            try {
+                IIntentSender sender = am.getIntentSender(1, packageName, null, null, 0, new Intent[] { intent },
+                        null, flags, null, 0);
+                Intent fillIn = (flags & PendingIntent.FLAG_IMMUTABLE) != 0 ? null : intent;
+                for (java.lang.reflect.Method send : IIntentSender.class.getMethods()) {
+                    if (!"send".equals(send.getName()))
+                        continue;
+                    Class<?>[] types = send.getParameterTypes();
+                    Object[] args = new Object[types.length];
+                    for (int i = 0; i < types.length; i++)
+                        args[i] = types[i].isPrimitive() ? java.lang.reflect.Array.get(java.lang.reflect.Array.newInstance(types[i], 1), 0)
+                                : types[i] == Intent.class ? fillIn : types[i] == IIntentReceiver.class ? receiver : null;
+                    send.invoke(sender, args);
+                    return;
+                }
+                throw new NoSuchMethodException("IIntentSender.send");
+            } catch (Throwable t) {
+                lastError = t;
             }
-            throw new NoSuchMethodException("IIntentSender.send");
-        } catch (Exception ex) {
-            throw new RuntimeException(ex);
         }
+        throw new RuntimeException(lastError);
     }
 
     // In some cases Android Activity part can not connect opened port.
