@@ -1,0 +1,294 @@
+﻿2026-12-16T09:33:06.7717065Z Current runner version: '2.338.2'
+2026-12-16T09:33:06.7736751Z ##[group]Runner Image Provisioner
+2026-12-16T09:33:06.7737451Z Hosted Compute Agent
+2026-12-16T09:33:06.7737875Z Version: 20261111.635
+2026-12-16T09:33:06.7738372Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T09:33:06.7738901Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T09:33:06.7739378Z Worker ID: {b6c33963-444f-4fec-9ccd-190058d76db6}
+2026-12-16T09:33:06.7739926Z Region: us-west-2
+2026-12-16T09:33:06.7740377Z Cloud: AWS
+2026-12-16T09:33:06.7740773Z ##[endgroup]
+2026-12-16T09:33:06.7741771Z ##[group]Operating System
+2026-12-16T09:33:06.7742198Z Ubuntu
+2026-12-16T09:33:06.7742595Z 26.04.1
+2026-12-16T09:33:06.7742964Z LTS
+2026-12-16T09:33:06.7743571Z ##[endgroup]
+2026-12-16T09:33:06.7743977Z ##[group]Runner Image
+2026-12-16T09:33:06.7744410Z Image: ubuntu-26.04
+2026-12-16T09:33:06.7744854Z Version: 20261129.15.1
+2026-12-16T09:33:06.7745780Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T09:33:06.7747170Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T09:33:06.7747865Z ##[endgroup]
+2026-12-16T09:33:06.7748756Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T09:33:06.7750564Z Contents: read
+2026-12-16T09:33:06.7751003Z Metadata: read
+2026-12-16T09:33:06.7751420Z Packages: read
+2026-12-16T09:33:06.7751805Z ##[endgroup]
+2026-12-16T09:33:06.7753558Z Secret source: Actions
+2026-12-16T09:33:06.7754209Z Cache mode: write
+2026-12-16T09:33:06.7754697Z Prepare workflow directory
+2026-12-16T09:33:06.7991499Z Prepare all required actions
+2026-12-16T09:33:06.8044445Z Getting action download info
+2026-12-16T09:33:07.3329853Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-16T09:33:09.1257103Z Download action repository 'actions/setup-java@v6' (SHA:d1374f8ac74474200d16ef8ecee22c7ae7a51880)
+2026-12-16T09:33:09.5644201Z Download action repository 'gradle/actions@v6' (SHA:e8fca55a592a1b6a1217db26eec54c8faaf5aceb)
+2026-12-16T09:33:10.3066797Z Download action repository 'actions/upload-artifact@v6' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-16T09:33:10.6555619Z Complete job name: Build Debug APK
+2026-12-16T09:33:10.7143715Z ##[group]Run actions/checkout@v7
+2026-12-16T09:33:10.7144186Z with:
+2026-12-16T09:33:10.7144449Z   submodules: recursive
+2026-12-16T09:33:10.7144698Z   fetch-depth: 0
+2026-12-16T09:33:10.7144933Z   repository: Lintar-144hz/gx11
+2026-12-16T09:33:10.7147289Z   token: ***
+2026-12-16T09:33:10.7147535Z   ssh-strict: true
+2026-12-16T09:33:10.7147772Z   ssh-user: git
+2026-12-16T09:33:10.7148007Z   persist-credentials: true
+2026-12-16T09:33:10.7148255Z   clean: true
+2026-12-16T09:33:10.7148510Z   sparse-checkout-cone-mode: true
+2026-12-16T09:33:10.7148789Z   fetch-tags: false
+2026-12-16T09:33:10.7149000Z   show-progress: true
+2026-12-16T09:33:10.7149267Z   lfs: false
+2026-12-16T09:33:10.7149482Z   set-safe-directory: true
+2026-12-16T09:33:10.7149784Z   allow-unsafe-pr-checkout: false
+2026-12-16T09:33:10.7150192Z ##[endgroup]
+2026-12-16T09:33:12.9706343Z Syncing repository: Lintar-144hz/gx11
+2026-12-16T09:33:12.9708254Z ##[group]Getting Git version info
+2026-12-16T09:33:12.9708730Z Working directory is '/home/runner/work/gx11/gx11'
+2026-12-16T09:33:12.9709319Z [command]/usr/bin/git version
+2026-12-16T09:33:12.9720536Z git version 2.56.1
+2026-12-16T09:33:12.9733423Z ##[endgroup]
+2026-12-16T09:33:12.9742006Z Temporarily overriding HOME='/home/runner/work/_temp/6cd32a6b-f4e0-4687-b6d2-5bbd4cf32539' before making global git config changes
+2026-12-16T09:33:12.9743049Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T09:33:12.9745585Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gx11/gx11
+2026-12-16T09:33:13.0266478Z Deleting the contents of '/home/runner/work/gx11/gx11'
+2026-12-16T09:33:13.0269564Z ##[group]Determining repository object format
+2026-12-16T09:33:13.0270617Z ##[endgroup]
+2026-12-16T09:33:13.0271649Z ##[group]Initializing the repository
+2026-12-16T09:33:13.0274928Z [command]/usr/bin/git init /home/runner/work/gx11/gx11
+2026-12-16T09:33:13.0728905Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T09:33:13.0729681Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T09:33:13.0730412Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T09:33:13.0730851Z hint: call:
+2026-12-16T09:33:13.0731167Z hint:
+2026-12-16T09:33:13.0731496Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T09:33:13.0731822Z hint:
+2026-12-16T09:33:13.0732167Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T09:33:13.0732804Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T09:33:13.0733168Z hint:
+2026-12-16T09:33:13.0733393Z hint: 	git branch -m <name>
+2026-12-16T09:33:13.0733613Z hint:
+2026-12-16T09:33:13.0733952Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T09:33:13.0749147Z Initialized empty Git repository in /home/runner/work/gx11/gx11/.git/
+2026-12-16T09:33:13.0757262Z [command]/usr/bin/git remote add origin https://github.com/Lintar-144hz/gx11
+2026-12-16T09:33:13.0817265Z ##[endgroup]
+2026-12-16T09:33:13.0817889Z ##[group]Disabling automatic garbage collection
+2026-12-16T09:33:13.0820038Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T09:33:13.0841724Z ##[endgroup]
+2026-12-16T09:33:13.0842149Z ##[group]Setting up auth
+2026-12-16T09:33:13.0845744Z Removing SSH command configuration
+2026-12-16T09:33:13.0850513Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T09:33:13.0869832Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T09:33:13.3483812Z Removing HTTP extra header
+2026-12-16T09:33:13.3489458Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T09:33:13.3513240Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T09:33:13.3700294Z Removing includeIf entries pointing to credentials config files
+2026-12-16T09:33:13.3705206Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T09:33:13.3728805Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T09:33:13.3910262Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T09:33:13.3937466Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gx11/gx11/.git.path /home/runner/work/_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config
+2026-12-16T09:33:13.3958691Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gx11/gx11/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config
+2026-12-16T09:33:13.3988663Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config
+2026-12-16T09:33:13.4009833Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config
+2026-12-16T09:33:13.4028762Z ##[endgroup]
+2026-12-16T09:33:13.4029222Z ##[group]Fetching the repository
+2026-12-16T09:33:13.4034270Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-16T09:33:14.4030847Z From https://github.com/Lintar-144hz/gx11
+2026-12-16T09:33:14.4031437Z  * [new branch]      main       -> origin/main
+2026-12-16T09:33:14.4039744Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-16T09:33:14.4060768Z   origin/main
+2026-12-16T09:33:14.4066953Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-16T09:33:14.4085085Z 4af71549d728fb29e6e731f0843b3aff90c5424d
+2026-12-16T09:33:14.4087313Z ##[endgroup]
+2026-12-16T09:33:14.4087829Z ##[group]Determining the checkout info
+2026-12-16T09:33:14.4088410Z ##[endgroup]
+2026-12-16T09:33:14.4091422Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T09:33:14.4133860Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T09:33:14.4154195Z ##[group]Checking out the ref
+2026-12-16T09:33:14.4157298Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-16T09:33:14.4349828Z Switched to a new branch 'main'
+2026-12-16T09:33:14.4357158Z branch 'main' set up to track 'origin/main'.
+2026-12-16T09:33:14.4360360Z ##[endgroup]
+2026-12-16T09:33:14.4360861Z ##[group]Setting up auth for fetching submodules
+2026-12-16T09:33:14.4364086Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T09:33:14.4388421Z [command]/usr/bin/git config --global include.path /home/runner/work/_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config
+2026-12-16T09:33:14.4409163Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-16T09:33:14.4430440Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-16T09:33:14.4451717Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-225507835@github.com:
+2026-12-16T09:33:14.4469418Z ##[endgroup]
+2026-12-16T09:33:14.4469850Z ##[group]Fetching submodules
+2026-12-16T09:33:14.4472195Z [command]/usr/bin/git submodule sync --recursive
+2026-12-16T09:33:14.4657353Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --recursive
+2026-12-16T09:33:14.4835446Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+2026-12-16T09:33:14.5003507Z ##[endgroup]
+2026-12-16T09:33:14.5003920Z ##[group]Persisting credentials for submodules
+2026-12-16T09:33:14.5007512Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+2026-12-16T09:33:14.5176167Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T09:33:14.5341400Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+2026-12-16T09:33:14.5521970Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-225507835@github.com:'
+2026-12-16T09:33:14.5687894Z ##[endgroup]
+2026-12-16T09:33:14.5725046Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T09:33:14.5742123Z 4af71549d728fb29e6e731f0843b3aff90c5424d
+2026-12-16T09:33:14.5902595Z ##[group]Run if [ ! -f lorie/src/main/cpp/xserver/dix/main.c ]; then
+2026-12-16T09:33:14.5903077Z [36;1mif [ ! -f lorie/src/main/cpp/xserver/dix/main.c ]; then[0m
+2026-12-16T09:33:14.5903582Z [36;1m  echo "Native Xorg submodules not checked out via gitlinks; fetching pinned submodules..."[0m
+2026-12-16T09:33:14.5903981Z [36;1m  rm -rf /tmp/x11-submodules[0m
+2026-12-16T09:33:14.5904545Z [36;1m  if ! git clone --depth=1 --recurse-submodules --shallow-submodules https://github.com/Lintar-144hz/termux-x11.git /tmp/x11-submodules; then[0m
+2026-12-16T09:33:14.5905051Z [36;1m    rm -rf /tmp/x11-submodules[0m
+2026-12-16T09:33:14.5905512Z [36;1m    git clone --depth=1 --recurse-submodules --shallow-submodules https://github.com/termux/termux-x11.git /tmp/x11-submodules || true[0m
+2026-12-16T09:33:14.5906468Z [36;1m  fi[0m
+2026-12-16T09:33:14.5906832Z [36;1m  git config --file .gitmodules --get-regexp '^submodule\..*\.path$' | while read -r key subpath; do[0m
+2026-12-16T09:33:14.5907362Z [36;1m    if [ -n "$(ls -A "$subpath" 2>/dev/null)" ]; then[0m
+2026-12-16T09:33:14.5907663Z [36;1m      continue[0m
+2026-12-16T09:33:14.5907890Z [36;1m    fi[0m
+2026-12-16T09:33:14.5908153Z [36;1m    name=$(basename "$subpath")[0m
+2026-12-16T09:33:14.5908395Z [36;1m    src=""[0m
+2026-12-16T09:33:14.5908766Z [36;1m    for base in /tmp/x11-submodules/lorie/src/main/cpp /tmp/x11-submodules/app/src/main/cpp; do[0m
+2026-12-16T09:33:14.5909222Z [36;1m      if [ -d "$base/$name" ] && [ -n "$(ls -A "$base/$name" 2>/dev/null)" ]; then[0m
+2026-12-16T09:33:14.5909568Z [36;1m        src="$base/$name"[0m
+2026-12-16T09:33:14.5909816Z [36;1m        break[0m
+2026-12-16T09:33:14.5910037Z [36;1m      fi[0m
+2026-12-16T09:33:14.5910254Z [36;1m    done[0m
+2026-12-16T09:33:14.5910543Z [36;1m    if [ -n "$src" ]; then[0m
+2026-12-16T09:33:14.5910825Z [36;1m      mkdir -p "$(dirname "$subpath")"[0m
+2026-12-16T09:33:14.5911100Z [36;1m      rm -rf "$subpath"[0m
+2026-12-16T09:33:14.5911356Z [36;1m      cp -a "$src" "$subpath"[0m
+2026-12-16T09:33:14.5911628Z [36;1m      rm -rf "$subpath/.git"[0m
+2026-12-16T09:33:14.5911867Z [36;1m    else[0m
+2026-12-16T09:33:14.5912092Z [36;1m      url_key="${key%.path}.url"[0m
+2026-12-16T09:33:14.5912421Z [36;1m      url=$(git config --file .gitmodules --get "$url_key")[0m
+2026-12-16T09:33:14.5912745Z [36;1m      if [ -n "$url" ]; then[0m
+2026-12-16T09:33:14.5913119Z [36;1m        git clone --depth=1 "$url" "$subpath"[0m
+2026-12-16T09:33:14.5913440Z [36;1m        rm -rf "$subpath/.git"[0m
+2026-12-16T09:33:14.5913688Z [36;1m      fi[0m
+2026-12-16T09:33:14.5913916Z [36;1m    fi[0m
+2026-12-16T09:33:14.5914114Z [36;1m  done[0m
+2026-12-16T09:33:14.5914329Z [36;1m  rm -rf /tmp/x11-submodules[0m
+2026-12-16T09:33:14.5914576Z [36;1mfi[0m
+2026-12-16T09:33:14.5914847Z [36;1mtest -f lorie/src/main/cpp/xserver/dix/main.c[0m
+2026-12-16T09:33:14.5936305Z shell: /usr/bin/bash -e {0}
+2026-12-16T09:33:14.5936628Z ##[endgroup]
+2026-12-16T09:33:14.5986811Z Native Xorg submodules not checked out via gitlinks; fetching pinned submodules...
+2026-12-16T09:33:14.6007546Z Cloning into '/tmp/x11-submodules'...
+2026-12-16T09:33:15.1903639Z Submodule 'app/src/main/cpp/bzip2' (https://gitlab.com/bzip2/bzip2.git) registered for path 'lorie/src/main/cpp/bzip2'
+2026-12-16T09:33:15.1904387Z Submodule 'app/src/main/cpp/libepoxy' (https://github.com/anholt/libepoxy) registered for path 'lorie/src/main/cpp/libepoxy'
+2026-12-16T09:33:15.1906108Z Submodule 'app/src/main/cpp/libfontenc' (https://gitlab.freedesktop.org/xorg/lib/libfontenc.git) registered for path 'lorie/src/main/cpp/libfontenc'
+2026-12-16T09:33:15.1908088Z Submodule 'app/src/main/cpp/libtirpc' (https://github.com/alisw/libtirpc) registered for path 'lorie/src/main/cpp/libtirpc'
+2026-12-16T09:33:15.1909095Z Submodule 'app/src/main/cpp/libx11' (https://gitlab.freedesktop.org/xorg/lib/libx11.git) registered for path 'lorie/src/main/cpp/libx11'
+2026-12-16T09:33:15.1910414Z Submodule 'app/src/main/cpp/libxau' (https://gitlab.freedesktop.org/xorg/lib/libxau.git) registered for path 'lorie/src/main/cpp/libxau'
+2026-12-16T09:33:15.1911300Z Submodule 'app/src/main/cpp/libxcvt' (https://gitlab.freedesktop.org/xorg/lib/libxcvt.git) registered for path 'lorie/src/main/cpp/libxcvt'
+2026-12-16T09:33:15.1912728Z Submodule 'app/src/main/cpp/libxdmcp' (https://gitlab.freedesktop.org/xorg/lib/libxdmcp.git) registered for path 'lorie/src/main/cpp/libxdmcp'
+2026-12-16T09:33:15.1913909Z Submodule 'app/src/main/cpp/libxfont' (https://gitlab.freedesktop.org/xorg/lib/libxfont.git) registered for path 'lorie/src/main/cpp/libxfont'
+2026-12-16T09:33:15.1915248Z Submodule 'app/src/main/cpp/libxkbfile' (https://gitlab.freedesktop.org/xorg/lib/libxkbfile.git) registered for path 'lorie/src/main/cpp/libxkbfile'
+2026-12-16T09:33:15.1916846Z Submodule 'app/src/main/cpp/libxshmfence' (https://gitlab.freedesktop.org/xorg/lib/libxshmfence.git) registered for path 'lorie/src/main/cpp/libxshmfence'
+2026-12-16T09:33:15.1918209Z Submodule 'app/src/main/cpp/libxtrans' (https://gitlab.freedesktop.org/xorg/lib/libxtrans.git) registered for path 'lorie/src/main/cpp/libxtrans'
+2026-12-16T09:33:15.1919122Z Submodule 'app/src/main/cpp/pixman' (https://gitlab.freedesktop.org/pixman/pixman.git) registered for path 'lorie/src/main/cpp/pixman'
+2026-12-16T09:33:15.1920233Z Submodule 'app/src/main/cpp/xkbcomp' (https://gitlab.freedesktop.org/xorg/app/xkbcomp.git) registered for path 'lorie/src/main/cpp/xkbcomp'
+2026-12-16T09:33:15.1920972Z Submodule 'app/src/main/cpp/xorgproto' (https://gitlab.freedesktop.org/xorg/proto/xorgproto.git) registered for path 'lorie/src/main/cpp/xorgproto'
+2026-12-16T09:33:15.1922514Z Submodule 'app/src/main/cpp/xserver' (https://gitlab.freedesktop.org/xorg/xserver.git) registered for path 'lorie/src/main/cpp/xserver'
+2026-12-16T09:33:15.1949353Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/bzip2'...
+2026-12-16T09:33:16.3443429Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libepoxy'...
+2026-12-16T09:33:16.7477012Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libfontenc'...
+2026-12-16T09:33:17.8551425Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libtirpc'...
+2026-12-16T09:33:18.2681778Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libx11'...
+2026-12-16T09:33:20.5320118Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxau'...
+2026-12-16T09:33:21.4353705Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxcvt'...
+2026-12-16T09:33:22.3700065Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxdmcp'...
+2026-12-16T09:33:23.7458478Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxfont'...
+2026-12-16T09:33:25.3662585Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxkbfile'...
+2026-12-16T09:33:26.4624038Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxshmfence'...
+2026-12-16T09:33:27.4582816Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxtrans'...
+2026-12-16T09:33:28.7280655Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/pixman'...
+2026-12-16T09:33:30.4427528Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/xkbcomp'...
+2026-12-16T09:33:31.9001091Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/xorgproto'...
+2026-12-16T09:33:33.7147415Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/xserver'...
+2026-12-16T09:33:37.8333565Z From https://gitlab.com/bzip2/bzip2
+2026-12-16T09:33:37.8334058Z  * branch            6a8690fc8d26c815e798c588f796eabe9d684cf0 -> FETCH_HEAD
+2026-12-16T09:33:37.8431449Z Submodule path 'lorie/src/main/cpp/bzip2': checked out '6a8690fc8d26c815e798c588f796eabe9d684cf0'
+2026-12-16T09:33:38.6389106Z From https://github.com/anholt/libepoxy
+2026-12-16T09:33:38.6389647Z  * branch            c84bc9459357a40e46e2fec0408d04fbdde2c973 -> FETCH_HEAD
+2026-12-16T09:33:38.6510191Z Submodule path 'lorie/src/main/cpp/libepoxy': checked out 'c84bc9459357a40e46e2fec0408d04fbdde2c973'
+2026-12-16T09:33:40.4265749Z From https://gitlab.freedesktop.org/xorg/lib/libfontenc
+2026-12-16T09:33:40.4266689Z  * branch            780d1f6f192a331de7b298a96e23ebc44d2a884b -> FETCH_HEAD
+2026-12-16T09:33:40.4317362Z Submodule path 'lorie/src/main/cpp/libfontenc': checked out '780d1f6f192a331de7b298a96e23ebc44d2a884b'
+2026-12-16T09:33:40.4443086Z Submodule path 'lorie/src/main/cpp/libtirpc': checked out '5ca4ca92f629d9d83e83544b9239abaaacf0a527'
+2026-12-16T09:33:42.5488548Z From https://gitlab.freedesktop.org/xorg/lib/libx11
+2026-12-16T09:33:42.5489321Z  * branch            b8d5a7046a98a244ee8ca3c9c07fd617c800dde2 -> FETCH_HEAD
+2026-12-16T09:33:42.6129338Z Submodule path 'lorie/src/main/cpp/libx11': checked out 'b8d5a7046a98a244ee8ca3c9c07fd617c800dde2'
+2026-12-16T09:33:44.5622785Z From https://gitlab.freedesktop.org/xorg/lib/libxau
+2026-12-16T09:33:44.5623755Z  * branch            a9c65683e68b3a4349afee5d7673b393fb924d2e -> FETCH_HEAD
+2026-12-16T09:33:44.5669000Z Submodule path 'lorie/src/main/cpp/libxau': checked out 'a9c65683e68b3a4349afee5d7673b393fb924d2e'
+2026-12-16T09:33:46.3774826Z From https://gitlab.freedesktop.org/xorg/lib/libxcvt
+2026-12-16T09:33:46.3775431Z  * branch            dd8631c61465cc0de5e476c7a98e56528d62b163 -> FETCH_HEAD
+2026-12-16T09:33:46.3820720Z Submodule path 'lorie/src/main/cpp/libxcvt': checked out 'dd8631c61465cc0de5e476c7a98e56528d62b163'
+2026-12-16T09:33:48.1616765Z From https://gitlab.freedesktop.org/xorg/lib/libxdmcp
+2026-12-16T09:33:48.1617347Z  * branch            1192d3bc407348ff316bd3bffc791b3ac73f591b -> FETCH_HEAD
+2026-12-16T09:33:48.1667945Z Submodule path 'lorie/src/main/cpp/libxdmcp': checked out '1192d3bc407348ff316bd3bffc791b3ac73f591b'
+2026-12-16T09:33:50.3019767Z From https://gitlab.freedesktop.org/xorg/lib/libxfont
+2026-12-16T09:33:50.3020348Z  * branch            975cc6526e892c6fad8fa49d0fef58565fbaa003 -> FETCH_HEAD
+2026-12-16T09:33:50.3117875Z Submodule path 'lorie/src/main/cpp/libxfont': checked out '975cc6526e892c6fad8fa49d0fef58565fbaa003'
+2026-12-16T09:33:52.1554071Z From https://gitlab.freedesktop.org/xorg/lib/libxkbfile
+2026-12-16T09:33:52.1554875Z  * branch            42e5dedd7fd3c7c73f3870a8751893c03c1afc69 -> FETCH_HEAD
+2026-12-16T09:33:52.1611546Z Submodule path 'lorie/src/main/cpp/libxkbfile': checked out '42e5dedd7fd3c7c73f3870a8751893c03c1afc69'
+2026-12-16T09:33:54.0274396Z From https://gitlab.freedesktop.org/xorg/lib/libxshmfence
+2026-12-16T09:33:54.0274869Z  * branch            89f064748554e11832a3ec783945e1f4c7fe846e -> FETCH_HEAD
+2026-12-16T09:33:54.0316632Z Submodule path 'lorie/src/main/cpp/libxshmfence': checked out '89f064748554e11832a3ec783945e1f4c7fe846e'
+2026-12-16T09:33:55.8904299Z From https://gitlab.freedesktop.org/xorg/lib/libxtrans
+2026-12-16T09:33:55.8904837Z  * branch            cf05ba4a10c90da2c63805a5375e983b174e28b0 -> FETCH_HEAD
+2026-12-16T09:33:55.8955582Z Submodule path 'lorie/src/main/cpp/libxtrans': checked out 'cf05ba4a10c90da2c63805a5375e983b174e28b0'
+2026-12-16T09:33:58.0994973Z From https://gitlab.freedesktop.org/pixman/pixman
+2026-12-16T09:33:58.0995528Z  * branch            9cc163c9da0fb4da430641715313d95a6ec466d9 -> FETCH_HEAD
+2026-12-16T09:33:58.1165827Z Submodule path 'lorie/src/main/cpp/pixman': checked out '9cc163c9da0fb4da430641715313d95a6ec466d9'
+2026-12-16T09:34:00.2292124Z From https://gitlab.freedesktop.org/xorg/app/xkbcomp
+2026-12-16T09:34:00.2292727Z  * branch            2c7789785981ad1fce3858c726615b49293f7de0 -> FETCH_HEAD
+2026-12-16T09:34:00.2357236Z Submodule path 'lorie/src/main/cpp/xkbcomp': checked out '2c7789785981ad1fce3858c726615b49293f7de0'
+2026-12-16T09:34:02.0566547Z From https://gitlab.freedesktop.org/xorg/proto/xorgproto
+2026-12-16T09:34:02.0567164Z  * branch            6d3907b6d5dc4aa7d7ee6ee5d7d8714e7466630b -> FETCH_HEAD
+2026-12-16T09:34:02.0823923Z Submodule path 'lorie/src/main/cpp/xorgproto': checked out '6d3907b6d5dc4aa7d7ee6ee5d7d8714e7466630b'
+2026-12-16T09:34:06.0554513Z From https://gitlab.freedesktop.org/xorg/xserver
+2026-12-16T09:34:06.0554971Z  * branch            7dbd8d0dd1929c2011009fd1770c8aa470df97fb -> FETCH_HEAD
+2026-12-16T09:34:06.1826939Z Submodule path 'lorie/src/main/cpp/xserver': checked out '7dbd8d0dd1929c2011009fd1770c8aa470df97fb'
+2026-12-16T09:34:06.5434529Z rm: cannot remove '/tmp/x11-submodules': Directory not empty
+2026-12-16T09:34:06.5448551Z ##[error]Process completed with exit code 1.
+2026-12-16T09:34:06.5578780Z Post job cleanup.
+2026-12-16T09:34:06.6258047Z [command]/usr/bin/git version
+2026-12-16T09:34:06.6299333Z git version 2.56.1
+2026-12-16T09:34:06.6322114Z Temporarily overriding HOME='/home/runner/work/_temp/515ee143-5f34-400d-83c3-96671972213f' before making global git config changes
+2026-12-16T09:34:06.6323200Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T09:34:06.6325092Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gx11/gx11
+2026-12-16T09:34:06.6351692Z Removing SSH command configuration
+2026-12-16T09:34:06.6355683Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T09:34:06.6380735Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T09:34:06.6578177Z Removing HTTP extra header
+2026-12-16T09:34:06.6582488Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T09:34:06.6612775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T09:34:06.6789533Z Removing includeIf entries pointing to credentials config files
+2026-12-16T09:34:06.6793108Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T09:34:06.6836821Z includeif.gitdir:/home/runner/work/gx11/gx11/.git.path
+2026-12-16T09:34:06.6837401Z includeif.gitdir:/home/runner/work/gx11/gx11/.git/worktrees/*.path
+2026-12-16T09:34:06.6837966Z includeif.gitdir:/github/workspace/.git.path
+2026-12-16T09:34:06.6838454Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-16T09:34:06.6839680Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gx11/gx11/.git.path
+2026-12-16T09:34:06.6840455Z /home/runner/work/_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config
+2026-12-16T09:34:06.6843489Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gx11/gx11/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-dad1fe97\-3c75\-467a\-acb9\-cb63fbe7814e\.config
+2026-12-16T09:34:06.6868084Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gx11/gx11/.git/worktrees/*.path
+2026-12-16T09:34:06.6897008Z /home/runner/work/_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config
+2026-12-16T09:34:06.6901912Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gx11/gx11/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-dad1fe97\-3c75\-467a\-acb9\-cb63fbe7814e\.config
+2026-12-16T09:34:06.6923674Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-16T09:34:06.6938712Z /github/runner_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config
+2026-12-16T09:34:06.6943095Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-dad1fe97\-3c75\-467a\-acb9\-cb63fbe7814e\.config
+2026-12-16T09:34:06.6973055Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-16T09:34:06.6992302Z /github/runner_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config
+2026-12-16T09:34:06.6997113Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-dad1fe97\-3c75\-467a\-acb9\-cb63fbe7814e\.config
+2026-12-16T09:34:06.7023242Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T09:34:06.7207446Z Removing credentials config '/home/runner/work/_temp/git-credentials-dad1fe97-3c75-467a-acb9-cb63fbe7814e.config'
+2026-12-16T09:34:06.7328274Z Cleaning up orphan processes
