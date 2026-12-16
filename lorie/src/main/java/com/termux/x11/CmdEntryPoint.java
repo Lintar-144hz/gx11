@@ -302,18 +302,30 @@ public class CmdEntryPoint extends ICmdEntryInterface.Stub {
     private static void initEntryPoint() {
         ctx = createContext();
 
-        String path = "lib/" + (android.os.Process.is64Bit() ? Build.SUPPORTED_64_BIT_ABIS[0] : Build.SUPPORTED_32_BIT_ABIS[0]) + "/libXlorie.so";
+        String[] abis = android.os.Process.is64Bit() ? Build.SUPPORTED_64_BIT_ABIS : Build.SUPPORTED_32_BIT_ABIS;
         ClassLoader loader = CmdEntryPoint.class.getClassLoader();
-        URL res = loader != null ? loader.getResource(path) : null;
-        String libPath = res != null ? res.getFile().replace("file:", "") : null;
-        if (libPath != null) {
-            try {
-                System.load(libPath);
-            } catch (Exception e) {
-                Log.e("CmdEntryPoint", "Failed to dlopen " + libPath, e);
-                System.err.println("Failed to load native library.");
-                System.exit(134);
+        String libPath = null;
+        if (loader != null && abis != null) {
+            for (String abi : abis) {
+                URL res = loader.getResource("lib/" + abi + "/libXlorie.so");
+                if (res != null) {
+                    libPath = res.getFile().replace("file:", "");
+                    break;
+                }
             }
+        }
+        if (libPath == null) {
+            Log.e("CmdEntryPoint", "Native library libXlorie.so was not found in APK.");
+            System.err.println("Native library libXlorie.so was not found in APK.");
+            System.exit(134);
+            return;
+        }
+        try {
+            System.load(libPath);
+        } catch (Throwable e) {
+            Log.e("CmdEntryPoint", "Failed to dlopen " + libPath, e);
+            System.err.println("Failed to load native library.");
+            System.exit(134);
         }
     }
 }

@@ -1,0 +1,1397 @@
+﻿2026-12-15T14:25:06.4566814Z Current runner version: '2.338.2'
+2026-12-15T14:25:06.4603081Z ##[group]Runner Image Provisioner
+2026-12-15T14:25:06.4604759Z Hosted Compute Agent
+2026-12-15T14:25:06.4605868Z Version: 20261111.635
+2026-12-15T14:25:06.4607264Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T14:25:06.4608786Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T14:25:06.4610132Z Worker ID: {a0c5c253-bbc7-4759-81fe-1044ea5bdbf1}
+2026-12-15T14:25:06.4611612Z Region: eastus2
+2026-12-15T14:25:06.4612662Z Cloud: Azure
+2026-12-15T14:25:06.4613674Z ##[endgroup]
+2026-12-15T14:25:06.4616476Z ##[group]Operating System
+2026-12-15T14:25:06.4617490Z Ubuntu
+2026-12-15T14:25:06.4618974Z 26.04.1
+2026-12-15T14:25:06.4619946Z LTS
+2026-12-15T14:25:06.4621021Z ##[endgroup]
+2026-12-15T14:25:06.4622039Z ##[group]Runner Image
+2026-12-15T14:25:06.4623069Z Image: ubuntu-26.04
+2026-12-15T14:25:06.4624471Z Version: 20261129.15.1
+2026-12-15T14:25:06.4626876Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-15T14:25:06.4629693Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-15T14:25:06.4631501Z ##[endgroup]
+2026-12-15T14:25:06.4633600Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T14:25:06.4637036Z Contents: read
+2026-12-15T14:25:06.4638045Z Metadata: read
+2026-12-15T14:25:06.4639131Z Packages: read
+2026-12-15T14:25:06.4640090Z ##[endgroup]
+2026-12-15T14:25:06.4643304Z Secret source: Actions
+2026-12-15T14:25:06.4645135Z Cache mode: write
+2026-12-15T14:25:06.4646806Z Prepare workflow directory
+2026-12-15T14:25:06.5158903Z Prepare all required actions
+2026-12-15T14:25:06.5267270Z Getting action download info
+2026-12-15T14:25:06.8598576Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-15T14:25:06.9571656Z Download action repository 'actions/setup-java@v6' (SHA:d1374f8ac74474200d16ef8ecee22c7ae7a51880)
+2026-12-15T14:25:07.2426793Z Download action repository 'gradle/actions@v6' (SHA:e8fca55a592a1b6a1217db26eec54c8faaf5aceb)
+2026-12-15T14:25:07.7976752Z Download action repository 'actions/upload-artifact@v6' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-15T14:25:08.1071830Z Complete job name: Build Debug APK
+2026-12-15T14:25:08.2140766Z ##[group]Run actions/checkout@v7
+2026-12-15T14:25:08.2142175Z with:
+2026-12-15T14:25:08.2143021Z   submodules: recursive
+2026-12-15T14:25:08.2144128Z   fetch-depth: 0
+2026-12-15T14:25:08.2145052Z   repository: Lintar-144hz/gx11
+2026-12-15T14:25:08.2153589Z   token: ***
+2026-12-15T14:25:08.2154800Z   ssh-strict: true
+2026-12-15T14:25:08.2232394Z   ssh-user: git
+2026-12-15T14:25:08.2233506Z   persist-credentials: true
+2026-12-15T14:25:08.2234811Z   clean: true
+2026-12-15T14:25:08.2235772Z   sparse-checkout-cone-mode: true
+2026-12-15T14:25:08.2236837Z   fetch-tags: false
+2026-12-15T14:25:08.2237726Z   show-progress: true
+2026-12-15T14:25:08.2238644Z   lfs: false
+2026-12-15T14:25:08.2239506Z   set-safe-directory: true
+2026-12-15T14:25:08.2240578Z   allow-unsafe-pr-checkout: false
+2026-12-15T14:25:08.2242070Z ##[endgroup]
+2026-12-15T14:25:08.5206626Z Syncing repository: Lintar-144hz/gx11
+2026-12-15T14:25:08.5210879Z ##[group]Getting Git version info
+2026-12-15T14:25:08.5213176Z Working directory is '/home/runner/work/gx11/gx11'
+2026-12-15T14:25:08.5216648Z [command]/usr/bin/git version
+2026-12-15T14:25:08.5258267Z git version 2.56.1
+2026-12-15T14:25:08.5303123Z ##[endgroup]
+2026-12-15T14:25:08.5339261Z Temporarily overriding HOME='/home/runner/work/_temp/9e02a678-1ba3-4338-b5e4-b67fc792c354' before making global git config changes
+2026-12-15T14:25:08.5344650Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T14:25:08.5362350Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gx11/gx11
+2026-12-15T14:25:08.5430332Z Deleting the contents of '/home/runner/work/gx11/gx11'
+2026-12-15T14:25:08.5436419Z ##[group]Determining repository object format
+2026-12-15T14:25:08.5440232Z ##[endgroup]
+2026-12-15T14:25:08.5444152Z ##[group]Initializing the repository
+2026-12-15T14:25:08.5447058Z [command]/usr/bin/git init /home/runner/work/gx11/gx11
+2026-12-15T14:25:08.5562834Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T14:25:08.5567032Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T14:25:08.5574824Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T14:25:08.5583587Z hint: call:
+2026-12-15T14:25:08.5590339Z hint:
+2026-12-15T14:25:08.5592332Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T14:25:08.5595045Z hint:
+2026-12-15T14:25:08.5597250Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T14:25:08.5600816Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T14:25:08.5603924Z hint:
+2026-12-15T14:25:08.5605636Z hint: 	git branch -m <name>
+2026-12-15T14:25:08.5607171Z hint:
+2026-12-15T14:25:08.5608633Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T14:25:08.5610884Z Initialized empty Git repository in /home/runner/work/gx11/gx11/.git/
+2026-12-15T14:25:08.5617483Z [command]/usr/bin/git remote add origin https://github.com/Lintar-144hz/gx11
+2026-12-15T14:25:08.5695514Z ##[endgroup]
+2026-12-15T14:25:08.5697752Z ##[group]Disabling automatic garbage collection
+2026-12-15T14:25:08.5699834Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T14:25:08.5755790Z ##[endgroup]
+2026-12-15T14:25:08.5757624Z ##[group]Setting up auth
+2026-12-15T14:25:08.5758948Z Removing SSH command configuration
+2026-12-15T14:25:08.5762375Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T14:25:08.5816106Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T14:25:08.6391601Z Removing HTTP extra header
+2026-12-15T14:25:08.6395646Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T14:25:08.6446447Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T14:25:08.6748771Z Removing includeIf entries pointing to credentials config files
+2026-12-15T14:25:08.6753085Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T14:25:08.6799736Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T14:25:08.7088895Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T14:25:08.7130912Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gx11/gx11/.git.path /home/runner/work/_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config
+2026-12-15T14:25:08.7163969Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gx11/gx11/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config
+2026-12-15T14:25:08.7204551Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config
+2026-12-15T14:25:08.7239804Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config
+2026-12-15T14:25:08.7274843Z ##[endgroup]
+2026-12-15T14:25:08.7276568Z ##[group]Fetching the repository
+2026-12-15T14:25:08.7282762Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-15T14:25:09.3183477Z From https://github.com/Lintar-144hz/gx11
+2026-12-15T14:25:09.3186001Z  * [new branch]      main       -> origin/main
+2026-12-15T14:25:09.3192680Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-15T14:25:09.3221374Z   origin/main
+2026-12-15T14:25:09.3231731Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-15T14:25:09.3256923Z 731cc87c639bc52c5fb33877523ed8dccc5ad666
+2026-12-15T14:25:09.3263581Z ##[endgroup]
+2026-12-15T14:25:09.3266090Z ##[group]Determining the checkout info
+2026-12-15T14:25:09.3268741Z ##[endgroup]
+2026-12-15T14:25:09.3270407Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T14:25:09.3324822Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T14:25:09.3357439Z ##[group]Checking out the ref
+2026-12-15T14:25:09.3360659Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-15T14:25:09.3640368Z Switched to a new branch 'main'
+2026-12-15T14:25:09.3646252Z branch 'main' set up to track 'origin/main'.
+2026-12-15T14:25:09.3655259Z ##[endgroup]
+2026-12-15T14:25:09.3657864Z ##[group]Setting up auth for fetching submodules
+2026-12-15T14:25:09.3663270Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T14:25:09.3704236Z [command]/usr/bin/git config --global include.path /home/runner/work/_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config
+2026-12-15T14:25:09.3739886Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-15T14:25:09.3773185Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-15T14:25:09.3811548Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-225507835@github.com:
+2026-12-15T14:25:09.3846653Z ##[endgroup]
+2026-12-15T14:25:09.3848776Z ##[group]Fetching submodules
+2026-12-15T14:25:09.3850505Z [command]/usr/bin/git submodule sync --recursive
+2026-12-15T14:25:09.4168004Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --recursive
+2026-12-15T14:25:09.4494982Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+2026-12-15T14:25:09.4775853Z ##[endgroup]
+2026-12-15T14:25:09.4777410Z ##[group]Persisting credentials for submodules
+2026-12-15T14:25:09.4784010Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+2026-12-15T14:25:09.5066207Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T14:25:09.5349587Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+2026-12-15T14:25:09.5640940Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-225507835@github.com:'
+2026-12-15T14:25:09.5935241Z ##[endgroup]
+2026-12-15T14:25:09.5987991Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T14:25:09.6016681Z 731cc87c639bc52c5fb33877523ed8dccc5ad666
+2026-12-15T14:25:09.6301217Z ##[group]Run if [ ! -f lorie/src/main/cpp/xserver/dix/main.c ]; then
+2026-12-15T14:25:09.6302869Z [36;1mif [ ! -f lorie/src/main/cpp/xserver/dix/main.c ]; then[0m
+2026-12-15T14:25:09.6304843Z [36;1m  echo "Native Xorg submodules not checked out via gitlinks; fetching pinned submodules..."[0m
+2026-12-15T14:25:09.6306458Z [36;1m  rm -rf /tmp/x11-submodules[0m
+2026-12-15T14:25:09.6308540Z [36;1m  if ! git clone --depth=1 --recurse-submodules --shallow-submodules https://github.com/Lintar-144hz/termux-x11.git /tmp/x11-submodules; then[0m
+2026-12-15T14:25:09.6310663Z [36;1m    rm -rf /tmp/x11-submodules[0m
+2026-12-15T14:25:09.6312688Z [36;1m    git clone --depth=1 --recurse-submodules --shallow-submodules https://github.com/termux/termux-x11.git /tmp/x11-submodules || true[0m
+2026-12-15T14:25:09.6315037Z [36;1m  fi[0m
+2026-12-15T14:25:09.6316485Z [36;1m  git config --file .gitmodules --get-regexp '^submodule\..*\.path$' | while read -r key subpath; do[0m
+2026-12-15T14:25:09.6318303Z [36;1m    if [ -n "$(ls -A "$subpath" 2>/dev/null)" ]; then[0m
+2026-12-15T14:25:09.6319461Z [36;1m      continue[0m
+2026-12-15T14:25:09.6320342Z [36;1m    fi[0m
+2026-12-15T14:25:09.6321211Z [36;1m    name=$(basename "$subpath")[0m
+2026-12-15T14:25:09.6322219Z [36;1m    src=""[0m
+2026-12-15T14:25:09.6323646Z [36;1m    for base in /tmp/x11-submodules/lorie/src/main/cpp /tmp/x11-submodules/app/src/main/cpp; do[0m
+2026-12-15T14:25:09.6325860Z [36;1m      if [ -d "$base/$name" ] && [ -n "$(ls -A "$base/$name" 2>/dev/null)" ]; then[0m
+2026-12-15T14:25:09.6327219Z [36;1m        src="$base/$name"[0m
+2026-12-15T14:25:09.6328185Z [36;1m        break[0m
+2026-12-15T14:25:09.6329057Z [36;1m      fi[0m
+2026-12-15T14:25:09.6329877Z [36;1m    done[0m
+2026-12-15T14:25:09.6330733Z [36;1m    if [ -n "$src" ]; then[0m
+2026-12-15T14:25:09.6331792Z [36;1m      mkdir -p "$(dirname "$subpath")"[0m
+2026-12-15T14:25:09.6332907Z [36;1m      rm -rf "$subpath"[0m
+2026-12-15T14:25:09.6334161Z [36;1m      cp -a "$src" "$subpath"[0m
+2026-12-15T14:25:09.6335201Z [36;1m      rm -rf "$subpath/.git"[0m
+2026-12-15T14:25:09.6336171Z [36;1m    else[0m
+2026-12-15T14:25:09.6337043Z [36;1m      url_key="${key%.path}.url"[0m
+2026-12-15T14:25:09.6338271Z [36;1m      url=$(git config --file .gitmodules --get "$url_key")[0m
+2026-12-15T14:25:09.6339509Z [36;1m      if [ -n "$url" ]; then[0m
+2026-12-15T14:25:09.6340591Z [36;1m        git clone --depth=1 "$url" "$subpath"[0m
+2026-12-15T14:25:09.6341720Z [36;1m        rm -rf "$subpath/.git"[0m
+2026-12-15T14:25:09.6342702Z [36;1m      fi[0m
+2026-12-15T14:25:09.6343502Z [36;1m    fi[0m
+2026-12-15T14:25:09.6344398Z [36;1m  done[0m
+2026-12-15T14:25:09.6345261Z [36;1m  rm -rf /tmp/x11-submodules[0m
+2026-12-15T14:25:09.6346232Z [36;1mfi[0m
+2026-12-15T14:25:09.6347175Z [36;1mtest -f lorie/src/main/cpp/xserver/dix/main.c[0m
+2026-12-15T14:25:09.6387321Z shell: /usr/bin/bash -e {0}
+2026-12-15T14:25:09.6388270Z ##[endgroup]
+2026-12-15T14:25:09.6478828Z Native Xorg submodules not checked out via gitlinks; fetching pinned submodules...
+2026-12-15T14:25:09.6505709Z Cloning into '/tmp/x11-submodules'...
+2026-12-15T14:25:09.9819120Z Submodule 'app/src/main/cpp/bzip2' (https://gitlab.com/bzip2/bzip2.git) registered for path 'lorie/src/main/cpp/bzip2'
+2026-12-15T14:25:09.9822926Z Submodule 'app/src/main/cpp/libepoxy' (https://github.com/anholt/libepoxy) registered for path 'lorie/src/main/cpp/libepoxy'
+2026-12-15T14:25:09.9825171Z Submodule 'app/src/main/cpp/libfontenc' (https://gitlab.freedesktop.org/xorg/lib/libfontenc.git) registered for path 'lorie/src/main/cpp/libfontenc'
+2026-12-15T14:25:09.9827177Z Submodule 'app/src/main/cpp/libtirpc' (https://github.com/alisw/libtirpc) registered for path 'lorie/src/main/cpp/libtirpc'
+2026-12-15T14:25:09.9830527Z Submodule 'app/src/main/cpp/libx11' (https://gitlab.freedesktop.org/xorg/lib/libx11.git) registered for path 'lorie/src/main/cpp/libx11'
+2026-12-15T14:25:09.9834119Z Submodule 'app/src/main/cpp/libxau' (https://gitlab.freedesktop.org/xorg/lib/libxau.git) registered for path 'lorie/src/main/cpp/libxau'
+2026-12-15T14:25:09.9836932Z Submodule 'app/src/main/cpp/libxcvt' (https://gitlab.freedesktop.org/xorg/lib/libxcvt.git) registered for path 'lorie/src/main/cpp/libxcvt'
+2026-12-15T14:25:09.9840072Z Submodule 'app/src/main/cpp/libxdmcp' (https://gitlab.freedesktop.org/xorg/lib/libxdmcp.git) registered for path 'lorie/src/main/cpp/libxdmcp'
+2026-12-15T14:25:09.9845769Z Submodule 'app/src/main/cpp/libxfont' (https://gitlab.freedesktop.org/xorg/lib/libxfont.git) registered for path 'lorie/src/main/cpp/libxfont'
+2026-12-15T14:25:09.9850040Z Submodule 'app/src/main/cpp/libxkbfile' (https://gitlab.freedesktop.org/xorg/lib/libxkbfile.git) registered for path 'lorie/src/main/cpp/libxkbfile'
+2026-12-15T14:25:09.9854671Z Submodule 'app/src/main/cpp/libxshmfence' (https://gitlab.freedesktop.org/xorg/lib/libxshmfence.git) registered for path 'lorie/src/main/cpp/libxshmfence'
+2026-12-15T14:25:09.9858279Z Submodule 'app/src/main/cpp/libxtrans' (https://gitlab.freedesktop.org/xorg/lib/libxtrans.git) registered for path 'lorie/src/main/cpp/libxtrans'
+2026-12-15T14:25:09.9862444Z Submodule 'app/src/main/cpp/pixman' (https://gitlab.freedesktop.org/pixman/pixman.git) registered for path 'lorie/src/main/cpp/pixman'
+2026-12-15T14:25:09.9866070Z Submodule 'app/src/main/cpp/xkbcomp' (https://gitlab.freedesktop.org/xorg/app/xkbcomp.git) registered for path 'lorie/src/main/cpp/xkbcomp'
+2026-12-15T14:25:09.9869702Z Submodule 'app/src/main/cpp/xorgproto' (https://gitlab.freedesktop.org/xorg/proto/xorgproto.git) registered for path 'lorie/src/main/cpp/xorgproto'
+2026-12-15T14:25:09.9873584Z Submodule 'app/src/main/cpp/xserver' (https://gitlab.freedesktop.org/xorg/xserver.git) registered for path 'lorie/src/main/cpp/xserver'
+2026-12-15T14:25:09.9907196Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/bzip2'...
+2026-12-15T14:25:10.7390036Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libepoxy'...
+2026-12-15T14:25:10.9484253Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libfontenc'...
+2026-12-15T14:25:12.3070723Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libtirpc'...
+2026-12-15T14:25:12.5750485Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libx11'...
+2026-12-15T14:25:14.2596638Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxau'...
+2026-12-15T14:25:15.4713162Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxcvt'...
+2026-12-15T14:25:16.2180104Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxdmcp'...
+2026-12-15T14:25:17.3026242Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxfont'...
+2026-12-15T14:25:18.5138851Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxkbfile'...
+2026-12-15T14:25:19.3724601Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxshmfence'...
+2026-12-15T14:25:20.3341993Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/libxtrans'...
+2026-12-15T14:25:21.4378882Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/pixman'...
+2026-12-15T14:25:23.2241202Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/xkbcomp'...
+2026-12-15T14:25:24.2421096Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/xorgproto'...
+2026-12-15T14:25:25.7391049Z Cloning into '/tmp/x11-submodules/lorie/src/main/cpp/xserver'...
+2026-12-15T14:25:29.4850152Z From https://gitlab.com/bzip2/bzip2
+2026-12-15T14:25:29.4850886Z  * branch            6a8690fc8d26c815e798c588f796eabe9d684cf0 -> FETCH_HEAD
+2026-12-15T14:25:29.4981877Z Submodule path 'lorie/src/main/cpp/bzip2': checked out '6a8690fc8d26c815e798c588f796eabe9d684cf0'
+2026-12-15T14:25:30.0253673Z From https://github.com/anholt/libepoxy
+2026-12-15T14:25:30.0254758Z  * branch            c84bc9459357a40e46e2fec0408d04fbdde2c973 -> FETCH_HEAD
+2026-12-15T14:25:30.0421643Z Submodule path 'lorie/src/main/cpp/libepoxy': checked out 'c84bc9459357a40e46e2fec0408d04fbdde2c973'
+2026-12-15T14:25:31.6382860Z From https://gitlab.freedesktop.org/xorg/lib/libfontenc
+2026-12-15T14:25:31.6384302Z  * branch            780d1f6f192a331de7b298a96e23ebc44d2a884b -> FETCH_HEAD
+2026-12-15T14:25:31.6450603Z Submodule path 'lorie/src/main/cpp/libfontenc': checked out '780d1f6f192a331de7b298a96e23ebc44d2a884b'
+2026-12-15T14:25:31.6651428Z Submodule path 'lorie/src/main/cpp/libtirpc': checked out '5ca4ca92f629d9d83e83544b9239abaaacf0a527'
+2026-12-15T14:25:33.8118063Z From https://gitlab.freedesktop.org/xorg/lib/libx11
+2026-12-15T14:25:33.8118697Z  * branch            b8d5a7046a98a244ee8ca3c9c07fd617c800dde2 -> FETCH_HEAD
+2026-12-15T14:25:33.9240580Z Submodule path 'lorie/src/main/cpp/libx11': checked out 'b8d5a7046a98a244ee8ca3c9c07fd617c800dde2'
+2026-12-15T14:25:35.6238587Z From https://gitlab.freedesktop.org/xorg/lib/libxau
+2026-12-15T14:25:35.6239870Z  * branch            a9c65683e68b3a4349afee5d7673b393fb924d2e -> FETCH_HEAD
+2026-12-15T14:25:35.6313520Z Submodule path 'lorie/src/main/cpp/libxau': checked out 'a9c65683e68b3a4349afee5d7673b393fb924d2e'
+2026-12-15T14:25:37.4236369Z From https://gitlab.freedesktop.org/xorg/lib/libxcvt
+2026-12-15T14:25:37.4237100Z  * branch            dd8631c61465cc0de5e476c7a98e56528d62b163 -> FETCH_HEAD
+2026-12-15T14:25:37.4303244Z Submodule path 'lorie/src/main/cpp/libxcvt': checked out 'dd8631c61465cc0de5e476c7a98e56528d62b163'
+2026-12-15T14:25:39.0609761Z From https://gitlab.freedesktop.org/xorg/lib/libxdmcp
+2026-12-15T14:25:39.0610289Z  * branch            1192d3bc407348ff316bd3bffc791b3ac73f591b -> FETCH_HEAD
+2026-12-15T14:25:39.0684574Z Submodule path 'lorie/src/main/cpp/libxdmcp': checked out '1192d3bc407348ff316bd3bffc791b3ac73f591b'
+2026-12-15T14:25:41.0795739Z From https://gitlab.freedesktop.org/xorg/lib/libxfont
+2026-12-15T14:25:41.0796344Z  * branch            975cc6526e892c6fad8fa49d0fef58565fbaa003 -> FETCH_HEAD
+2026-12-15T14:25:41.0939162Z Submodule path 'lorie/src/main/cpp/libxfont': checked out '975cc6526e892c6fad8fa49d0fef58565fbaa003'
+2026-12-15T14:25:42.5660830Z From https://gitlab.freedesktop.org/xorg/lib/libxkbfile
+2026-12-15T14:25:42.5661755Z  * branch            42e5dedd7fd3c7c73f3870a8751893c03c1afc69 -> FETCH_HEAD
+2026-12-15T14:25:42.5772092Z Submodule path 'lorie/src/main/cpp/libxkbfile': checked out '42e5dedd7fd3c7c73f3870a8751893c03c1afc69'
+2026-12-15T14:25:44.1911102Z From https://gitlab.freedesktop.org/xorg/lib/libxshmfence
+2026-12-15T14:25:44.1912262Z  * branch            89f064748554e11832a3ec783945e1f4c7fe846e -> FETCH_HEAD
+2026-12-15T14:25:44.1973530Z Submodule path 'lorie/src/main/cpp/libxshmfence': checked out '89f064748554e11832a3ec783945e1f4c7fe846e'
+2026-12-15T14:25:46.5778390Z From https://gitlab.freedesktop.org/xorg/lib/libxtrans
+2026-12-15T14:25:46.5779054Z  * branch            cf05ba4a10c90da2c63805a5375e983b174e28b0 -> FETCH_HEAD
+2026-12-15T14:25:46.5852970Z Submodule path 'lorie/src/main/cpp/libxtrans': checked out 'cf05ba4a10c90da2c63805a5375e983b174e28b0'
+2026-12-15T14:25:48.7164987Z From https://gitlab.freedesktop.org/pixman/pixman
+2026-12-15T14:25:48.7165652Z  * branch            9cc163c9da0fb4da430641715313d95a6ec466d9 -> FETCH_HEAD
+2026-12-15T14:25:48.7422994Z Submodule path 'lorie/src/main/cpp/pixman': checked out '9cc163c9da0fb4da430641715313d95a6ec466d9'
+2026-12-15T14:25:50.5476050Z From https://gitlab.freedesktop.org/xorg/app/xkbcomp
+2026-12-15T14:25:50.5476915Z  * branch            2c7789785981ad1fce3858c726615b49293f7de0 -> FETCH_HEAD
+2026-12-15T14:25:50.5568647Z Submodule path 'lorie/src/main/cpp/xkbcomp': checked out '2c7789785981ad1fce3858c726615b49293f7de0'
+2026-12-15T14:25:52.8866853Z From https://gitlab.freedesktop.org/xorg/proto/xorgproto
+2026-12-15T14:25:52.8867661Z  * branch            6d3907b6d5dc4aa7d7ee6ee5d7d8714e7466630b -> FETCH_HEAD
+2026-12-15T14:25:52.9252263Z Submodule path 'lorie/src/main/cpp/xorgproto': checked out '6d3907b6d5dc4aa7d7ee6ee5d7d8714e7466630b'
+2026-12-15T14:25:56.0645077Z From https://gitlab.freedesktop.org/xorg/xserver
+2026-12-15T14:25:56.0646184Z  * branch            7dbd8d0dd1929c2011009fd1770c8aa470df97fb -> FETCH_HEAD
+2026-12-15T14:25:56.2635693Z Submodule path 'lorie/src/main/cpp/xserver': checked out '7dbd8d0dd1929c2011009fd1770c8aa470df97fb'
+2026-12-15T14:25:57.0080498Z ##[group]Run actions/setup-java@v6
+2026-12-15T14:25:57.0080797Z with:
+2026-12-15T14:25:57.0081007Z   distribution: temurin
+2026-12-15T14:25:57.0081239Z   java-version: 21
+2026-12-15T14:25:57.0081445Z   java-package: jdk
+2026-12-15T14:25:57.0081656Z   check-latest: false
+2026-12-15T14:25:57.0081871Z   force-download: false
+2026-12-15T14:25:57.0082092Z   set-default: true
+2026-12-15T14:25:57.0082299Z   server-id: github
+2026-12-15T14:25:57.0082536Z   mvn-repositories-include-central: true
+2026-12-15T14:25:57.0082863Z   mvn-repositories-prioritize-central: true
+2026-12-15T14:25:57.0083162Z   overwrite-settings: true
+2026-12-15T14:25:57.0083401Z   cache-read-only: false
+2026-12-15T14:25:57.0084104Z   job-status: success
+2026-12-15T14:25:57.0086509Z   token: ***
+2026-12-15T14:25:57.0086744Z   show-download-progress: false
+2026-12-15T14:25:57.0087014Z   problem-matcher: false
+2026-12-15T14:25:57.0087252Z ##[endgroup]
+2026-12-15T14:25:57.0898307Z ##[group]Installed distributions
+2026-12-15T14:25:57.0986568Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-15T14:25:57.0987159Z Setting Java 21.0.13+2 as the default
+2026-12-15T14:25:57.0995926Z 
+2026-12-15T14:25:57.0996177Z Java configuration:
+2026-12-15T14:25:57.0996615Z   Distribution: temurin
+2026-12-15T14:25:57.0997038Z   Version: 21.0.13+2
+2026-12-15T14:25:57.0997625Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T14:25:57.0998150Z 
+2026-12-15T14:25:57.0998661Z ##[endgroup]
+2026-12-15T14:25:57.1022137Z Creating settings.xml with server-id: github
+2026-12-15T14:25:57.1027783Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-15T14:25:57.1030993Z Writing to /home/runner/.m2/settings.xml
+2026-12-15T14:25:57.1064799Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-15T14:25:57.1066514Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-15T14:25:57.1176136Z ##[group]Run sudo apt-get update && sudo apt-get install -y bison patch gcc python3
+2026-12-15T14:25:57.1177099Z [36;1msudo apt-get update && sudo apt-get install -y bison patch gcc python3[0m
+2026-12-15T14:25:57.1223604Z shell: /usr/bin/bash -e {0}
+2026-12-15T14:25:57.1224168Z env:
+2026-12-15T14:25:57.1224681Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T14:25:57.1225528Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T14:25:57.1226193Z   MAVEN_ARGS: -ntp
+2026-12-15T14:25:57.1226535Z ##[endgroup]
+2026-12-15T14:25:57.2542024Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-15T14:25:57.2720734Z Get:3 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-15T14:25:57.3022756Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-15T14:25:57.3051204Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-15T14:25:57.3266827Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-15T14:25:57.3373522Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-15T14:25:57.3535406Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1186 B]
+2026-12-15T14:25:57.3725232Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [222 kB]
+2026-12-15T14:25:57.3842909Z Get:9 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [207 kB]
+2026-12-15T14:25:57.4005410Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [992 kB]
+2026-12-15T14:25:57.4065254Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [220 kB]
+2026-12-15T14:25:57.4084961Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [478 kB]
+2026-12-15T14:25:57.4095353Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [161 kB]
+2026-12-15T14:25:57.4181703Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [708 kB]
+2026-12-15T14:25:57.4188018Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [145 kB]
+2026-12-15T14:25:57.4189548Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [18.5 kB]
+2026-12-15T14:25:57.4192679Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [2512 B]
+2026-12-15T14:25:57.4199368Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-backports/universe amd64v3 Packages [3144 B]
+2026-12-15T14:25:57.4323292Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [859 kB]
+2026-12-15T14:25:57.4875053Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [186 kB]
+2026-12-15T14:25:57.4905142Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [616 kB]
+2026-12-15T14:25:57.4935091Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [123 kB]
+2026-12-15T14:25:57.4936723Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [684 kB]
+2026-12-15T14:25:57.4964956Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [142 kB]
+2026-12-15T14:25:57.4981077Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-15T14:25:57.4983355Z Get:26 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-15T14:26:04.0038569Z Fetched 6217 kB in 1s (10.8 MB/s)
+2026-12-15T14:26:04.7403402Z Reading package lists...
+2026-12-15T14:26:04.7750357Z Reading package lists...
+2026-12-15T14:26:04.9458224Z Building dependency tree...
+2026-12-15T14:26:04.9466010Z Reading state information...
+2026-12-15T14:26:04.9810598Z bison is already the newest version (2:3.8.2+dfsg-1ubuntu0.26.04.1).
+2026-12-15T14:26:04.9811446Z gcc is already the newest version (4:15.2.0-5ubuntu1).
+2026-12-15T14:26:04.9812066Z python3 is already the newest version (3.14.3-0ubuntu2).
+2026-12-15T14:26:05.0510152Z Solving dependencies...
+2026-12-15T14:26:05.1709200Z The following packages will be upgraded:
+2026-12-15T14:26:05.1709803Z   patch
+2026-12-15T14:26:05.1910644Z 1 upgraded, 0 newly installed, 0 to remove and 221 not upgraded.
+2026-12-15T14:26:05.1911306Z Need to get 96.1 kB of archives.
+2026-12-15T14:26:05.1911690Z After this operation, 0 B of additional disk space will be used.
+2026-12-15T14:26:05.1912120Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-15T14:26:05.2122355Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 patch amd64 2.8-2ubuntu0.26.04.1 [96.1 kB]
+2026-12-15T14:26:06.0639093Z Fetched 96.1 kB in 0s (1842 kB/s)
+2026-12-15T14:26:06.1517030Z (Reading database ... 
+2026-12-15T14:26:06.1517494Z (Reading database ... 5%
+2026-12-15T14:26:06.1517848Z (Reading database ... 10%
+2026-12-15T14:26:06.1518613Z (Reading database ... 15%
+2026-12-15T14:26:06.1519018Z (Reading database ... 20%
+2026-12-15T14:26:06.1519393Z (Reading database ... 25%
+2026-12-15T14:26:06.1519801Z (Reading database ... 30%
+2026-12-15T14:26:06.1520168Z (Reading database ... 35%
+2026-12-15T14:26:06.1520533Z (Reading database ... 40%
+2026-12-15T14:26:06.1520900Z (Reading database ... 45%
+2026-12-15T14:26:06.1521274Z (Reading database ... 50%
+2026-12-15T14:26:06.2892249Z (Reading database ... 55%
+2026-12-15T14:26:06.5075024Z (Reading database ... 60%
+2026-12-15T14:26:06.6006172Z (Reading database ... 65%
+2026-12-15T14:26:06.7006368Z (Reading database ... 70%
+2026-12-15T14:26:06.9036033Z (Reading database ... 75%
+2026-12-15T14:26:07.5282298Z (Reading database ... 80%
+2026-12-15T14:26:08.2266293Z (Reading database ... 85%
+2026-12-15T14:26:08.7904284Z (Reading database ... 90%
+2026-12-15T14:26:09.4606843Z (Reading database ... 95%
+2026-12-15T14:26:09.4607459Z (Reading database ... 100%
+2026-12-15T14:26:09.4608178Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-15T14:26:09.4651167Z Preparing to unpack .../patch_2.8-2ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-15T14:26:09.4689813Z Unpacking patch (2.8-2ubuntu0.26.04.1) over (2.8-2build1) ...
+2026-12-15T14:26:09.5402531Z Setting up patch (2.8-2ubuntu0.26.04.1) ...
+2026-12-15T14:26:09.5425902Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-15T14:26:09.5531677Z Not building database; man-db/auto-update is not 'true'.
+2026-12-15T14:26:10.7645200Z 
+2026-12-15T14:26:10.7645878Z Running kernel seems to be up-to-date.
+2026-12-15T14:26:10.7646294Z 
+2026-12-15T14:26:10.7646455Z Restarting services...
+2026-12-15T14:26:10.7744418Z 
+2026-12-15T14:26:10.7744860Z Service restarts being deferred:
+2026-12-15T14:26:10.7747499Z  systemctl restart hosted-compute-agent.service
+2026-12-15T14:26:10.7747801Z 
+2026-12-15T14:26:10.7748687Z No containers need to be restarted.
+2026-12-15T14:26:10.7749090Z 
+2026-12-15T14:26:10.7749424Z No user sessions are running outdated binaries.
+2026-12-15T14:26:10.7749798Z 
+2026-12-15T14:26:10.7750138Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-15T14:26:11.7076899Z ##[group]Run sed -i 's/\r$//' ./gradlew || true
+2026-12-15T14:26:11.7077320Z [36;1msed -i 's/\r$//' ./gradlew || true[0m
+2026-12-15T14:26:11.7077619Z [36;1mchmod +x ./gradlew[0m
+2026-12-15T14:26:11.7077984Z [36;1mSDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"[0m
+2026-12-15T14:26:11.7078421Z [36;1mecho "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"[0m
+2026-12-15T14:26:11.7078776Z [36;1mecho "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"[0m
+2026-12-15T14:26:11.7079091Z [36;1mSDKMANAGER=""[0m
+2026-12-15T14:26:11.7079355Z [36;1mfor candidate in \[0m
+2026-12-15T14:26:11.7079646Z [36;1m  "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" \[0m
+2026-12-15T14:26:11.7080001Z [36;1m  "$SDK_DIR/cmdline-tools/bin/sdkmanager" \[0m
+2026-12-15T14:26:11.7080327Z [36;1m  "$SDK_DIR/tools/bin/sdkmanager"; do[0m
+2026-12-15T14:26:11.7080629Z [36;1m  if [ -x "$candidate" ]; then[0m
+2026-12-15T14:26:11.7080917Z [36;1m    SDKMANAGER="$candidate"[0m
+2026-12-15T14:26:11.7081204Z [36;1m    break[0m
+2026-12-15T14:26:11.7081411Z [36;1m  fi[0m
+2026-12-15T14:26:11.7081607Z [36;1mdone[0m
+2026-12-15T14:26:11.7081818Z [36;1mif [ -n "$SDKMANAGER" ]; then[0m
+2026-12-15T14:26:11.7082157Z [36;1m  yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true[0m
+2026-12-15T14:26:11.7082748Z [36;1m  "$SDKMANAGER" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null || true[0m
+2026-12-15T14:26:11.7083301Z [36;1m  if [ ! -d "$SDK_DIR/cmake/3.22.1" ]; then[0m
+2026-12-15T14:26:11.7083646Z [36;1m    "$SDKMANAGER" --install "cmake;3.22.1"[0m
+2026-12-15T14:26:11.7084254Z [36;1m  fi[0m
+2026-12-15T14:26:11.7084567Z [36;1m  if [ ! -d "$SDK_DIR/ndk" ] || [ -z "$(ls -A "$SDK_DIR/ndk" 2>/dev/null)" ]; then[0m
+2026-12-15T14:26:11.7084981Z [36;1m    "$SDKMANAGER" --install "ndk;27.2.12479018"[0m
+2026-12-15T14:26:11.7085267Z [36;1m  fi[0m
+2026-12-15T14:26:11.7085452Z [36;1mfi[0m
+2026-12-15T14:26:11.7085752Z [36;1mNDK_VER=$(ls -1 "$SDK_DIR/ndk" 2>/dev/null | sort -V | tail -n1 || true)[0m
+2026-12-15T14:26:11.7086156Z [36;1mecho "NDK_VER=$NDK_VER" >> "$GITHUB_ENV"[0m
+2026-12-15T14:26:11.7119254Z shell: /usr/bin/bash -e {0}
+2026-12-15T14:26:11.7119513Z env:
+2026-12-15T14:26:11.7119827Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T14:26:11.7120336Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T14:26:11.7120749Z   MAVEN_ARGS: -ntp
+2026-12-15T14:26:11.7120961Z ##[endgroup]
+2026-12-15T14:26:20.0491335Z yes: standard output: Broken pipe
+2026-12-15T14:26:22.7441290Z Loading package information...                                                  
+2026-12-15T14:26:22.8356797Z Loading local repository...                                                     
+2026-12-15T14:26:22.8357583Z [                                       ] 3% Loading local repository...        
+2026-12-15T14:26:22.8384152Z [                                       ] 3% Fetch remote repository...         
+2026-12-15T14:26:23.3025611Z [=                                      ] 3% Fetch remote repository...         
+2026-12-15T14:26:23.3818456Z [=                                      ] 4% Fetch remote repository...         
+2026-12-15T14:26:23.4262666Z [=                                      ] 5% Fetch remote repository...         
+2026-12-15T14:26:23.5108848Z [==                                     ] 5% Fetch remote repository...         
+2026-12-15T14:26:23.5805355Z [==                                     ] 6% Fetch remote repository...         
+2026-12-15T14:26:23.6755362Z [==                                     ] 7% Fetch remote repository...         
+2026-12-15T14:26:23.6764948Z [==                                     ] 7% Computing updates...               
+2026-12-15T14:26:23.6904811Z [===                                    ] 8% Computing updates...               
+2026-12-15T14:26:23.7054962Z [===                                    ] 10% Computing updates...              
+2026-12-15T14:26:24.0660872Z [===                                    ] 10% Installing CMake 3.22.1           
+2026-12-15T14:26:24.0994718Z [===                                    ] 10% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.1395744Z [====                                   ] 10% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.1897398Z [====                                   ] 11% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.2399081Z [====                                   ] 12% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.2730079Z [=====                                  ] 13% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.3034415Z [=====                                  ] 14% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.3244202Z [=====                                  ] 15% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.3374243Z [======                                 ] 15% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.3614530Z [======                                 ] 16% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.3891505Z [======                                 ] 17% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.4077277Z [=======                                ] 18% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.4300404Z [=======                                ] 19% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.4374131Z [=======                                ] 20% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.4453218Z [========                               ] 20% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.4635715Z [========                               ] 21% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.4786108Z [========                               ] 22% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.4892226Z [=========                              ] 23% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5038971Z [=========                              ] 24% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5094222Z [=========                              ] 25% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5146946Z [==========                             ] 25% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5272297Z [==========                             ] 26% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5433031Z [==========                             ] 27% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5550978Z [===========                            ] 28% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5640522Z [===========                            ] 29% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5682528Z [===========                            ] 30% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5754837Z [============                           ] 30% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5828437Z [============                           ] 31% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5919740Z [============                           ] 32% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.5930501Z [============                           ] 33% Downloading cmake-3.22.1-linux.zip
+2026-12-15T14:26:24.9602103Z [============                           ] 33% Unzipping...                      
+2026-12-15T14:26:24.9626040Z [============                           ] 33% Unzipping... bin/cmake            
+2026-12-15T14:26:24.9800318Z [=============                          ] 33% Unzipping... bin/cmake            
+2026-12-15T14:26:24.9993932Z [=============                          ] 34% Unzipping... bin/cmake            
+2026-12-15T14:26:25.0097424Z [=============                          ] 35% Unzipping... bin/cmake            
+2026-12-15T14:26:25.0205982Z [==============                         ] 35% Unzipping... bin/cmake            
+2026-12-15T14:26:25.0409032Z [==============                         ] 36% Unzipping... bin/cmake            
+2026-12-15T14:26:25.0574414Z [==============                         ] 37% Unzipping... bin/cmake            
+2026-12-15T14:26:25.0689418Z [===============                        ] 38% Unzipping... bin/cmake            
+2026-12-15T14:26:25.0778502Z [===============                        ] 39% Unzipping... bin/cmake            
+2026-12-15T14:26:25.0884172Z [===============                        ] 39% Unzipping... bin/ctest            
+2026-12-15T14:26:25.0945498Z [===============                        ] 40% Unzipping... bin/ctest            
+2026-12-15T14:26:25.1010639Z [================                       ] 40% Unzipping... bin/ctest            
+2026-12-15T14:26:25.1206570Z [================                       ] 41% Unzipping... bin/ctest            
+2026-12-15T14:26:25.1400672Z [================                       ] 42% Unzipping... bin/ctest            
+2026-12-15T14:26:25.1572714Z [=================                      ] 43% Unzipping... bin/ctest            
+2026-12-15T14:26:25.1698156Z [=================                      ] 44% Unzipping... bin/ctest            
+2026-12-15T14:26:25.1756005Z [=================                      ] 45% Unzipping... bin/ctest            
+2026-12-15T14:26:25.1813216Z [==================                     ] 45% Unzipping... bin/ctest            
+2026-12-15T14:26:25.1836505Z [==================                     ] 46% Unzipping... bin/ctest            
+2026-12-15T14:26:25.1957702Z [==================                     ] 46% Unzipping... bin/cpack            
+2026-12-15T14:26:25.2108799Z [==================                     ] 47% Unzipping... bin/cpack            
+2026-12-15T14:26:25.2236804Z [===================                    ] 48% Unzipping... bin/cpack            
+2026-12-15T14:26:25.2383077Z [===================                    ] 49% Unzipping... bin/cpack            
+2026-12-15T14:26:25.2458999Z [===================                    ] 50% Unzipping... bin/cpack            
+2026-12-15T14:26:25.2516219Z [====================                   ] 50% Unzipping... bin/cpack            
+2026-12-15T14:26:25.2632753Z [====================                   ] 51% Unzipping... bin/cpack            
+2026-12-15T14:26:25.2700884Z [====================                   ] 52% Unzipping... bin/cpack            
+2026-12-15T14:26:25.2707526Z [====================                   ] 52% Unzipping... share/vim/vimfiles/in
+2026-12-15T14:26:25.2716948Z [====================                   ] 52% Unzipping... share/vim/vimfiles/sy
+2026-12-15T14:26:25.2720107Z [====================                   ] 52% Unzipping... share/aclocal/cmake.m
+2026-12-15T14:26:25.2726425Z [====================                   ] 52% Unzipping... share/emacs/site-lisp
+2026-12-15T14:26:25.2731163Z [====================                   ] 52% Unzipping... share/cmake-3.22/incl
+2026-12-15T14:26:25.5057772Z [====================                   ] 52% Unzipping... share/cmake-3.22/Help
+2026-12-15T14:26:25.6378115Z [=====================                  ] 53% Unzipping... share/cmake-3.22/Help
+2026-12-15T14:26:25.6502991Z [=====================                  ] 53% Unzipping... share/cmake-3.22/Temp
+2026-12-15T14:26:25.7032608Z [=====================                  ] 53% Unzipping... share/cmake-3.22/Modu
+2026-12-15T14:26:25.8574399Z [=====================                  ] 54% Unzipping... share/cmake-3.22/Modu
+2026-12-15T14:26:25.8578520Z [=====================                  ] 54% Unzipping... share/bash-completion
+2026-12-15T14:26:25.8582709Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/Copyri
+2026-12-15T14:26:25.8585618Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmzlib
+2026-12-15T14:26:25.8588338Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmzstd
+2026-12-15T14:26:25.8591084Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmnght
+2026-12-15T14:26:25.8593899Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmsys/
+2026-12-15T14:26:25.8597158Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmcurl
+2026-12-15T14:26:25.8599461Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmlibr
+2026-12-15T14:26:25.8602282Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmliba
+2026-12-15T14:26:25.8605364Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmlibl
+2026-12-15T14:26:25.8608136Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmlibu
+2026-12-15T14:26:25.8611150Z [=====================                  ] 54% Unzipping... doc/openssl-1.1.1l/LI
+2026-12-15T14:26:25.8613253Z [=====================                  ] 54% Unzipping... source.properties    
+2026-12-15T14:26:25.8647723Z [=====================                  ] 54% Unzipping... bin/ninja            
+2026-12-15T14:26:25.8649848Z [=====================                  ] 54% Unzipping... doc/ninja/LICENSE    
+2026-12-15T14:26:25.8654709Z [=====================                  ] 54% Unzipping... share/cmake-3.22/Modu
+2026-12-15T14:26:25.8777777Z [=====================                  ] 55% Unzipping... share/cmake-3.22/Modu
+2026-12-15T14:26:25.8806333Z [=======================================] 100% Unzipping... share/cmake-3.22/Mod
+2026-12-15T14:26:26.5536322Z 
+2026-12-15T14:26:26.5905142Z ##[group]Run if [ ! -f debug.keystore ]; then
+2026-12-15T14:26:26.5905539Z [36;1mif [ ! -f debug.keystore ]; then[0m
+2026-12-15T14:26:26.5905859Z [36;1m  if [ -f debug.keystore.base64 ]; then[0m
+2026-12-15T14:26:26.5906223Z [36;1m    base64 -d debug.keystore.base64 > debug.keystore[0m
+2026-12-15T14:26:26.5906559Z [36;1m  else[0m
+2026-12-15T14:26:26.5907311Z [36;1m    keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"[0m
+2026-12-15T14:26:26.5908108Z [36;1m  fi[0m
+2026-12-15T14:26:26.5908306Z [36;1mfi[0m
+2026-12-15T14:26:26.5940274Z shell: /usr/bin/bash -e {0}
+2026-12-15T14:26:26.5940529Z env:
+2026-12-15T14:26:26.5940840Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T14:26:26.5941339Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T14:26:26.5941754Z   MAVEN_ARGS: -ntp
+2026-12-15T14:26:26.5941991Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-15T14:26:26.5942299Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-15T14:26:26.5942585Z   NDK_VER: 30.0.16248370
+2026-12-15T14:26:26.5942807Z ##[endgroup]
+2026-12-15T14:26:27.1025460Z Generating 2,048 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 10,000 days
+2026-12-15T14:26:27.1026734Z 	for: CN=Android Debug, O=Android, C=US
+2026-12-15T14:26:27.2084651Z [Storing debug.keystore]
+2026-12-15T14:26:27.3323205Z ##[group]Run gradle/actions/setup-gradle@v6
+2026-12-15T14:26:27.3323548Z with:
+2026-12-15T14:26:27.3324382Z   cache-provider: basic
+2026-12-15T14:26:27.3324645Z   cache-disabled: false
+2026-12-15T14:26:27.3324871Z   cache-read-only: false
+2026-12-15T14:26:27.3325121Z   cache-write-only: false
+2026-12-15T14:26:27.3325378Z   cache-overwrite-existing: false
+2026-12-15T14:26:27.3325652Z   cache-cleanup: on-success
+2026-12-15T14:26:27.3325942Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-15T14:26:27.3326262Z   add-job-summary: always
+2026-12-15T14:26:27.3326515Z   add-job-summary-as-pr-comment: never
+2026-12-15T14:26:27.3326795Z   dependency-graph: disabled
+2026-12-15T14:26:27.3327100Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-15T14:26:27.3327657Z   dependency-graph-continue-on-failure: true
+2026-12-15T14:26:27.3327959Z   build-scan-publish: false
+2026-12-15T14:26:27.3328209Z   validate-wrappers: true
+2026-12-15T14:26:27.3328478Z   allow-snapshot-wrappers: false
+2026-12-15T14:26:27.3328756Z   gradle-home-cache-strict-match: false
+2026-12-15T14:26:27.3329035Z   workflow-job-context: null
+2026-12-15T14:26:27.3331430Z   github-token: ***
+2026-12-15T14:26:27.3331645Z env:
+2026-12-15T14:26:27.3331950Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T14:26:27.3332452Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T14:26:27.3332837Z   MAVEN_ARGS: -ntp
+2026-12-15T14:26:27.3333072Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-15T14:26:27.3333374Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-15T14:26:27.3333653Z   NDK_VER: 30.0.16248370
+2026-12-15T14:26:27.3334102Z ##[endgroup]
+2026-12-15T14:26:27.7600601Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-15T14:26:27.7607293Z Basic Caching: This build uses the basic open-source caching provider. For faster builds and advanced features, consider switching to the Enhanced Caching provider. See https://github.com/gradle/actions/blob/main/DISTRIBUTION.md for details.
+2026-12-15T14:26:28.3263935Z Cache hit for: setup-java-Linux-x64-gradle-0e7e1a3eff2ed3639c3e3e9233313a8a821cd91d26cdf3e5c7e7970b60da6293
+2026-12-15T14:26:29.3749552Z Received 205520896 of 342653583 (60.0%), 195.4 MBs/sec
+2026-12-15T14:26:30.0135322Z Received 342653583 of 342653583 (100.0%), 198.3 MBs/sec
+2026-12-15T14:26:30.0136028Z Cache Size: ~327 MB (342653583 B)
+2026-12-15T14:26:30.0350367Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6a73ce8c-4d56-4a41-a596-f4f28ccec2e0/cache.tzst -P -C /home/runner/work/gx11/gx11 --use-compress-program unzstd
+2026-12-15T14:26:31.5923124Z Cache restored successfully
+2026-12-15T14:26:31.6072579Z Basic caching restored from cache key: setup-java-Linux-x64-gradle-0e7e1a3eff2ed3639c3e3e9233313a8a821cd91d26cdf3e5c7e7970b60da6293
+2026-12-15T14:26:31.6660264Z ##[group]All Gradle Wrapper jars are valid
+2026-12-15T14:26:31.6661507Z ✓ Found known Gradle Wrapper JAR files:
+2026-12-15T14:26:31.6662457Z   621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8 gradle/wrapper/gradle-wrapper.jar
+2026-12-15T14:26:31.6663610Z ##[endgroup]
+2026-12-15T14:26:31.6901371Z ##[group]Run NDK_ARG=""
+2026-12-15T14:26:31.6901669Z [36;1mNDK_ARG=""[0m
+2026-12-15T14:26:31.6901907Z [36;1mif [ -n "${NDK_VER:-}" ]; then[0m
+2026-12-15T14:26:31.6902217Z [36;1m  NDK_ARG="-PndkVersion=${NDK_VER}"[0m
+2026-12-15T14:26:31.6902500Z [36;1mfi[0m
+2026-12-15T14:26:31.6903015Z [36;1m./gradlew :app:assembleDebug --no-daemon --stacktrace $NDK_ARG -Dorg.gradle.jvmargs="-Xmx2048m -XX:MaxMetaspaceSize=768m"[0m
+2026-12-15T14:26:31.6936070Z shell: /usr/bin/bash -e {0}
+2026-12-15T14:26:31.6936471Z env:
+2026-12-15T14:26:31.6936904Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T14:26:31.6937443Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-15T14:26:31.6937843Z   MAVEN_ARGS: -ntp
+2026-12-15T14:26:31.6938084Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-15T14:26:31.6938387Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-15T14:26:31.6938679Z   NDK_VER: 30.0.16248370
+2026-12-15T14:26:31.6938976Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-15T14:26:31.6939287Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-15T14:26:31.6939576Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-15T14:26:31.6940021Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-15T14:26:31.6940509Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-15T14:26:31.6940834Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-15T14:26:31.6941112Z ##[endgroup]
+2026-12-15T14:26:32.5494980Z 
+2026-12-15T14:26:32.5496891Z Welcome to Gradle 9.3.1!
+2026-12-15T14:26:32.5505770Z 
+2026-12-15T14:26:32.5506149Z Here are the highlights of this release:
+2026-12-15T14:26:32.5507117Z  - Test reporting improvements
+2026-12-15T14:26:32.5507579Z  - Error and warning improvements
+2026-12-15T14:26:32.5508040Z  - Build authoring improvements
+2026-12-15T14:26:32.5508445Z 
+2026-12-15T14:26:32.5508799Z For more details see https://docs.gradle.org/9.3.1/release-notes.html
+2026-12-15T14:26:32.5514304Z 
+2026-12-15T14:26:32.7496522Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-15T14:26:34.2490096Z Daemon will be stopped at the end of the build 
+2026-12-15T14:26:45.2530022Z > Task :app:preBuild UP-TO-DATE
+2026-12-15T14:26:45.2531126Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-15T14:26:45.3498389Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+2026-12-15T14:26:45.4495580Z > Task :app:generateDebugResources
+2026-12-15T14:26:45.4496574Z > Task :app:packageDebugResources
+2026-12-15T14:26:45.4497401Z > Task :lorie:generateAidlCHeaders
+2026-12-15T14:26:45.4498140Z > Task :lorie:generatePrefs UP-TO-DATE
+2026-12-15T14:26:45.4498910Z > Task :lorie:generateShortcuts UP-TO-DATE
+2026-12-15T14:26:45.4499648Z > Task :lorie:preBuild
+2026-12-15T14:26:45.5509383Z > Task :lorie:preDebugBuild
+2026-12-15T14:26:45.5554700Z > Task :lorie:processDebugNavigationResources
+2026-12-15T14:26:45.8489491Z > Task :app:processDebugNavigationResources
+2026-12-15T14:26:46.9495791Z > Task :app:parseDebugLocalResources
+2026-12-15T14:26:47.0502436Z > Task :lorie:generateDebugBuildConfig
+2026-12-15T14:26:47.0514885Z > Task :lorie:generateDebugResources
+2026-12-15T14:26:47.0515701Z > Task :app:generateDebugRFile
+2026-12-15T14:26:47.1490420Z > Task :lorie:packageDebugResources
+2026-12-15T14:26:47.2530041Z > Task :shell-loader:stub:preBuild UP-TO-DATE
+2026-12-15T14:26:47.2559148Z > Task :shell-loader:stub:preDebugBuild UP-TO-DATE
+2026-12-15T14:26:47.2564597Z > Task :shell-loader:stub:generateDebugResources
+2026-12-15T14:26:47.2584772Z > Task :shell-loader:stub:packageDebugResources
+2026-12-15T14:26:47.2604462Z > Task :shell-loader:stub:processDebugNavigationResources
+2026-12-15T14:26:47.2634353Z > Task :shell-loader:stub:javaPreCompileDebug
+2026-12-15T14:26:47.2664371Z > Task :shell-loader:stub:parseDebugLocalResources
+2026-12-15T14:26:47.2693309Z > Task :lorie:javaPreCompileDebug
+2026-12-15T14:26:47.3514841Z > Task :app:javaPreCompileDebug
+2026-12-15T14:26:47.3544314Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-12-15T14:26:47.3574398Z > Task :lorie:generateDebugAssets UP-TO-DATE
+2026-12-15T14:26:47.3594503Z > Task :shell-loader:stub:generateDebugRFile
+2026-12-15T14:26:47.3624433Z > Task :lorie:mergeDebugAssets
+2026-12-15T14:26:47.3654432Z > Task :shell-loader:stub:compileDebugKotlin NO-SOURCE
+2026-12-15T14:26:47.3684199Z > Task :lorie:parseDebugLocalResources
+2026-12-15T14:26:47.6524933Z > Task :lorie:compileDebugAidl
+2026-12-15T14:26:49.1504776Z 
+2026-12-15T14:26:49.1524723Z > Task :shell-loader:stub:compileDebugJavaWithJavac
+2026-12-15T14:26:49.1526155Z Java compiler version 21 has deprecated support for compiling with source/target version 8.
+2026-12-15T14:26:49.1554494Z warning: [options] source value 8 is obsolete and will be removed in a future release
+2026-12-15T14:26:49.1555545Z Try one of the following options:
+2026-12-15T14:26:49.1574653Z warning: [options] target value 8 is obsolete and will be removed in a future release
+2026-12-15T14:26:49.1575773Z     1. [Recommended] Use Java toolchain with a lower language version
+2026-12-15T14:26:49.1584624Z warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+2026-12-15T14:26:49.1609204Z 3 warnings
+2026-12-15T14:26:49.1609584Z     2. Set a higher source/target version
+2026-12-15T14:26:49.1610715Z     3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+2026-12-15T14:26:49.1611981Z For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+2026-12-15T14:26:49.1614014Z To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+2026-12-15T14:26:49.2515630Z 
+2026-12-15T14:26:49.2530531Z > Task :lorie:generateDebugRFile
+2026-12-15T14:26:49.2536585Z > Task :shell-loader:stub:bundleLibCompileToJarDebug
+2026-12-15T14:26:49.2537493Z > Task :app:mergeDebugAssets
+2026-12-15T14:26:49.3493457Z > Task :lorie:compileDebugKotlin NO-SOURCE
+2026-12-15T14:26:52.3497358Z Note: Some input files use or override a deprecated API.
+2026-12-15T14:26:52.3497844Z 
+2026-12-15T14:26:52.3498125Z Note: Recompile with -Xlint:deprecation for details.
+2026-12-15T14:26:52.3502943Z > Task :lorie:compileDebugJavaWithJavac
+2026-12-15T14:26:52.5489626Z 
+2026-12-15T14:26:52.5505935Z > Task :app:compressDebugAssets
+2026-12-15T14:26:52.5507621Z > Task :lorie:processDebugJavaRes NO-SOURCE
+2026-12-15T14:26:52.6510843Z > Task :lorie:bundleLibCompileToJarDebug
+2026-12-15T14:26:52.6529338Z > Task :app:compileDebugKotlin NO-SOURCE
+2026-12-15T14:26:52.6564269Z > Task :app:compileDebugJavaWithJavac NO-SOURCE
+2026-12-15T14:26:52.6565078Z > Task :app:checkDebugDuplicateClasses
+2026-12-15T14:26:52.6594380Z > Task :app:processDebugJavaRes NO-SOURCE
+2026-12-15T14:26:52.7504921Z > Task :app:desugarDebugFileDependencies
+2026-12-15T14:26:53.0496922Z > Task :lorie:writeDebugAarMetadata
+2026-12-15T14:26:53.1504969Z > Task :lorie:bundleLibRuntimeToDirDebug
+2026-12-15T14:26:53.2514670Z > Task :app:checkDebugAarMetadata
+2026-12-15T14:26:53.2544670Z > Task :app:mapDebugSourceSetPaths
+2026-12-15T14:26:53.3509064Z > Task :app:compileDebugNavigationResources
+2026-12-15T14:26:53.6514684Z > Task :app:mergeDebugJavaResource
+2026-12-15T14:26:55.2513375Z > Task :app:createDebugCompatibleScreenManifests
+2026-12-15T14:26:55.2564470Z > Task :app:extractDeepLinksDebug
+2026-12-15T14:26:55.2603976Z > Task :lorie:extractDeepLinksDebug
+2026-12-15T14:26:56.4490210Z > Task :lorie:processDebugManifest
+2026-12-15T14:26:56.5519533Z > Task :app:mergeDebugResources
+2026-12-15T14:26:56.7549888Z > Task :app:processDebugMainManifest
+2026-12-15T14:26:57.1546571Z > Task :app:processDebugManifest
+2026-12-15T14:26:57.1560759Z > Task :lorie:mapDebugSourceSetPaths
+2026-12-15T14:26:57.2514491Z > Task :app:processDebugManifestForPackage
+2026-12-15T14:26:57.3491956Z > Task :app:mergeDebugJniLibFolders
+2026-12-15T14:26:57.3554909Z > Task :lorie:compileDebugLibraryResources
+2026-12-15T14:26:59.7504899Z > Task :app:mergeExtDexDebug
+2026-12-15T14:27:21.1535552Z > Task :lorie:configureCMakeDebug[arm64-v8a]
+2026-12-15T14:27:21.4492771Z > Task :app:mergeLibDexDebug
+2026-12-15T14:27:21.9489018Z > Task :app:processDebugResources
+2026-12-15T14:27:28.0490229Z 
+2026-12-15T14:27:28.0491236Z > Task :lorie:buildCMakeDebug[arm64-v8a]
+2026-12-15T14:27:28.0491974Z C/C++: ninja: Entering directory `/home/runner/work/gx11/gx11/lorie/.cxx/Debug/4292ef3c/arm64-v8a'
+2026-12-15T14:27:28.0514373Z C/C++: /usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot  -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/include -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/xorgproto/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wall -Wpointer-arith -Wmissing-declarations -Wformat=2 -Winvalid-pch -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Wbad-function-cast -Wold-style-definition -Wunused -Wuninitialized -Wshadow -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=implicit -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Werror=pointer-to-int-cast -fno-strict-aliasing -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-missing-prototypes -Wno-macro-redefined -Wno-uninitialized -Wno-shadow -Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion -D_GNU_SOURCE=1 -DHAVE_EXPLICIT_BZERO -fPIC -std=gnu11 -MD -MT CMakeFiles/Xau.dir/libxau/AuDispose.c.o -MF CMakeFiles/Xau.dir/libxau/AuDispose.c.o.d -o CMakeFiles/Xau.dir/libxau/AuDispose.c.o -c /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuDispose.c
+2026-12-15T14:27:28.0521695Z C/C++: /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuDispose.c:42:6: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.0523061Z C/C++:    42 |             explicit_bzero (auth->data, auth->data_length);
+2026-12-15T14:27:28.0523913Z C/C++:       |             ^
+2026-12-15T14:27:28.0524325Z C/C++: 1 error generated.
+2026-12-15T14:27:28.0532412Z C/C++: /usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot  -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/include -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/xorgproto/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wall -Wpointer-arith -Wmissing-declarations -Wformat=2 -Winvalid-pch -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Wbad-function-cast -Wold-style-definition -Wunused -Wuninitialized -Wshadow -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=implicit -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Werror=pointer-to-int-cast -fno-strict-aliasing -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-missing-prototypes -Wno-macro-redefined -Wno-uninitialized -Wno-shadow -Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion -D_GNU_SOURCE=1 -DHAVE_EXPLICIT_BZERO -fPIC -std=gnu11 -MD -MT CMakeFiles/Xau.dir/libxau/AuRead.c.o -MF CMakeFiles/Xau.dir/libxau/AuRead.c.o.d -o CMakeFiles/Xau.dir/libxau/AuRead.c.o -c /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c
+2026-12-15T14:27:28.0539249Z C/C++: /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c:60:6: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.0540157Z C/C++:    60 |             explicit_bzero (data, len);
+2026-12-15T14:27:28.0540457Z C/C++:       |             ^
+2026-12-15T14:27:28.0541289Z C/C++: /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c:111:2: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.0542219Z C/C++:   111 |         explicit_bzero (local.data, local.data_length);
+2026-12-15T14:27:28.0542559Z C/C++:       |         ^
+2026-12-15T14:27:28.0542792Z C/C++: 2 errors generated.
+2026-12-15T14:27:28.4488616Z 
+2026-12-15T14:27:28.4489616Z > Task :lorie:buildCMakeDebug[arm64-v8a] FAILED
+2026-12-15T14:27:28.5517048Z 
+2026-12-15T14:27:28.5517994Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797344796354.json
+2026-12-15T14:27:28.5544433Z FAILURE: Build failed with an exception.
+2026-12-15T14:27:28.5544802Z 
+2026-12-15T14:27:28.5574159Z 
+2026-12-15T14:27:28.5574894Z [Incubating] Problems report is available at: file:///home/runner/work/gx11/gx11/build/reports/problems/problems-report.html
+2026-12-15T14:27:28.5659084Z * What went wrong:
+2026-12-15T14:27:28.5659351Z 
+2026-12-15T14:27:28.5664780Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-15T14:27:28.5665772Z Execution failed for task ':lorie:buildCMakeDebug[arm64-v8a]'.
+2026-12-15T14:27:28.5666429Z 
+2026-12-15T14:27:28.5667365Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-15T14:27:28.5668457Z 
+2026-12-15T14:27:28.5669467Z For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-15T14:27:28.5670837Z 52 actionable tasks: 52 executed
+2026-12-15T14:27:28.5685030Z > com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/gx11/gx11/lorie/.cxx/Debug/4292ef3c/arm64-v8a'
+2026-12-15T14:27:28.5714435Z   [1/538] Building C object CMakeFiles/fontenc.dir/libfontenc/src/reallocarray.c.o
+2026-12-15T14:27:28.5734594Z   [2/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Array.c.o
+2026-12-15T14:27:28.5754539Z   [3/538] Building C object CMakeFiles/md.dir/libmd/sha1.c.o
+2026-12-15T14:27:28.5774619Z   [4/538] Building C object CMakeFiles/fontenc.dir/libfontenc/src/fontenc.c.o
+2026-12-15T14:27:28.5822450Z   [5/538] Building C object CMakeFiles/fontenc.dir/libfontenc/src/encparse.c.o
+2026-12-15T14:27:28.5826139Z   [6/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman.c.o
+2026-12-15T14:27:28.5837210Z   [7/538] Linking C static library libmd.a
+2026-12-15T14:27:28.5858130Z   [8/538] Linking C static library libfontenc.a
+2026-12-15T14:27:28.5885140Z   [9/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-conical-gradient.c.o
+2026-12-15T14:27:28.5906579Z   [10/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-access-accessors.c.o
+2026-12-15T14:27:28.5914975Z   [11/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-filter.c.o
+2026-12-15T14:27:28.5926341Z   [12/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-x86.c.o
+2026-12-15T14:27:28.5927418Z   [13/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-edge-accessors.c.o
+2026-12-15T14:27:28.5944649Z   [14/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-mips.c.o
+2026-12-15T14:27:28.5975133Z   [15/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-arm.c.o
+2026-12-15T14:27:28.6005045Z   [16/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-ppc.c.o
+2026-12-15T14:27:28.6006227Z   [17/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-gradient-walker.c.o
+2026-12-15T14:27:28.6007533Z   [18/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-edge.c.o
+2026-12-15T14:27:28.6008785Z   [19/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-combine32.c.o
+2026-12-15T14:27:28.6009988Z   [20/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-bits-image.c.o
+2026-12-15T14:27:28.6011190Z   [21/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-general.c.o
+2026-12-15T14:27:28.6012377Z   [22/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-glyph.c.o
+2026-12-15T14:27:28.6013588Z   [23/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-implementation.c.o
+2026-12-15T14:27:28.6015105Z   [24/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-access.c.o
+2026-12-15T14:27:28.6016385Z   [25/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-linear-gradient.c.o
+2026-12-15T14:27:28.6017739Z   [26/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-radial-gradient.c.o
+2026-12-15T14:27:28.6019022Z   [27/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-noop.c.o
+2026-12-15T14:27:28.6020260Z   [28/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-solid-fill.c.o
+2026-12-15T14:27:28.6021459Z   [29/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-image.c.o
+2026-12-15T14:27:28.6022600Z   [30/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-matrix.c.o
+2026-12-15T14:27:28.6024208Z   [31/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-riscv.c.o
+2026-12-15T14:27:28.6025333Z   [32/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-region64f.c.o
+2026-12-15T14:27:28.6026465Z   [33/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-timer.c.o
+2026-12-15T14:27:28.6027558Z   [34/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-region32.c.o
+2026-12-15T14:27:28.6028719Z   [35/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-region16.c.o
+2026-12-15T14:27:28.6029885Z   [36/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-utils.c.o
+2026-12-15T14:27:28.6031039Z   [37/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-trap.c.o
+2026-12-15T14:27:28.6032339Z   [38/538] Building ASM object CMakeFiles/pixman.dir/pixman/pixman/pixman-arma64-neon-asm-bilinear.S.o
+2026-12-15T14:27:28.6033623Z   [39/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/auth_none.c.o
+2026-12-15T14:27:28.6034927Z   [40/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/auth_unix.c.o
+2026-12-15T14:27:28.6036052Z   [41/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/authunix_prot.c.o
+2026-12-15T14:27:28.6037295Z   [42/538] Building ASM object CMakeFiles/pixman.dir/pixman/pixman/pixman-arma64-neon-asm.S.o
+2026-12-15T14:27:28.6038619Z   [43/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/binddynport.c.o
+2026-12-15T14:27:28.6039710Z   [44/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_dg.c.o
+2026-12-15T14:27:28.6040760Z   [45/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_generic.c.o
+2026-12-15T14:27:28.6041811Z   [46/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_raw.c.o
+2026-12-15T14:27:28.6042839Z   [47/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_bcast.c.o
+2026-12-15T14:27:28.6044129Z   [48/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_perror.c.o
+2026-12-15T14:27:28.6045207Z   [49/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_simple.c.o
+2026-12-15T14:27:28.6046371Z   [50/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_dtablesize.c.o
+2026-12-15T14:27:28.6047557Z   [51/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/getnetpath.c.o
+2026-12-15T14:27:28.6048902Z   [52/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_vc.c.o
+2026-12-15T14:27:28.6049967Z   [53/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/mt_misc.c.o
+2026-12-15T14:27:28.6051129Z   [54/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-combine-float.c.o
+2026-12-15T14:27:28.6052301Z   [55/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/getnetconfig.c.o
+2026-12-15T14:27:28.6053392Z   [56/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_prot.c.o
+2026-12-15T14:27:28.6054733Z   [57/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_clnt.c.o
+2026-12-15T14:27:28.6056847Z   [58/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_prot2.c.o
+2026-12-15T14:27:28.6059909Z   [59/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_getport.c.o
+2026-12-15T14:27:28.6061216Z   [60/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_rmt.c.o
+2026-12-15T14:27:28.6062509Z   [61/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_commondata.c.o
+2026-12-15T14:27:28.6063694Z   [62/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_prot.c.o
+2026-12-15T14:27:28.6065063Z   [63/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_callmsg.c.o
+2026-12-15T14:27:28.6066137Z   [64/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_generic.c.o
+2026-12-15T14:27:28.6067198Z   [65/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_soc.c.o
+2026-12-15T14:27:28.6068255Z   [66/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpcb_prot.c.o
+2026-12-15T14:27:28.6069385Z   [67/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_auth.c.o
+2026-12-15T14:27:28.6072101Z   [68/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpcb_clnt.c.o
+2026-12-15T14:27:28.6073318Z   [69/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_auth_unix.c.o
+2026-12-15T14:27:28.6074652Z   [70/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_dg.c.o
+2026-12-15T14:27:28.6075826Z   [71/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_auth_none.c.o
+2026-12-15T14:27:28.6077078Z   [72/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc.c.o
+2026-12-15T14:27:28.6078463Z   [73/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_simple.c.o
+2026-12-15T14:27:28.6079686Z   [74/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/getpeereid.c.o
+2026-12-15T14:27:28.6080733Z   [75/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_raw.c.o
+2026-12-15T14:27:28.6081784Z   [76/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_generic.c.o
+2026-12-15T14:27:28.6083135Z   [77/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/debug.c.o
+2026-12-15T14:27:28.6110850Z   [78/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_array.c.o
+2026-12-15T14:27:28.6113909Z   [79/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_mem.c.o
+2026-12-15T14:27:28.6115249Z   [80/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_rec.c.o
+2026-12-15T14:27:28.6116501Z   [81/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-fast-path.c.o
+2026-12-15T14:27:28.6117517Z   [82/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_reference.c.o
+2026-12-15T14:27:28.6118418Z   [83/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_vc.c.o
+2026-12-15T14:27:28.6119407Z   [84/538] Building C object CMakeFiles/xshmfence_pthread.dir/libxshmfence/src/xshmfence_alloc.c.o
+2026-12-15T14:27:28.6120565Z   [85/538] Building C object CMakeFiles/xshmfence_pthread.dir/libxshmfence/src/xshmfence_pthread.c.o
+2026-12-15T14:27:28.6121724Z   [86/538] Building C object CMakeFiles/xshmfence_futex.dir/libxshmfence/src/xshmfence_alloc.c.o
+2026-12-15T14:27:28.6122692Z   [87/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr.c.o
+2026-12-15T14:27:28.6123415Z   [88/538] Linking C static library libxshmfence_pthread.a
+2026-12-15T14:27:28.6124206Z   [89/538] Linking C static library libtirpc.a
+2026-12-15T14:27:28.6125353Z   [90/538] Building C object CMakeFiles/xshmfence.dir/lorie/xserver/xshmfence.c.o
+2026-12-15T14:27:28.6126411Z   [91/538] Building C object CMakeFiles/xshmfence_futex.dir/libxshmfence/src/xshmfence_futex.c.o
+2026-12-15T14:27:28.6127283Z   [92/538] Linking C static library libxshmfence_futex.a
+2026-12-15T14:27:28.6127879Z   [93/538] Linking C static library libxshmfence.a
+2026-12-15T14:27:28.6128812Z   [94/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Fill.c.o
+2026-12-15T14:27:28.6129567Z   [95/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Flush.c.o
+2026-12-15T14:27:28.6130309Z   [96/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Key.c.o
+2026-12-15T14:27:28.6131211Z   [97/538] Building C object CMakeFiles/xserver_dix.dir/xserver/dix/main.c.o
+2026-12-15T14:27:28.6132041Z   [98/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Unwrap.c.o
+2026-12-15T14:27:28.6132794Z   [99/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Read.c.o
+2026-12-15T14:27:28.6133645Z   [100/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Wraphelp.c.o
+2026-12-15T14:27:28.6140102Z   [101/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Write.c.o
+2026-12-15T14:27:28.6143467Z   [102/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Wrap.c.o
+2026-12-15T14:27:28.6144420Z   [103/538] Linking C static library libXdmcp.a
+2026-12-15T14:27:28.6145188Z   [104/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/stubs/libxfontstubs.c.o
+2026-12-15T14:27:28.6146195Z   [105/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/fontfile/bitsource.c.o
+2026-12-15T14:27:28.6147107Z   [106/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/stubs/atom.c.o
+2026-12-15T14:27:28.6147983Z   [107/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontaccel.c.o
+2026-12-15T14:27:28.6149139Z   [108/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontnames.c.o
+2026-12-15T14:27:28.6149972Z   [109/538] Building C object CMakeFiles/Xau.dir/libxau/AuDispose.c.o
+2026-12-15T14:27:28.6150653Z   FAILED: CMakeFiles/Xau.dir/libxau/AuDispose.c.o 
+2026-12-15T14:27:28.6161135Z   /usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot  -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/include -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/xorgproto/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wall -Wpointer-arith -Wmissing-declarations -Wformat=2 -Winvalid-pch -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Wbad-function-cast -Wold-style-definition -Wunused -Wuninitialized -Wshadow -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=implicit -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Werror=pointer-to-int-cast -fno-strict-aliasing -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-missing-prototypes -Wno-macro-redefined -Wno-uninitialized -Wno-shadow -Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion -D_GNU_SOURCE=1 -DHAVE_EXPLICIT_BZERO -fPIC -std=gnu11 -MD -MT CMakeFiles/Xau.dir/libxau/AuDispose.c.o -MF CMakeFiles/Xau.dir/libxau/AuDispose.c.o.d -o CMakeFiles/Xau.dir/libxau/AuDispose.c.o -c /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuDispose.c
+2026-12-15T14:27:28.6173411Z   /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuDispose.c:42:6: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.6175236Z      42 |             explicit_bzero (auth->data, auth->data_length);
+2026-12-15T14:27:28.6175993Z         |             ^
+2026-12-15T14:27:28.6176385Z   1 error generated.
+2026-12-15T14:27:28.6176898Z   [110/538] Building C object CMakeFiles/Xau.dir/libxau/AuRead.c.o
+2026-12-15T14:27:28.6177543Z   FAILED: CMakeFiles/Xau.dir/libxau/AuRead.c.o 
+2026-12-15T14:27:28.6188012Z   /usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot  -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/include -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/xorgproto/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wall -Wpointer-arith -Wmissing-declarations -Wformat=2 -Winvalid-pch -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Wbad-function-cast -Wold-style-definition -Wunused -Wuninitialized -Wshadow -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=implicit -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Werror=pointer-to-int-cast -fno-strict-aliasing -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-missing-prototypes -Wno-macro-redefined -Wno-uninitialized -Wno-shadow -Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion -D_GNU_SOURCE=1 -DHAVE_EXPLICIT_BZERO -fPIC -std=gnu11 -MD -MT CMakeFiles/Xau.dir/libxau/AuRead.c.o -MF CMakeFiles/Xau.dir/libxau/AuRead.c.o.d -o CMakeFiles/Xau.dir/libxau/AuRead.c.o -c /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c
+2026-12-15T14:27:28.6200069Z   /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c:60:6: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.6201674Z      60 |             explicit_bzero (data, len);
+2026-12-15T14:27:28.6202167Z         |             ^
+2026-12-15T14:27:28.6203623Z   /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c:111:2: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.6205424Z     111 |         explicit_bzero (local.data, local.data_length);
+2026-12-15T14:27:28.6205986Z         |         ^
+2026-12-15T14:27:28.6206343Z   2 errors generated.
+2026-12-15T14:27:28.6206958Z   [111/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontutil.c.o
+2026-12-15T14:27:28.6207907Z   [112/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/format.c.o
+2026-12-15T14:27:28.6208833Z   [113/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontxlfd.c.o
+2026-12-15T14:27:28.6209788Z   [114/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-arm-neon.c.o
+2026-12-15T14:27:28.6210556Z   ninja: build stopped: subcommand failed.
+2026-12-15T14:27:28.6211022Z   
+2026-12-15T14:27:28.6211407Z   C++ build system [build] failed while executing:
+2026-12-15T14:27:28.6211998Z       /usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja \
+2026-12-15T14:27:28.6212527Z         -C \
+2026-12-15T14:27:28.6213024Z         /home/runner/work/gx11/gx11/lorie/.cxx/Debug/4292ef3c/arm64-v8a \
+2026-12-15T14:27:28.6213646Z         Xlorie
+2026-12-15T14:27:28.6214178Z     from /home/runner/work/gx11/gx11/lorie
+2026-12-15T14:27:28.6214502Z 
+2026-12-15T14:27:28.6214641Z * Try:
+2026-12-15T14:27:28.6215081Z > Run with --info or --debug option to get more log output.
+2026-12-15T14:27:28.6215867Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-15T14:27:28.6216614Z > Get more help at https://help.gradle.org.
+2026-12-15T14:27:28.6216998Z 
+2026-12-15T14:27:28.6217223Z * Exception is:
+2026-12-15T14:27:28.6218355Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':lorie:buildCMakeDebug[arm64-v8a]'.
+2026-12-15T14:27:28.6220017Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+2026-12-15T14:27:28.6221383Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+2026-12-15T14:27:28.6222692Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+2026-12-15T14:27:28.6224705Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+2026-12-15T14:27:28.6226562Z 	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+2026-12-15T14:27:28.6228427Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-15T14:27:28.6230205Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-15T14:27:28.6231955Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-15T14:27:28.6233521Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-15T14:27:28.6235318Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-15T14:27:28.6236899Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-15T14:27:28.6238593Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-15T14:27:28.6240032Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-15T14:27:28.6241731Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-15T14:27:28.6258473Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-15T14:27:28.6260197Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-15T14:27:28.6261693Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-15T14:27:28.6263202Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-15T14:27:28.6264921Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-15T14:27:28.6266580Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-15T14:27:28.6268388Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-15T14:27:28.6290708Z 	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+2026-12-15T14:27:28.6292070Z 	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+2026-12-15T14:27:28.6293566Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+2026-12-15T14:27:28.6295761Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+2026-12-15T14:27:28.6297711Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+2026-12-15T14:27:28.6299417Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+2026-12-15T14:27:28.6301303Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+2026-12-15T14:27:28.6303248Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+2026-12-15T14:27:28.6305068Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+2026-12-15T14:27:28.6306364Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+2026-12-15T14:27:28.6307688Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-15T14:27:28.6309023Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-15T14:27:28.6310864Z Caused by: org.gradle.internal.UncheckedException: com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/gx11/gx11/lorie/.cxx/Debug/4292ef3c/arm64-v8a'
+2026-12-15T14:27:28.6312553Z [1/538] Building C object CMakeFiles/fontenc.dir/libfontenc/src/reallocarray.c.o
+2026-12-15T14:27:28.6313397Z [2/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Array.c.o
+2026-12-15T14:27:28.6315636Z [3/538] Building C object CMakeFiles/md.dir/libmd/sha1.c.o
+2026-12-15T14:27:28.6316409Z [4/538] Building C object CMakeFiles/fontenc.dir/libfontenc/src/fontenc.c.o
+2026-12-15T14:27:28.6317275Z [5/538] Building C object CMakeFiles/fontenc.dir/libfontenc/src/encparse.c.o
+2026-12-15T14:27:28.6318317Z [6/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman.c.o
+2026-12-15T14:27:28.6318989Z [7/538] Linking C static library libmd.a
+2026-12-15T14:27:28.6319728Z [8/538] Linking C static library libfontenc.a
+2026-12-15T14:27:28.6320509Z [9/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-conical-gradient.c.o
+2026-12-15T14:27:28.6321567Z [10/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-access-accessors.c.o
+2026-12-15T14:27:28.6322565Z [11/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-filter.c.o
+2026-12-15T14:27:28.6323455Z [12/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-x86.c.o
+2026-12-15T14:27:28.6324567Z [13/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-edge-accessors.c.o
+2026-12-15T14:27:28.6325521Z [14/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-mips.c.o
+2026-12-15T14:27:28.6326389Z [15/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-arm.c.o
+2026-12-15T14:27:28.6327242Z [16/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-ppc.c.o
+2026-12-15T14:27:28.6328176Z [17/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-gradient-walker.c.o
+2026-12-15T14:27:28.6329132Z [18/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-edge.c.o
+2026-12-15T14:27:28.6330040Z [19/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-combine32.c.o
+2026-12-15T14:27:28.6330993Z [20/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-bits-image.c.o
+2026-12-15T14:27:28.6331927Z [21/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-general.c.o
+2026-12-15T14:27:28.6332825Z [22/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-glyph.c.o
+2026-12-15T14:27:28.6333999Z [23/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-implementation.c.o
+2026-12-15T14:27:28.6334964Z [24/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-access.c.o
+2026-12-15T14:27:28.6335911Z [25/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-linear-gradient.c.o
+2026-12-15T14:27:28.6336930Z [26/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-radial-gradient.c.o
+2026-12-15T14:27:28.6337888Z [27/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-noop.c.o
+2026-12-15T14:27:28.6338803Z [28/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-solid-fill.c.o
+2026-12-15T14:27:28.6339927Z [29/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-image.c.o
+2026-12-15T14:27:28.6340920Z [30/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-matrix.c.o
+2026-12-15T14:27:28.6341880Z [31/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-riscv.c.o
+2026-12-15T14:27:28.6342827Z [32/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-region64f.c.o
+2026-12-15T14:27:28.6343899Z [33/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-timer.c.o
+2026-12-15T14:27:28.6344834Z [34/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-region32.c.o
+2026-12-15T14:27:28.6345907Z [35/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-region16.c.o
+2026-12-15T14:27:28.6346922Z [36/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-utils.c.o
+2026-12-15T14:27:28.6347832Z [37/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-trap.c.o
+2026-12-15T14:27:28.6348901Z [38/538] Building ASM object CMakeFiles/pixman.dir/pixman/pixman/pixman-arma64-neon-asm-bilinear.S.o
+2026-12-15T14:27:28.6349936Z [39/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/auth_none.c.o
+2026-12-15T14:27:28.6350782Z [40/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/auth_unix.c.o
+2026-12-15T14:27:28.6351645Z [41/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/authunix_prot.c.o
+2026-12-15T14:27:28.6352635Z [42/538] Building ASM object CMakeFiles/pixman.dir/pixman/pixman/pixman-arma64-neon-asm.S.o
+2026-12-15T14:27:28.6353628Z [43/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/binddynport.c.o
+2026-12-15T14:27:28.6354647Z [44/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_dg.c.o
+2026-12-15T14:27:28.6355712Z [45/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_generic.c.o
+2026-12-15T14:27:28.6356549Z [46/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_raw.c.o
+2026-12-15T14:27:28.6357470Z [47/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_bcast.c.o
+2026-12-15T14:27:28.6358322Z [48/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_perror.c.o
+2026-12-15T14:27:28.6359169Z [49/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_simple.c.o
+2026-12-15T14:27:28.6360052Z [50/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_dtablesize.c.o
+2026-12-15T14:27:28.6360977Z [51/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/getnetpath.c.o
+2026-12-15T14:27:28.6361840Z [52/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_vc.c.o
+2026-12-15T14:27:28.6362681Z [53/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/mt_misc.c.o
+2026-12-15T14:27:28.6363628Z [54/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-combine-float.c.o
+2026-12-15T14:27:28.6364859Z [55/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/getnetconfig.c.o
+2026-12-15T14:27:28.6365851Z [56/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_prot.c.o
+2026-12-15T14:27:28.6366715Z [57/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_clnt.c.o
+2026-12-15T14:27:28.6367562Z [58/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_prot2.c.o
+2026-12-15T14:27:28.6368439Z [59/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_getport.c.o
+2026-12-15T14:27:28.6369296Z [60/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_rmt.c.o
+2026-12-15T14:27:28.6370164Z [61/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_commondata.c.o
+2026-12-15T14:27:28.6371042Z [62/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_prot.c.o
+2026-12-15T14:27:28.6371901Z [63/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_callmsg.c.o
+2026-12-15T14:27:28.6372592Z [64/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_generic.c.o
+2026-12-15T14:27:28.6373090Z [65/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_soc.c.o
+2026-12-15T14:27:28.6373566Z [66/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpcb_prot.c.o
+2026-12-15T14:27:28.6374879Z [67/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_auth.c.o
+2026-12-15T14:27:28.6375716Z [68/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpcb_clnt.c.o
+2026-12-15T14:27:28.6376489Z [69/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_auth_unix.c.o
+2026-12-15T14:27:28.6377344Z [70/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_dg.c.o
+2026-12-15T14:27:28.6378242Z [71/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_auth_none.c.o
+2026-12-15T14:27:28.6379117Z [72/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc.c.o
+2026-12-15T14:27:28.6380000Z [73/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_simple.c.o
+2026-12-15T14:27:28.6380932Z [74/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/getpeereid.c.o
+2026-12-15T14:27:28.6381816Z [75/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_raw.c.o
+2026-12-15T14:27:28.6382679Z [76/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_generic.c.o
+2026-12-15T14:27:28.6383560Z [77/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/debug.c.o
+2026-12-15T14:27:28.6384659Z [78/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_array.c.o
+2026-12-15T14:27:28.6385520Z [79/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_mem.c.o
+2026-12-15T14:27:28.6386334Z [80/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_rec.c.o
+2026-12-15T14:27:28.6387248Z [81/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-fast-path.c.o
+2026-12-15T14:27:28.6388200Z [82/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_reference.c.o
+2026-12-15T14:27:28.6389600Z [83/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_vc.c.o
+2026-12-15T14:27:28.6390858Z [84/538] Building C object CMakeFiles/xshmfence_pthread.dir/libxshmfence/src/xshmfence_alloc.c.o
+2026-12-15T14:27:28.6392032Z [85/538] Building C object CMakeFiles/xshmfence_pthread.dir/libxshmfence/src/xshmfence_pthread.c.o
+2026-12-15T14:27:28.6393189Z [86/538] Building C object CMakeFiles/xshmfence_futex.dir/libxshmfence/src/xshmfence_alloc.c.o
+2026-12-15T14:27:28.6394367Z [87/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr.c.o
+2026-12-15T14:27:28.6395102Z [88/538] Linking C static library libxshmfence_pthread.a
+2026-12-15T14:27:28.6395737Z [89/538] Linking C static library libtirpc.a
+2026-12-15T14:27:28.6396469Z [90/538] Building C object CMakeFiles/xshmfence.dir/lorie/xserver/xshmfence.c.o
+2026-12-15T14:27:28.6397469Z [91/538] Building C object CMakeFiles/xshmfence_futex.dir/libxshmfence/src/xshmfence_futex.c.o
+2026-12-15T14:27:28.6398384Z [92/538] Linking C static library libxshmfence_futex.a
+2026-12-15T14:27:28.6398990Z [93/538] Linking C static library libxshmfence.a
+2026-12-15T14:27:28.6399685Z [94/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Fill.c.o
+2026-12-15T14:27:28.6400449Z [95/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Flush.c.o
+2026-12-15T14:27:28.6401205Z [96/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Key.c.o
+2026-12-15T14:27:28.6401997Z [97/538] Building C object CMakeFiles/xserver_dix.dir/xserver/dix/main.c.o
+2026-12-15T14:27:28.6402810Z [98/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Unwrap.c.o
+2026-12-15T14:27:28.6403572Z [99/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Read.c.o
+2026-12-15T14:27:28.6404734Z [100/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Wraphelp.c.o
+2026-12-15T14:27:28.6405551Z [101/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Write.c.o
+2026-12-15T14:27:28.6406327Z [102/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Wrap.c.o
+2026-12-15T14:27:28.6407010Z [103/538] Linking C static library libXdmcp.a
+2026-12-15T14:27:28.6407801Z [104/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/stubs/libxfontstubs.c.o
+2026-12-15T14:27:28.6408820Z [105/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/fontfile/bitsource.c.o
+2026-12-15T14:27:28.6409780Z [106/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/stubs/atom.c.o
+2026-12-15T14:27:28.6410833Z [107/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontaccel.c.o
+2026-12-15T14:27:28.6411822Z [108/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontnames.c.o
+2026-12-15T14:27:28.6412744Z [109/538] Building C object CMakeFiles/Xau.dir/libxau/AuDispose.c.o
+2026-12-15T14:27:28.6413473Z FAILED: CMakeFiles/Xau.dir/libxau/AuDispose.c.o 
+2026-12-15T14:27:28.6424534Z /usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot  -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/include -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/xorgproto/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wall -Wpointer-arith -Wmissing-declarations -Wformat=2 -Winvalid-pch -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Wbad-function-cast -Wold-style-definition -Wunused -Wuninitialized -Wshadow -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=implicit -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Werror=pointer-to-int-cast -fno-strict-aliasing -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-missing-prototypes -Wno-macro-redefined -Wno-uninitialized -Wno-shadow -Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion -D_GNU_SOURCE=1 -DHAVE_EXPLICIT_BZERO -fPIC -std=gnu11 -MD -MT CMakeFiles/Xau.dir/libxau/AuDispose.c.o -MF CMakeFiles/Xau.dir/libxau/AuDispose.c.o.d -o CMakeFiles/Xau.dir/libxau/AuDispose.c.o -c /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuDispose.c
+2026-12-15T14:27:28.6437177Z /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuDispose.c:42:6: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.6438907Z    42 |             explicit_bzero (auth->data, auth->data_length);
+2026-12-15T14:27:28.6439496Z       |             ^
+2026-12-15T14:27:28.6439881Z 1 error generated.
+2026-12-15T14:27:28.6440401Z [110/538] Building C object CMakeFiles/Xau.dir/libxau/AuRead.c.o
+2026-12-15T14:27:28.6441071Z FAILED: CMakeFiles/Xau.dir/libxau/AuRead.c.o 
+2026-12-15T14:27:28.6451977Z /usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot  -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/include -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/xorgproto/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wall -Wpointer-arith -Wmissing-declarations -Wformat=2 -Winvalid-pch -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Wbad-function-cast -Wold-style-definition -Wunused -Wuninitialized -Wshadow -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=implicit -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Werror=pointer-to-int-cast -fno-strict-aliasing -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-missing-prototypes -Wno-macro-redefined -Wno-uninitialized -Wno-shadow -Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion -D_GNU_SOURCE=1 -DHAVE_EXPLICIT_BZERO -fPIC -std=gnu11 -MD -MT CMakeFiles/Xau.dir/libxau/AuRead.c.o -MF CMakeFiles/Xau.dir/libxau/AuRead.c.o.d -o CMakeFiles/Xau.dir/libxau/AuRead.c.o -c /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c
+2026-12-15T14:27:28.6464035Z /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c:60:6: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.6465584Z    60 |             explicit_bzero (data, len);
+2026-12-15T14:27:28.6466108Z       |             ^
+2026-12-15T14:27:28.6467551Z /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c:111:2: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.6469228Z   111 |         explicit_bzero (local.data, local.data_length);
+2026-12-15T14:27:28.6469801Z       |         ^
+2026-12-15T14:27:28.6470162Z 2 errors generated.
+2026-12-15T14:27:28.6470726Z [111/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontutil.c.o
+2026-12-15T14:27:28.6471651Z [112/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/format.c.o
+2026-12-15T14:27:28.6472647Z [113/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontxlfd.c.o
+2026-12-15T14:27:28.6533979Z [114/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-arm-neon.c.o
+2026-12-15T14:27:28.6535104Z ninja: build stopped: subcommand failed.
+2026-12-15T14:27:28.6535477Z 
+2026-12-15T14:27:28.6535705Z C++ build system [build] failed while executing:
+2026-12-15T14:27:28.6536326Z     /usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja \
+2026-12-15T14:27:28.6536869Z       -C \
+2026-12-15T14:27:28.6537369Z       /home/runner/work/gx11/gx11/lorie/.cxx/Debug/4292ef3c/arm64-v8a \
+2026-12-15T14:27:28.6538416Z       Xlorie
+2026-12-15T14:27:28.6538808Z   from /home/runner/work/gx11/gx11/lorie
+2026-12-15T14:27:28.6539788Z 	at org.gradle.internal.UncheckedException.throwAsUncheckedException(UncheckedException.java:69)
+2026-12-15T14:27:28.6541253Z 	at org.gradle.internal.UncheckedException.throwAsUncheckedException(UncheckedException.java:42)
+2026-12-15T14:27:28.6542494Z 	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:129)
+2026-12-15T14:27:28.6543985Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+2026-12-15T14:27:28.6545573Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+2026-12-15T14:27:28.6547122Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+2026-12-15T14:27:28.6548493Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+2026-12-15T14:27:28.6549924Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+2026-12-15T14:27:28.6551525Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+2026-12-15T14:27:28.6553142Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-15T14:27:28.6554931Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-15T14:27:28.6556569Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-15T14:27:28.6558228Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-15T14:27:28.6559776Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+2026-12-15T14:27:28.6561243Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+2026-12-15T14:27:28.6562629Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+2026-12-15T14:27:28.6566950Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+2026-12-15T14:27:28.6568421Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+2026-12-15T14:27:28.6569608Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:110)
+2026-12-15T14:27:28.6570744Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+2026-12-15T14:27:28.6571748Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:64)
+2026-12-15T14:27:28.6572744Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:61)
+2026-12-15T14:27:28.6574426Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-15T14:27:28.6576377Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-15T14:27:28.6578082Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-15T14:27:28.6579570Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-15T14:27:28.6581145Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-15T14:27:28.6582665Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-15T14:27:28.6584518Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-15T14:27:28.6585796Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:61)
+2026-12-15T14:27:28.6587280Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:47)
+2026-12-15T14:27:28.6588461Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+2026-12-15T14:27:28.6589842Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+2026-12-15T14:27:28.6591069Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+2026-12-15T14:27:28.6592425Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+2026-12-15T14:27:28.6624439Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+2026-12-15T14:27:28.6626199Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:70)
+2026-12-15T14:27:28.6627923Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:40)
+2026-12-15T14:27:28.6629356Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-15T14:27:28.6630739Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:62)
+2026-12-15T14:27:28.6632412Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:27)
+2026-12-15T14:27:28.6634350Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+2026-12-15T14:27:28.6636303Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+2026-12-15T14:27:28.6637984Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+2026-12-15T14:27:28.6639517Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+2026-12-15T14:27:28.6640830Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-15T14:27:28.6642022Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:192)
+2026-12-15T14:27:28.6643325Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+2026-12-15T14:27:28.6644959Z 	at org.gradle.internal.Either$Right.fold(Either.java:176)
+2026-12-15T14:27:28.6645922Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+2026-12-15T14:27:28.6647069Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+2026-12-15T14:27:28.6648240Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+2026-12-15T14:27:28.6649561Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+2026-12-15T14:27:28.6651024Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+2026-12-15T14:27:28.6652510Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+2026-12-15T14:27:28.6684282Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+2026-12-15T14:27:28.6685698Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+2026-12-15T14:27:28.6686970Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+2026-12-15T14:27:28.6688598Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+2026-12-15T14:27:28.6690671Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+2026-12-15T14:27:28.6692723Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+2026-12-15T14:27:28.6695273Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+2026-12-15T14:27:28.6697189Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+2026-12-15T14:27:28.6698975Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+2026-12-15T14:27:28.6700480Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+2026-12-15T14:27:28.6701881Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+2026-12-15T14:27:28.6703113Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-15T14:27:28.6704416Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:64)
+2026-12-15T14:27:28.6705491Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:42)
+2026-12-15T14:27:28.6707102Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:77)
+2026-12-15T14:27:28.6709116Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:46)
+2026-12-15T14:27:28.6711086Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:133)
+2026-12-15T14:27:28.6712814Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:59)
+2026-12-15T14:27:28.6744717Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+2026-12-15T14:27:28.6746579Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+2026-12-15T14:27:28.6748465Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+2026-12-15T14:27:28.6750297Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+2026-12-15T14:27:28.6752337Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+2026-12-15T14:27:28.6754238Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+2026-12-15T14:27:28.6755624Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-15T14:27:28.6757022Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+2026-12-15T14:27:28.6758528Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+2026-12-15T14:27:28.6759961Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+2026-12-15T14:27:28.6761544Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+2026-12-15T14:27:28.6763003Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+2026-12-15T14:27:28.6764402Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+2026-12-15T14:27:28.6766056Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-15T14:27:28.6768070Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-15T14:27:28.6770073Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+2026-12-15T14:27:28.6771722Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+2026-12-15T14:27:28.6773024Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+2026-12-15T14:27:28.6774717Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:44)
+2026-12-15T14:27:28.6775829Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:31)
+2026-12-15T14:27:28.6777135Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+2026-12-15T14:27:28.6778756Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+2026-12-15T14:27:28.6780087Z 	... 30 more
+2026-12-15T14:27:28.6781191Z Caused by: com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/gx11/gx11/lorie/.cxx/Debug/4292ef3c/arm64-v8a'
+2026-12-15T14:27:28.6782650Z [1/538] Building C object CMakeFiles/fontenc.dir/libfontenc/src/reallocarray.c.o
+2026-12-15T14:27:28.6783550Z [2/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Array.c.o
+2026-12-15T14:27:28.6784501Z [3/538] Building C object CMakeFiles/md.dir/libmd/sha1.c.o
+2026-12-15T14:27:28.6785264Z [4/538] Building C object CMakeFiles/fontenc.dir/libfontenc/src/fontenc.c.o
+2026-12-15T14:27:28.6786177Z [5/538] Building C object CMakeFiles/fontenc.dir/libfontenc/src/encparse.c.o
+2026-12-15T14:27:28.6787102Z [6/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman.c.o
+2026-12-15T14:27:28.6787817Z [7/538] Linking C static library libmd.a
+2026-12-15T14:27:28.6788355Z [8/538] Linking C static library libfontenc.a
+2026-12-15T14:27:28.6789174Z [9/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-conical-gradient.c.o
+2026-12-15T14:27:28.6790288Z [10/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-access-accessors.c.o
+2026-12-15T14:27:28.6791283Z [11/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-filter.c.o
+2026-12-15T14:27:28.6792216Z [12/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-x86.c.o
+2026-12-15T14:27:28.6793226Z [13/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-edge-accessors.c.o
+2026-12-15T14:27:28.6794449Z [14/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-mips.c.o
+2026-12-15T14:27:28.6795407Z [15/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-arm.c.o
+2026-12-15T14:27:28.6796565Z [16/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-ppc.c.o
+2026-12-15T14:27:28.6797585Z [17/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-gradient-walker.c.o
+2026-12-15T14:27:28.6798596Z [18/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-edge.c.o
+2026-12-15T14:27:28.6799547Z [19/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-combine32.c.o
+2026-12-15T14:27:28.6800600Z [20/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-bits-image.c.o
+2026-12-15T14:27:28.6801592Z [21/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-general.c.o
+2026-12-15T14:27:28.6802542Z [22/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-glyph.c.o
+2026-12-15T14:27:28.6803548Z [23/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-implementation.c.o
+2026-12-15T14:27:28.6804792Z [24/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-access.c.o
+2026-12-15T14:27:28.6805845Z [25/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-linear-gradient.c.o
+2026-12-15T14:27:28.6806918Z [26/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-radial-gradient.c.o
+2026-12-15T14:27:28.6807927Z [27/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-noop.c.o
+2026-12-15T14:27:28.6808888Z [28/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-solid-fill.c.o
+2026-12-15T14:27:28.6809872Z [29/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-image.c.o
+2026-12-15T14:27:28.6810776Z [30/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-matrix.c.o
+2026-12-15T14:27:28.6811731Z [31/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-riscv.c.o
+2026-12-15T14:27:28.6813007Z [32/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-region64f.c.o
+2026-12-15T14:27:28.6814185Z [33/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-timer.c.o
+2026-12-15T14:27:28.6815172Z [34/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-region32.c.o
+2026-12-15T14:27:28.6816159Z [35/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-region16.c.o
+2026-12-15T14:27:28.6817090Z [36/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-utils.c.o
+2026-12-15T14:27:28.6818020Z [37/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-trap.c.o
+2026-12-15T14:27:28.6819099Z [38/538] Building ASM object CMakeFiles/pixman.dir/pixman/pixman/pixman-arma64-neon-asm-bilinear.S.o
+2026-12-15T14:27:28.6820144Z [39/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/auth_none.c.o
+2026-12-15T14:27:28.6820984Z [40/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/auth_unix.c.o
+2026-12-15T14:27:28.6821857Z [41/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/authunix_prot.c.o
+2026-12-15T14:27:28.6822882Z [42/538] Building ASM object CMakeFiles/pixman.dir/pixman/pixman/pixman-arma64-neon-asm.S.o
+2026-12-15T14:27:28.6824091Z [43/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/binddynport.c.o
+2026-12-15T14:27:28.6824979Z [44/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_dg.c.o
+2026-12-15T14:27:28.6825834Z [45/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_generic.c.o
+2026-12-15T14:27:28.6826706Z [46/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_raw.c.o
+2026-12-15T14:27:28.6827556Z [47/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_bcast.c.o
+2026-12-15T14:27:28.6828462Z [48/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_perror.c.o
+2026-12-15T14:27:28.6829373Z [49/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_simple.c.o
+2026-12-15T14:27:28.6830304Z [50/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_dtablesize.c.o
+2026-12-15T14:27:28.6831228Z [51/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/getnetpath.c.o
+2026-12-15T14:27:28.6832120Z [52/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/clnt_vc.c.o
+2026-12-15T14:27:28.6833295Z [53/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/mt_misc.c.o
+2026-12-15T14:27:28.6834578Z [54/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-combine-float.c.o
+2026-12-15T14:27:28.6835579Z [55/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/getnetconfig.c.o
+2026-12-15T14:27:28.6836469Z [56/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_prot.c.o
+2026-12-15T14:27:28.6837330Z [57/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_clnt.c.o
+2026-12-15T14:27:28.6838202Z [58/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_prot2.c.o
+2026-12-15T14:27:28.6839075Z [59/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_getport.c.o
+2026-12-15T14:27:28.6839916Z [60/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/pmap_rmt.c.o
+2026-12-15T14:27:28.6840806Z [61/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_commondata.c.o
+2026-12-15T14:27:28.6841708Z [62/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_prot.c.o
+2026-12-15T14:27:28.6842591Z [63/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_callmsg.c.o
+2026-12-15T14:27:28.6843489Z [64/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_generic.c.o
+2026-12-15T14:27:28.6844594Z [65/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpc_soc.c.o
+2026-12-15T14:27:28.6845455Z [66/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpcb_prot.c.o
+2026-12-15T14:27:28.6846310Z [67/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_auth.c.o
+2026-12-15T14:27:28.6847172Z [68/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/rpcb_clnt.c.o
+2026-12-15T14:27:28.6848060Z [69/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_auth_unix.c.o
+2026-12-15T14:27:28.6849237Z [70/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_dg.c.o
+2026-12-15T14:27:28.6850146Z [71/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_auth_none.c.o
+2026-12-15T14:27:28.6851018Z [72/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc.c.o
+2026-12-15T14:27:28.6851865Z [73/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_simple.c.o
+2026-12-15T14:27:28.6852754Z [74/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/getpeereid.c.o
+2026-12-15T14:27:28.6853610Z [75/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_raw.c.o
+2026-12-15T14:27:28.6854682Z [76/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_generic.c.o
+2026-12-15T14:27:28.6855542Z [77/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/debug.c.o
+2026-12-15T14:27:28.6856369Z [78/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_array.c.o
+2026-12-15T14:27:28.6857140Z [79/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_mem.c.o
+2026-12-15T14:27:28.6857935Z [80/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_rec.c.o
+2026-12-15T14:27:28.6858859Z [81/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-fast-path.c.o
+2026-12-15T14:27:28.6859839Z [82/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr_reference.c.o
+2026-12-15T14:27:28.6860707Z [83/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/svc_vc.c.o
+2026-12-15T14:27:28.6861726Z [84/538] Building C object CMakeFiles/xshmfence_pthread.dir/libxshmfence/src/xshmfence_alloc.c.o
+2026-12-15T14:27:28.6862939Z [85/538] Building C object CMakeFiles/xshmfence_pthread.dir/libxshmfence/src/xshmfence_pthread.c.o
+2026-12-15T14:27:28.6864326Z [86/538] Building C object CMakeFiles/xshmfence_futex.dir/libxshmfence/src/xshmfence_alloc.c.o
+2026-12-15T14:27:28.6865326Z [87/538] Building C object CMakeFiles/tirpc.dir/libtirpc/src/xdr.c.o
+2026-12-15T14:27:28.6866068Z [88/538] Linking C static library libxshmfence_pthread.a
+2026-12-15T14:27:28.6866702Z [89/538] Linking C static library libtirpc.a
+2026-12-15T14:27:28.6867436Z [90/538] Building C object CMakeFiles/xshmfence.dir/lorie/xserver/xshmfence.c.o
+2026-12-15T14:27:28.6868497Z [91/538] Building C object CMakeFiles/xshmfence_futex.dir/libxshmfence/src/xshmfence_futex.c.o
+2026-12-15T14:27:28.6869710Z [92/538] Linking C static library libxshmfence_futex.a
+2026-12-15T14:27:28.6870344Z [93/538] Linking C static library libxshmfence.a
+2026-12-15T14:27:28.6870991Z [94/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Fill.c.o
+2026-12-15T14:27:28.6871761Z [95/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Flush.c.o
+2026-12-15T14:27:28.6872535Z [96/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Key.c.o
+2026-12-15T14:27:28.6873361Z [97/538] Building C object CMakeFiles/xserver_dix.dir/xserver/dix/main.c.o
+2026-12-15T14:27:28.6874390Z [98/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Unwrap.c.o
+2026-12-15T14:27:28.6875192Z [99/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Read.c.o
+2026-12-15T14:27:28.6876025Z [100/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Wraphelp.c.o
+2026-12-15T14:27:28.6876854Z [101/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Write.c.o
+2026-12-15T14:27:28.6877574Z [102/538] Building C object CMakeFiles/Xdmcp.dir/libxdmcp/Wrap.c.o
+2026-12-15T14:27:28.6878255Z [103/538] Linking C static library libXdmcp.a
+2026-12-15T14:27:28.6879038Z [104/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/stubs/libxfontstubs.c.o
+2026-12-15T14:27:28.6880090Z [105/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/fontfile/bitsource.c.o
+2026-12-15T14:27:28.6880994Z [106/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/stubs/atom.c.o
+2026-12-15T14:27:28.6881861Z [107/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontaccel.c.o
+2026-12-15T14:27:28.6882765Z [108/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontnames.c.o
+2026-12-15T14:27:28.6883593Z [109/538] Building C object CMakeFiles/Xau.dir/libxau/AuDispose.c.o
+2026-12-15T14:27:28.6884815Z FAILED: CMakeFiles/Xau.dir/libxau/AuDispose.c.o 
+2026-12-15T14:27:28.6895486Z /usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot  -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/include -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/xorgproto/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wall -Wpointer-arith -Wmissing-declarations -Wformat=2 -Winvalid-pch -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Wbad-function-cast -Wold-style-definition -Wunused -Wuninitialized -Wshadow -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=implicit -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Werror=pointer-to-int-cast -fno-strict-aliasing -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-missing-prototypes -Wno-macro-redefined -Wno-uninitialized -Wno-shadow -Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion -D_GNU_SOURCE=1 -DHAVE_EXPLICIT_BZERO -fPIC -std=gnu11 -MD -MT CMakeFiles/Xau.dir/libxau/AuDispose.c.o -MF CMakeFiles/Xau.dir/libxau/AuDispose.c.o.d -o CMakeFiles/Xau.dir/libxau/AuDispose.c.o -c /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuDispose.c
+2026-12-15T14:27:28.6907499Z /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuDispose.c:42:6: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.6909263Z    42 |             explicit_bzero (auth->data, auth->data_length);
+2026-12-15T14:27:28.6909859Z       |             ^
+2026-12-15T14:27:28.6910256Z 1 error generated.
+2026-12-15T14:27:28.6910790Z [110/538] Building C object CMakeFiles/Xau.dir/libxau/AuRead.c.o
+2026-12-15T14:27:28.6911481Z FAILED: CMakeFiles/Xau.dir/libxau/AuRead.c.o 
+2026-12-15T14:27:28.6922381Z /usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/sysroot  -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/include -I/home/runner/work/gx11/gx11/lorie/src/main/cpp/xorgproto/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wall -Wpointer-arith -Wmissing-declarations -Wformat=2 -Winvalid-pch -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Wbad-function-cast -Wold-style-definition -Wunused -Wuninitialized -Wshadow -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=implicit -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Werror=pointer-to-int-cast -fno-strict-aliasing -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-missing-prototypes -Wno-macro-redefined -Wno-uninitialized -Wno-shadow -Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion -D_GNU_SOURCE=1 -DHAVE_EXPLICIT_BZERO -fPIC -std=gnu11 -MD -MT CMakeFiles/Xau.dir/libxau/AuRead.c.o -MF CMakeFiles/Xau.dir/libxau/AuRead.c.o.d -o CMakeFiles/Xau.dir/libxau/AuRead.c.o -c /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c
+2026-12-15T14:27:28.6934631Z /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c:60:6: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.6936522Z    60 |             explicit_bzero (data, len);
+2026-12-15T14:27:28.6937023Z       |             ^
+2026-12-15T14:27:28.6938430Z /home/runner/work/gx11/gx11/lorie/src/main/cpp/libxau/AuRead.c:111:2: error: call to undeclared function 'explicit_bzero'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2026-12-15T14:27:28.6940116Z   111 |         explicit_bzero (local.data, local.data_length);
+2026-12-15T14:27:28.6940682Z       |         ^
+2026-12-15T14:27:28.6941057Z 2 errors generated.
+2026-12-15T14:27:28.6941670Z [111/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontutil.c.o
+2026-12-15T14:27:28.6942595Z [112/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/format.c.o
+2026-12-15T14:27:28.6943512Z [113/538] Building C object CMakeFiles/Xfont2.dir/libxfont/src/util/fontxlfd.c.o
+2026-12-15T14:27:28.6944678Z [114/538] Building C object CMakeFiles/pixman.dir/pixman/pixman/pixman-arm-neon.c.o
+2026-12-15T14:27:28.6945464Z ninja: build stopped: subcommand failed.
+2026-12-15T14:27:28.6945809Z 
+2026-12-15T14:27:28.6946034Z C++ build system [build] failed while executing:
+2026-12-15T14:27:28.6946765Z     /usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja \
+2026-12-15T14:27:28.6947311Z       -C \
+2026-12-15T14:27:28.6947828Z       /home/runner/work/gx11/gx11/lorie/.cxx/Debug/4292ef3c/arm64-v8a \
+2026-12-15T14:27:28.6948455Z       Xlorie
+2026-12-15T14:27:28.6948824Z   from /home/runner/work/gx11/gx11/lorie
+2026-12-15T14:27:28.6949763Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt.execute(ExecuteProcess.kt:271)
+2026-12-15T14:27:28.6952061Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt$executeProcess$1.invoke(ExecuteProcess.kt:98)
+2026-12-15T14:27:28.6953595Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt$executeProcess$1.invoke(ExecuteProcess.kt:96)
+2026-12-15T14:27:28.6955224Z 	at com.android.build.gradle.internal.cxx.timing.TimingEnvironmentKt.time(TimingEnvironment.kt:28)
+2026-12-15T14:27:28.6956655Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt.executeProcess(ExecuteProcess.kt:96)
+2026-12-15T14:27:28.6958400Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt.executeProcess$default(ExecuteProcess.kt:73)
+2026-12-15T14:27:28.6960017Z 	at com.android.build.gradle.internal.cxx.build.CxxRegularBuilder.executeProcessBatch(CxxRegularBuilder.kt:283)
+2026-12-15T14:27:28.6961490Z 	at com.android.build.gradle.internal.cxx.build.CxxRegularBuilder.build(CxxRegularBuilder.kt:107)
+2026-12-15T14:27:28.6962873Z 	at com.android.build.gradle.tasks.ExternalNativeBuildTask.doTaskAction(ExternalNativeBuildTask.kt:61)
+2026-12-15T14:27:28.6964645Z 	at com.android.build.gradle.internal.tasks.UnsafeOutputsTask$taskAction$$inlined$recordTaskAction$1.invoke(BaseTask.kt:71)
+2026-12-15T14:27:28.6966046Z 	at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
+2026-12-15T14:27:28.6967293Z 	at com.android.build.gradle.internal.tasks.UnsafeOutputsTask.taskAction(UnsafeOutputsTask.kt:72)
+2026-12-15T14:27:28.6968490Z 	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+2026-12-15T14:27:28.6969216Z 	... 122 more
+2026-12-15T14:27:28.6970795Z Caused by: com.android.ide.common.process.ProcessException: Error while executing process /usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja with arguments {-C /home/runner/work/gx11/gx11/lorie/.cxx/Debug/4292ef3c/arm64-v8a Xlorie}
+2026-12-15T14:27:28.6973177Z 	at com.android.build.gradle.internal.process.GradleProcessResult.buildProcessException(GradleProcessResult.java:73)
+2026-12-15T14:27:28.6975175Z 	at com.android.build.gradle.internal.process.GradleProcessResult.assertNormalExitValue(GradleProcessResult.java:48)
+2026-12-15T14:27:28.6976792Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt.execute(ExecuteProcess.kt:258)
+2026-12-15T14:27:28.6978029Z 	... 134 more
+2026-12-15T14:27:28.6979214Z Caused by: org.gradle.process.ProcessExecutionException: Process 'command '/usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja'' finished with non-zero exit value 1
+2026-12-15T14:27:28.6981058Z 	at org.gradle.process.internal.DefaultExecHandle$ExecResultImpl.assertNormalExitValue(DefaultExecHandle.java:454)
+2026-12-15T14:27:28.6982747Z 	at com.android.build.gradle.internal.process.GradleProcessResult.assertNormalExitValue(GradleProcessResult.java:46)
+2026-12-15T14:27:28.6984041Z 	... 135 more
+2026-12-15T14:27:28.6984255Z 
+2026-12-15T14:27:28.6984262Z 
+2026-12-15T14:27:28.6984410Z BUILD FAILED in 56s
+2026-12-15T14:27:29.0045083Z ##[error]Process completed with exit code 1.
+2026-12-15T14:27:29.0212641Z Post job cleanup.
+2026-12-15T14:27:29.3106810Z In post-action step
+2026-12-15T14:27:29.3117628Z Basic Caching: This build uses the basic open-source caching provider. For faster builds and advanced features, consider switching to the Enhanced Caching provider. See https://github.com/gradle/actions/blob/main/DISTRIBUTION.md for details.
+2026-12-15T14:27:29.3122212Z Basic caching restored entry with key `setup-java-Linux-x64-gradle-0e7e1a3eff2ed3639c3e3e9233313a8a821cd91d26cdf3e5c7e7970b60da6293`. Save was skipped.
+2026-12-15T14:27:29.3124891Z ##[group]Generating Job Summary
+2026-12-15T14:27:29.3131440Z 
+2026-12-15T14:27:29.3131469Z 
+2026-12-15T14:27:29.3131622Z <table>
+2026-12-15T14:27:29.3132021Z     <tr>
+2026-12-15T14:27:29.3132469Z         <th>Gradle Root Project</th>
+2026-12-15T14:27:29.3133023Z         <th>Requested Tasks</th>
+2026-12-15T14:27:29.3133547Z         <th>Gradle Version</th>
+2026-12-15T14:27:29.3134368Z         <th>Build Outcome</th>
+2026-12-15T14:27:29.3135212Z         <th>Build&nbsp;Scan®</th>
+2026-12-15T14:27:29.3135722Z     </tr>
+2026-12-15T14:27:29.3136087Z     <tr>
+2026-12-15T14:27:29.3136456Z         <td>gx11</td>
+2026-12-15T14:27:29.3136913Z         <td>:app:assembleDebug</td>
+2026-12-15T14:27:29.3137547Z         <td align='center'>9.3.1 :information_source:</td>
+2026-12-15T14:27:29.3138220Z         <td align='center'>:x:</td>
+2026-12-15T14:27:29.3139718Z         <td><a href="https://scans.gradle.com" rel="nofollow" target="_blank"><img src="https://img.shields.io/badge/Not%20published-lightgrey" alt="Build Scan not published" /></a></td>
+2026-12-15T14:27:29.3141032Z     </tr>
+2026-12-15T14:27:29.3141273Z </table>
+2026-12-15T14:27:29.3141407Z 
+2026-12-15T14:27:29.3142462Z <p>:information_source: Gradle version is out of date — consider upgrading. See <a href="https://docs.gradle.org/current/userguide/feature_lifecycle.html#eol_support">Gradle release lifecycle</a></p>
+2026-12-15T14:27:29.3143453Z 
+2026-12-15T14:27:29.3143583Z ============================
+2026-12-15T14:27:29.3144385Z <h4>Gradle State Caching - 🛡️ Basic</h4>
+2026-12-15T14:27:29.3144648Z 
+2026-12-15T14:27:29.3146027Z **[Basic Caching](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md#basic-caching)** uses the basic open-source caching provider. For faster builds and advanced features, consider the **[Enhanced Caching](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md#enhanced-caching)** provider.
+2026-12-15T14:27:29.3147480Z 
+2026-12-15T14:27:29.3147566Z <details>
+2026-12-15T14:27:29.3147885Z <summary>Entries: 1 restored, 0 saved - Expand for more details</summary>
+2026-12-15T14:27:29.3148186Z 
+2026-12-15T14:27:29.3149155Z [Cache was enabled](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md#caching-build-state-between-jobs) — Gradle User Home was restored from the cache and saved for use by subsequent jobs.
+2026-12-15T14:27:29.3149910Z 
+2026-12-15T14:27:29.3149988Z <pre>
+2026-12-15T14:27:29.3150191Z Entry: Gradle User Home
+2026-12-15T14:27:29.3150721Z     Requested Key : setup-java-Linux-x64-gradle-0e7e1a3eff2ed3639c3e3e9233313a8a821cd91d26cdf3e5c7e7970b60da6293
+2026-12-15T14:27:29.3151553Z     Restored  Key : setup-java-Linux-x64-gradle-0e7e1a3eff2ed3639c3e3e9233313a8a821cd91d26cdf3e5c7e7970b60da6293
+2026-12-15T14:27:29.3152376Z               Size: 
+2026-12-15T14:27:29.3152745Z               Time: 
+2026-12-15T14:27:29.3153040Z               (Entry restored: exact match found)
+2026-12-15T14:27:29.3153320Z     Saved     Key : 
+2026-12-15T14:27:29.3153518Z               Size: 
+2026-12-15T14:27:29.3156475Z               Time: 
+2026-12-15T14:27:29.3157101Z               (Entry not saved: entry with key already exists)
+2026-12-15T14:27:29.3157628Z </pre>
+2026-12-15T14:27:29.3157931Z </details>
+2026-12-15T14:27:29.3158120Z 
+2026-12-15T14:27:29.3158566Z ##[endgroup]
+2026-12-15T14:27:29.3174349Z ##[notice]Gradle 9.3.1 is out of date: consider updating to the latest Gradle version. See https://docs.gradle.org/current/userguide/feature_lifecycle.html#eol_support
+2026-12-15T14:27:29.3176965Z Completed post-action step
+2026-12-15T14:27:29.3372643Z Post job cleanup.
+2026-12-15T14:27:29.4401272Z Post job cleanup.
+2026-12-15T14:27:29.5395590Z [command]/usr/bin/git version
+2026-12-15T14:27:29.5442552Z git version 2.56.1
+2026-12-15T14:27:29.5481213Z Temporarily overriding HOME='/home/runner/work/_temp/8ceddf51-c567-4539-9774-23129c3e1a1e' before making global git config changes
+2026-12-15T14:27:29.5482590Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T14:27:29.5486248Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gx11/gx11
+2026-12-15T14:27:29.5525461Z Removing SSH command configuration
+2026-12-15T14:27:29.5532229Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T14:27:29.5576191Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T14:27:29.5899330Z Removing HTTP extra header
+2026-12-15T14:27:29.5935032Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T14:27:29.5989310Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T14:27:29.6370523Z Removing includeIf entries pointing to credentials config files
+2026-12-15T14:27:29.6371922Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T14:27:29.6406172Z includeif.gitdir:/home/runner/work/gx11/gx11/.git.path
+2026-12-15T14:27:29.6407114Z includeif.gitdir:/home/runner/work/gx11/gx11/.git/worktrees/*.path
+2026-12-15T14:27:29.6408013Z includeif.gitdir:/github/workspace/.git.path
+2026-12-15T14:27:29.6416011Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-15T14:27:29.6427626Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gx11/gx11/.git.path
+2026-12-15T14:27:29.6477181Z /home/runner/work/_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config
+2026-12-15T14:27:29.6487827Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gx11/gx11/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-f11c7825\-7587\-4e78\-8b10\-8e5e6385f022\.config
+2026-12-15T14:27:29.6530325Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gx11/gx11/.git/worktrees/*.path
+2026-12-15T14:27:29.6565301Z /home/runner/work/_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config
+2026-12-15T14:27:29.6575808Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gx11/gx11/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-f11c7825\-7587\-4e78\-8b10\-8e5e6385f022\.config
+2026-12-15T14:27:29.6614416Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-15T14:27:29.6639016Z /github/runner_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config
+2026-12-15T14:27:29.6647767Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-f11c7825\-7587\-4e78\-8b10\-8e5e6385f022\.config
+2026-12-15T14:27:29.6681741Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-15T14:27:29.6705671Z /github/runner_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config
+2026-12-15T14:27:29.6713936Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-f11c7825\-7587\-4e78\-8b10\-8e5e6385f022\.config
+2026-12-15T14:27:29.6748801Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T14:27:29.7027791Z Removing credentials config '/home/runner/work/_temp/git-credentials-f11c7825-7587-4e78-8b10-8e5e6385f022.config'
+2026-12-15T14:27:29.7184432Z Cleaning up orphan processes

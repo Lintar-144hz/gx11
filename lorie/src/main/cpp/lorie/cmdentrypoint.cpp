@@ -120,13 +120,15 @@ bool lorieStartServer(int serverArgc, char** serverArgv, JavaVM* javaVm, const l
 
     {
         cpu_set_t mask;
+        CPU_ZERO(&mask);
         long num_cpus = sysconf(_SC_NPROCESSORS_ONLN);
+        if (num_cpus > 0) {
+            for (int i = (int) (num_cpus / 2); i < (int) num_cpus; i++)
+                CPU_SET(i, &mask);
 
-        for (int i = num_cpus/2; i < num_cpus; i++)
-            CPU_SET(i, &mask);
-
-        if (sched_setaffinity(0, sizeof(cpu_set_t), &mask) == -1)
-            log(ERROR, "Failed to set process affinity: %s", strerror(errno));
+            if (sched_setaffinity(0, sizeof(cpu_set_t), &mask) == -1)
+                log(ERROR, "Failed to set process affinity: %s", strerror(errno));
+        }
     }
 
     if (getenv("TERMUX_X11_DEBUG") && !fork()) {

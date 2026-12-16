@@ -59,6 +59,7 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Keep;
@@ -337,7 +338,6 @@ public class MainActivity extends AppCompatActivity {
         oldFullscreen = prefs.fullscreen.get();
         oldHideCutout = prefs.hideCutout.get();
 
-        requestWindowFeature(Window.FEATURE_NO_TITLE);
         setContentView(R.layout.main_activity);
         applyWindowSettings();
 
@@ -414,7 +414,12 @@ public class MainActivity extends AppCompatActivity {
         if (pendingConnection != null)
             connectToService(pendingConnection);
 
-        if (tryConnect()) {
+        if (!LorieView.isNativeLoaded()) {
+            TextView statusText = findViewById(R.id.textView);
+            if (statusText != null)
+                statusText.setText(R.string.lorie_native_missing);
+            finishStartupDraw();
+        } else if (tryConnect()) {
             final View content = findViewById(android.R.id.content);
             if (content != null)
                 content.getViewTreeObserver().addOnPreDrawListener(mOnPredrawListener);
@@ -667,7 +672,7 @@ public class MainActivity extends AppCompatActivity {
         if (SDK_INT >= VERSION_CODES.O)
             primaryLayer.setOnCapturedPointerListener((v, e) -> true);
 
-        boolean mouseHelperEnabled = prefs.showMouseHelper.get() && "1".equals(prefs.touchMode.get());
+        boolean mouseHelperEnabled = prefs.showMouseHelper.get() && "1".equals(prefs.touchMode.get()) && getLorieView().connected();
         primaryLayer.setVisibility(mouseHelperEnabled ? View.VISIBLE : View.GONE);
 
         pos.setOnClickListener((v) -> {
@@ -806,6 +811,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     boolean tryConnect() {
+        if (!LorieView.isNativeLoaded()) {
+            handler.removeCallbacks(connectRetry);
+            return false;
+        }
+
         if (getLorieView().connected()) {
             handler.removeCallbacks(connectRetry);
             return false;
@@ -909,8 +919,12 @@ public class MainActivity extends AppCompatActivity {
         app.onActivityResumed(this);
         app.getSystemIntegrationManager().setActiveActivity(this);
 
-        if (!getLorieView().connected() && !getLorieView().requestConnection())
+        if (!getLorieView().connected()) {
+            if (!tryConnect())
+                finishStartupDraw();
+        } else {
             finishStartupDraw();
+        }
 
         orientationListener.enable();
         setTerminalToolbarView();
@@ -1465,9 +1479,11 @@ public class MainActivity extends AppCompatActivity {
 
             setTerminalToolbarView();
             findViewById(R.id.mouse_buttons).setVisibility(prefs.showMouseHelper.get() && "1".equals(prefs.touchMode.get()) && connected ? View.VISIBLE : View.GONE);
-            findViewById(R.id.stub).setVisibility(connected?View.INVISIBLE:View.VISIBLE);
+            findViewById(R.id.stub).setVisibility(connected ? View.INVISIBLE : View.VISIBLE);
             findViewById(R.id.no_server_signal).setVisibility(View.GONE);
-            getLorieView().setVisibility(connected?View.VISIBLE:View.INVISIBLE);
+            getLorieView().setVisibility(connected ? View.VISIBLE : View.INVISIBLE);
+            if (connected)
+                finishStartupDraw();
 
             // We should recover connection in the case if file descriptor for some reason was broken...
             if (!connected)
